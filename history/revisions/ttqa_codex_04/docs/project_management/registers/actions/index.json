@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "derived": true,
+  "entries": [
+    {
+      "id": "ACT-0001",
+      "record_type": "action",
+      "title": "Completar conciliación y verificación de WP06-07",
+      "version": "0.1.1",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "project_management",
+        "continuity"
+      ],
+      "relations": [
+        {
+          "type": "addresses",
+          "target": "RSK-0002",
+          "version": "0.1.0"
+        },
+        {
+          "type": "depends_on",
+          "target": "CR-0001",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "ACT-0001.md",
+      "sha256": "d686eeeb587fcb5369aff64145bf7a134c10f274220bd1e329f2433b3da72c42"
+    },
+    {
+      "id": "ACT-0002",
+      "record_type": "action",
+      "title": "Cualificar contribución funcional de herramientas experimentales",
+      "version": "0.1.1",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "project_management",
+        "continuity"
+      ],
+      "relations": [
+        {
+          "type": "addresses",
+          "target": "RSK-0002",
+          "version": "0.1.0"
+        },
+        {
+          "type": "depends_on",
+          "target": "CR-0001",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "ACT-0002.md",
+      "sha256": "ed37242d95572039495450aba3ade20a53dd0eef5cdb22af9a944d3bc13a8ff3"
+    }
+  ]
+}

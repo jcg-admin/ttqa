@@ -1,0 +1,7 @@
+{
+  "src/linguistics/hunspell.py": [],
+  "tools/research/qualify_morphology.py": [],
+  "tools/research/inspect_hunspell_wp06.py": [],
+  "tests/linguistics/test_native_response.py": [],
+  "tools/maintenance/finalize_wp06_03.py": []
+}

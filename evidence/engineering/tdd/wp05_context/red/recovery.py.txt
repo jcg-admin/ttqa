@@ -1,0 +1,26 @@
+"""Contratos de contexto documental."""
+
+
+def signature(value):
+    """Identifica una representación de contexto."""
+    return ''
+
+
+def build_packages(checkpoint, plan, elements, decisions, terms):
+    """Construye paquetes a partir de entradas explícitas."""
+    return {}
+
+
+def verify_inputs(root, hashes):
+    """Comprueba las entradas declaradas."""
+    return None
+
+
+def rank_context(corpus, limit=3):
+    """Recupera candidatos contextuales léxicos."""
+    return {}, 0
+
+
+def verify_context(package, source_sha256, revision):
+    """Comprueba identidad y revisión de un contexto."""
+    return None

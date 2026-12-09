@@ -1,0 +1,68 @@
+# libsphinxbase
+
+Revisión 0.11.7 — prueba funcional básica de integración.
+
+libsphinxbase.so.3. cmd_ln_parse_r(cmd_ln_t*,const arg_t*,int,char**,int) devuelve configuración o NULL. __ckd_free__/ckd_free libera la memoria de consulta; verificar símbolo y ABI. El decoder toma la configuración según contrato de la versión heredada; no liberar doble. Prueba de integración en pocketsphinx_probe.py. No se localizaron encabezados de desarrollo en rutas consultadas.
+
+Evidencia: `iteration-0.11.7/pocketsphinx_probe.py`, `iteration-0.11.7/pocketsphinx.json`. Verificar licencia y ABI antes de distribución.
+
+---
+
+## TTQA — revisión 0.1.0
+
+### Identificación
+
+- ID: `native/libsphinxbase`.
+- Versión actual observada: libsphinxbase.so.3.
+- Estado TTQA: `located_not_retested`. Estado histórico: `functional_basic`.
+
+### Propósito
+
+Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.
+
+### Ubicación
+
+libsphinxbase.so.3
+
+### Dependencias
+
+native: consultar dependencias e interfaces de la ficha histórica y `evidence/environment.json`. La resolución completa de dependencias no se verificó individualmente para recursos sin prueba.
+
+### Interfaces
+
+Véase ficha histórica; no se verificó interfaz adicional.
+
+### Integración
+
+Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión. La utilización en producción requiere conservar la identidad de entrada y registrar el resultado.
+
+### Ejemplos
+
+```text
+No ejecutado en esta revisión.
+```
+
+### Contratos
+
+Entradas y salidas delimitadas por el control citado. Para recursos nativos se deben validar códigos de error, longitudes, propiedad y liberación de memoria. No se atribuye un contrato no probado a una capacidad histórica.
+
+### Pruebas funcionales
+
+Estado `located_not_retested`. Evidencia: `evidence/environment.json`. Solo se atribuye el alcance descrito; un recurso localizado no equivale a cualificación.
+
+### Limitaciones
+
+Prioridad: diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito. No demuestra equivalencia semántica ni aceptación del documento.
+
+### Licenciamiento
+
+Pendiente verificar condiciones aplicables a la distribución y adopción. No se redistribuyen binarios ni fuentes tipográficas del sistema. Consultar metadatos del paquete, licencia del proveedor y restricciones de datos.
+
+### Evidencia
+
+- `evidence/environment.json`
+- Fuentes históricas en sources/gi05-11-0.11.7-evidence.zip (rutas originales de la ficha).
+
+### Historial
+
+- 0.1.0: clasificación TTQA y registro de alcance comprobado en el entorno actual.

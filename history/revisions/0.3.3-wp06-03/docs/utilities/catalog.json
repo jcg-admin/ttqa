@@ -1,0 +1,2683 @@
+{
+  "revision": "0.11.7",
+  "entries": [
+    {
+      "id": "native/libespeak",
+      "path": "docs/utilities/native/libespeak.md",
+      "version": "1.48.15",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/espeak.json",
+        "iteration-0.11.7/native-espeak.wav"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "libespeak.so.1",
+      "wp04": {
+        "status": "functional_transitive",
+        "located": true,
+        "controls": [
+          "espeak_phonemes"
+        ],
+        "version": "1.48.15+dfsg-3+b2",
+        "location": "/usr/lib/x86_64-linux-gnu/libespeak.so.1.1.48",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "native/libhunspell",
+      "path": "docs/utilities/native/libhunspell.md",
+      "version": "1.7.2",
+      "status": "functional_partial_generation",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.6/morphology.csv",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/hunspell.json"
+      ],
+      "ttqa_revision": "0.3.1",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Reconocimiento, sugerencias, análisis y raíces en es-MX; generación no cualificada.",
+      "ttqa_evidence": [
+        "evidence/resource_inventory.json",
+        "evidence/qualification.json",
+        "evidence/orthographic_audit.json",
+        "evidence/regressions.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "libhunspell-1.7.so.0",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "hunspell_controls"
+        ],
+        "version": "1.7.2+really1.7.2-10+b4",
+        "location": "/usr/lib/x86_64-linux-gnu/libhunspell-1.7.so.0.0.1",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_03": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp05_03",
+        "generation": "not_qualified"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      },
+      "wp06_03": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp06_03",
+        "scope": "Four dictionaries; bounded morphology"
+      }
+    },
+    {
+      "id": "native/libicuuc",
+      "path": "docs/utilities/native/libicuuc.md",
+      "version": "76.1",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.7/icu.c",
+        "iteration-0.11.7/icu.log"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Normalización y locale mediante ICU; prueba C original repetida.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "libicuuc.so.76",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "icu_historical"
+        ],
+        "version": "76.1-4",
+        "location": "/usr/lib/x86_64-linux-gnu/libicuuc.so.76.1",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_02": {
+        "status": "functional_transitive",
+        "evidence": "evidence/engineering/wp05_02/unicode_population.json",
+        "scope": "Four forms; physical blocks and fixtures"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "native/libicui18n",
+      "path": "docs/utilities/native/libicui18n.md",
+      "version": "76.1",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "controls.json",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.7/icu.c",
+        "iteration-0.11.7/icu.log"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Detección de caracteres confundibles.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "libicui18n.so.76",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "icu_historical"
+        ],
+        "version": "76.1-4",
+        "location": "/usr/lib/x86_64-linux-gnu/libicui18n.so.76.1",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "native/libicudata",
+      "path": "docs/utilities/native/libicudata.md",
+      "version": "76.1",
+      "status": "located",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Datos de ICU usados transitivamente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "libicudata.so.76",
+      "wp04": {
+        "status": "functional_transitive",
+        "located": true,
+        "controls": [
+          "icu_historical"
+        ],
+        "version": "76.1-4",
+        "location": "/usr/lib/x86_64-linux-gnu/libicudata.so.76.1",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "python/ctypes",
+      "path": "docs/utilities/python/ctypes.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/pocketsphinx_probe.py"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Acceso directo a Hunspell.",
+      "ttqa_evidence": [
+        "evidence/hunspell.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "hunspell_controls"
+        ],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/ctypes/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/subprocess",
+      "path": "docs/utilities/python/subprocess.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/subprocess.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/unicodedata",
+      "path": "docs/utilities/python/unicodedata.md",
+      "version": "biblioteca estándar",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "NFC y NFKC derivadas; original inalterado.",
+      "ttqa_evidence": [
+        "evidence/unicode.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "unicode_nfc"
+        ],
+        "version": "3.13.5",
+        "location": "built-in",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_02": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp05_02/unicode_population.json",
+        "scope": "Four forms; physical blocks and fixtures"
+      }
+    },
+    {
+      "id": "python/importlib-metadata",
+      "path": "docs/utilities/python/importlib-metadata.md",
+      "version": "biblioteca estándar",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Censo de versiones Python.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "9.0.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/importlib_metadata/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/hashlib",
+      "path": "docs/utilities/python/hashlib.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Verificación de identidad e integridad, no de significado.",
+      "ttqa_evidence": [
+        "evidence/source_integrity.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/hashlib.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/rapidfuzz",
+      "path": "docs/utilities/python/rapidfuzz.md",
+      "version": "3.14.3",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "run.py",
+        "iteration-0.11.5/execute.py",
+        "iteration-0.11.5/priority_screening.csv",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/priority_phonetics.csv",
+        "iteration-0.11.7/select.py",
+        "iteration-0.11.7/priority_screening.csv"
+      ],
+      "document_revision": "0.11.5",
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Recuperación de candidatos PT05; no aceptación de términos.",
+      "ttqa_evidence": [
+        "evidence/terminology_retrieval.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "3.14.3",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "rapidfuzz_rank"
+        ],
+        "version": "3.14.3",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/rapidfuzz/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_05": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp05_05/replay_final"
+      }
+    },
+    {
+      "id": "python/textblob",
+      "path": "docs/utilities/python/textblob.md",
+      "version": "0.19.0",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "run.py"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "0.19.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "0.19.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/textblob/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/numpy",
+      "path": "docs/utilities/python/numpy.md",
+      "version": "2.3.5",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Operaciones numéricas en la recuperación léxica.",
+      "ttqa_evidence": [
+        "evidence/context_retrieval.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "2.3.5",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "tfidf_rank"
+        ],
+        "version": "2.3.5",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/numpy/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/scipy",
+      "path": "docs/utilities/python/scipy.md",
+      "version": "1.17.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Matrices dispersas en TF-IDF.",
+      "ttqa_evidence": [
+        "evidence/context_retrieval.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "1.17.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "tfidf_rank"
+        ],
+        "version": "1.17.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/scipy/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/scikit-learn",
+      "path": "docs/utilities/python/scikit-learn.md",
+      "version": "1.8.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "TF-IDF de nueve unidades; A19 explícito prevalece sobre ranking.",
+      "ttqa_evidence": [
+        "evidence/context_retrieval.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "1.8.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "tfidf_rank"
+        ],
+        "version": "1.8.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/sklearn/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_05": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp05_05/replay_final"
+      }
+    },
+    {
+      "id": "python/pyphen",
+      "path": "docs/utilities/python/pyphen.md",
+      "version": "0.17.2",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.5/execute.py",
+        "iteration-0.11.5/priority_screening.csv"
+      ],
+      "document_revision": "0.11.5",
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Separación silábica es; no se demostró variante es-MX.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "0.17.2",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "pyphen_locale"
+        ],
+        "version": "0.17.2",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/pyphen/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/cmudict",
+      "path": "docs/utilities/python/cmudict.md",
+      "version": "1.1.3",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": "1.1.3",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "cmudict_lookup"
+        ],
+        "version": "1.1.3",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/cmudict/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/faker",
+      "path": "docs/utilities/python/faker.md",
+      "version": "40.1.2",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "40.1.2",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "40.1.2",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/faker/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "commands/espeak",
+      "path": "docs/utilities/commands/espeak.md",
+      "version": "1.48.15",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.6/control-es-la.wav",
+        "iteration-0.11.6/control-en-us.wav"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "/usr/bin/espeak",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "espeak_phonemes"
+        ],
+        "version": null,
+        "location": "/usr/bin/espeak",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "eSpeak text-to-speech: 1.48.15  16.Apr.15  Data at: /usr/lib/x86_64-linux-gnu/espeak-data"
+      }
+    },
+    {
+      "id": "commands/uconv",
+      "path": "docs/utilities/commands/uconv.md",
+      "version": "2.1 / ICU 76.1",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/uconv",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/usr/bin/uconv",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "uconv v2.1  ICU 76.1"
+      },
+      "wp05_02": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp05_02/unicode_population.json",
+        "scope": "Four forms; physical blocks and fixtures"
+      }
+    },
+    {
+      "id": "commands/ldconfig",
+      "path": "docs/utilities/commands/ldconfig.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/sbin/ldconfig",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/usr/sbin/ldconfig",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "ldconfig (Debian GLIBC 2.41-12+deb13u3) 2.41"
+      }
+    },
+    {
+      "id": "commands/dpkg-query",
+      "path": "docs/utilities/commands/dpkg-query.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/dpkg-query",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/usr/bin/dpkg-query",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "Debian dpkg-query package management program query tool version 1.22.22 (amd64)."
+      }
+    },
+    {
+      "id": "commands/pkg-config",
+      "path": "docs/utilities/commands/pkg-config.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Resolución de interfaces ICU.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/bin/pkg-config",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "icu_historical"
+        ],
+        "version": null,
+        "location": "/usr/bin/pkg-config",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "1.8.1"
+      }
+    },
+    {
+      "id": "commands/sha256sum",
+      "path": "docs/utilities/commands/sha256sum.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Identidad del PDF original.",
+      "ttqa_evidence": [
+        "evidence/pdf_census.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/bin/sha256sum",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/usr/bin/sha256sum",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "sha256sum (GNU coreutils) 9.7"
+      }
+    },
+    {
+      "id": "commands/pip",
+      "path": "docs/utilities/commands/pip.md",
+      "version": "25.1.1",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/opt/pyvenv/bin/pip",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/opt/pyvenv/bin/pip",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "pip 25.1.1 from /opt/pyvenv/lib/python3.13/site-packages/pip (python 3.13)"
+      }
+    },
+    {
+      "id": "commands/venv",
+      "path": "docs/utilities/commands/venv.md",
+      "version": "no registrada por separado",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/opt/pyvenv/bin/python",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "usage: venv [-h] [--system-site-packages] [--symlinks | --copies] [--clear]"
+      }
+    },
+    {
+      "id": "commands/uv",
+      "path": "docs/utilities/commands/uv.md",
+      "version": "0.10.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/opt/pyvenv/bin/uv",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/opt/pyvenv/bin/uv",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "uv 0.10.0"
+      }
+    },
+    {
+      "id": "linguistic-resources/hunspell-en-us",
+      "path": "docs/utilities/linguistic-resources/hunspell-en-us.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Diccionario inglés con controles positivos y negativos.",
+      "ttqa_evidence": [
+        "evidence/hunspell.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/share/hunspell/en_US.aff y en_US.dic",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": [
+          "/usr/share/hunspell/en_US.aff",
+          "/usr/share/hunspell/en_US.dic"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "linguistic-resources/pocketsphinx",
+      "path": "docs/utilities/linguistic-resources/pocketsphinx.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/priority_phonetics.csv",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json",
+        "iteration-0.11.7/select.py",
+        "iteration-0.11.7/priority_screening.csv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": [
+          "/usr/share/pocketsphinx/model/en-us"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "linguistic-resources/textblob-en-spelling",
+      "path": "docs/utilities/linguistic-resources/textblob-en-spelling.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": [
+          "/opt/pyvenv/lib/python3.13/site-packages/textblob/en/en-spelling.txt"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "linguistic-resources/textblob-en-lexicon",
+      "path": "docs/utilities/linguistic-resources/textblob-en-lexicon.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "located",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": [
+          "/opt/pyvenv/lib/python3.13/site-packages/textblob/en/en-lexicon.txt"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "linguistic-resources/espeak-data",
+      "path": "docs/utilities/linguistic-resources/espeak-data.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "espeak_phonemes"
+        ],
+        "version": null,
+        "location": [
+          "/usr/lib/x86_64-linux-gnu/espeak-data"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "linguistic-resources/pyphen-dictionaries",
+      "path": "docs/utilities/linguistic-resources/pyphen-dictionaries.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Patrones genéricos es; no diccionario ortográfico.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/opt/pyvenv/lib/python3.13/site-packages/pyphen/dictionaries/hyph_es.dic",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "pyphen_locale"
+        ],
+        "version": null,
+        "location": [
+          "/opt/pyvenv/lib/python3.13/site-packages/pyphen/dictionaries"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "linguistic-resources/cmudict-data",
+      "path": "docs/utilities/linguistic-resources/cmudict-data.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "cmudict_lookup"
+        ],
+        "version": null,
+        "location": [
+          "/opt/pyvenv/lib/python3.13/site-packages/cmudict/data"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "linguistic-resources/faker-providers",
+      "path": "docs/utilities/linguistic-resources/faker-providers.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": [
+          "/opt/pyvenv/lib/python3.13/site-packages/faker/providers"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "commands/gcc",
+      "path": "docs/utilities/commands/gcc.md",
+      "version": "14.2.0",
+      "status": "functional",
+      "evidence": [
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.6/native_dependencies.txt"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Compilación del control C de ICU.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/bin/gcc",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "icu_historical",
+          "icu_sanitizer"
+        ],
+        "version": null,
+        "location": "/usr/bin/gcc",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "gcc (Debian 14.2.0-19) 14.2.0"
+      },
+      "wp06_02": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp06_02",
+        "scope": "RLA source and bounded characterization"
+      }
+    },
+    {
+      "id": "python/wave",
+      "path": "docs/utilities/python/wave.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/native-espeak.wav"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/wave.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "native/libpocketsphinx",
+      "path": "docs/utilities/native/libpocketsphinx.md",
+      "version": "ABI 3",
+      "status": "functional_basic",
+      "evidence": [
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "libpocketsphinx.so.3",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "0.8+5prealpha+1-15+b4",
+        "location": "/usr/lib/x86_64-linux-gnu/libpocketsphinx.so.3.0.0",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "native/libsphinxbase",
+      "path": "docs/utilities/native/libsphinxbase.md",
+      "version": "ABI 3",
+      "status": "functional_basic",
+      "evidence": [
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "libsphinxbase.so.3",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "0.8+5prealpha+1-21+b1",
+        "location": "/usr/lib/x86_64-linux-gnu/libsphinxbase.so.3.0.0",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      }
+    },
+    {
+      "id": "python/pymupdf",
+      "path": "docs/utilities/python/pymupdf.md",
+      "version": "1.26.7",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Censo 514 páginas; reproducción de tabla e índice.",
+      "ttqa_evidence": [
+        "evidence/destination_replay/pilot_results.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "1.26.7",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "pdf_counts"
+        ],
+        "version": "1.26.7",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/pymupdf/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_04": {
+        "status": "qualified_limited",
+        "pages": 514,
+        "evidence": "evidence/engineering/wp05_04/replay_final"
+      }
+    },
+    {
+      "id": "python/pdfplumber",
+      "path": "docs/utilities/python/pdfplumber.md",
+      "version": "0.11.9",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Apertura de 514 páginas, extracción de siete muestras.",
+      "ttqa_evidence": [
+        "evidence/pdf_census.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "0.11.9",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "pdf_counts"
+        ],
+        "version": "0.11.9",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/pdfplumber/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_04": {
+        "status": "qualified_limited",
+        "pages": 514,
+        "evidence": "evidence/engineering/wp05_04/replay_final"
+      }
+    },
+    {
+      "id": "python/pypdf",
+      "path": "docs/utilities/python/pypdf.md",
+      "version": "5.9.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Conteo independiente de páginas.",
+      "ttqa_evidence": [
+        "evidence/pdf_census.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "5.9.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "pdf_counts"
+        ],
+        "version": "5.9.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/pypdf/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_04": {
+        "status": "qualified_limited",
+        "pages": 514,
+        "evidence": "evidence/engineering/wp05_04/replay_final"
+      }
+    },
+    {
+      "id": "python/reportlab",
+      "path": "docs/utilities/python/reportlab.md",
+      "version": "4.4.9",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Composición sintética con fuente Unicode y enlace.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "4.4.9",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "4.4.9",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/reportlab/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/pillow",
+      "path": "docs/utilities/python/pillow.md",
+      "version": "12.3.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Lectura de render y dimensiones.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "12.3.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "12.3.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/PIL/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/fonttools",
+      "path": "docs/utilities/python/fonttools.md",
+      "version": "4.63.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Inspección de fuentes pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "4.63.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "4.63.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/fontTools/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/jsonschema",
+      "path": "docs/utilities/python/jsonschema.md",
+      "version": "4.26.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Recepción original y diez pruebas de intercambio.",
+      "ttqa_evidence": [
+        "evidence/exchange_replay/test_results.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "4.26.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "jsonschema_negative"
+        ],
+        "version": "4.26.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/jsonschema/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_06": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp05_06/replay_final"
+      }
+    },
+    {
+      "id": "python/lxml",
+      "path": "docs/utilities/python/lxml.md",
+      "version": "6.1.1",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Intercambio XML pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "6.1.1",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "6.1.1",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/lxml/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/spacy",
+      "path": "docs/utilities/python/spacy.md",
+      "version": "3.8.11",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Modelos y segmentación aún no cualificados.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "3.8.11",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.8.11",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/spacy/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/language-tool-python",
+      "path": "docs/utilities/python/language-tool-python.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "unavailable",
+      "ttqa_purpose": "No instalado según metadata; servicio no investigado.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null,
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/pytest",
+      "path": "docs/utilities/python/pytest.md",
+      "version": "9.0.2",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Framework de pruebas candidato; no se utilizó para estos controles.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "9.0.2",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "pytest_regression"
+        ],
+        "version": "9.0.2",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/pytest/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/pypdfium2",
+      "path": "docs/utilities/python/pypdfium2.md",
+      "version": "5.8.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Renderizador alternativo pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "5.8.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "5.8.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/pypdfium2/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/sqlite3",
+      "path": "docs/utilities/python/sqlite3.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Control transaccional en memoria de nueve IDs únicos.",
+      "ttqa_evidence": [
+        "evidence/sqlite_control.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/sqlite3/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "linguistic-resources/hunspell-es-mx",
+      "path": "docs/utilities/linguistic-resources/hunspell-es-mx.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.3.1",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Reconocimiento, sugerencias, análisis y raíces en es-MX; generación no cualificada.",
+      "ttqa_evidence": [
+        "evidence/resource_inventory.json",
+        "evidence/qualification.json",
+        "evidence/orthographic_audit.json",
+        "evidence/regressions.log"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "resources/expanded/es_MX.aff + es_MX.dic",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "hunspell_controls"
+        ],
+        "version": null,
+        "location": [
+          "/mnt/data/ttqa_wp04_checkpoint/resources/expanded/es_MX.aff",
+          "/mnt/data/ttqa_wp04_checkpoint/resources/expanded/es_MX.dic",
+          "/mnt/data/ttqa_wp04_checkpoint/resources/rla_base/es_MX.aff",
+          "/mnt/data/ttqa_wp04_checkpoint/resources/rla_base/es_MX.dic",
+          "/mnt/data/ttqa_wp04_checkpoint/resources/npm_2_0_0/es_MX.aff",
+          "/mnt/data/ttqa_wp04_checkpoint/resources/npm_2_0_0/es_MX.dic"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp05_03": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp05_03",
+        "generation": "not_qualified"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      },
+      "wp06_02": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp06_02",
+        "scope": "RLA source and bounded characterization"
+      },
+      "wp06_03": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp06_03",
+        "scope": "Four dictionaries; bounded morphology"
+      }
+    },
+    {
+      "id": "commands/pdftoppm",
+      "path": "docs/utilities/commands/pdftoppm.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Renderizador alternativo localizado.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/pdftoppm",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/usr/bin/pdftoppm",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "pdftoppm version 25.06.0"
+      }
+    },
+    {
+      "id": "commands/pdftotext",
+      "path": "docs/utilities/commands/pdftotext.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Extractor alternativo localizado.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/pdftotext",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/usr/bin/pdftotext",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "pdftotext version 25.06.0"
+      },
+      "wp05_04": {
+        "status": "qualified_limited",
+        "pages": 514,
+        "evidence": "evidence/engineering/wp05_04/replay_final"
+      }
+    },
+    {
+      "id": "commands/fc-list",
+      "path": "docs/utilities/commands/fc-list.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Inventario de fuentes pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/fc-list",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": "/usr/bin/fc-list",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "fontconfig version 2.15.0"
+      }
+    },
+    {
+      "id": "python/ast",
+      "path": "docs/utilities/python/ast.md",
+      "version": "3.13.5",
+      "status": "qualified_limited",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Análisis estructural de fuentes Python sin importarlas.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/python_analysis.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/ast.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/tokenize",
+      "path": "docs/utilities/python/tokenize.md",
+      "version": "3.13.5",
+      "status": "qualified_limited",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Identificación de la codificación declarada.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/python_analysis.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/tokenize.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/zipfile",
+      "path": "docs/utilities/python/zipfile.md",
+      "version": "3.13.5",
+      "status": "qualified_limited",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Recuperación y publicación de ZIP y OXT.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/expanded_inventory.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/zipfile/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/tarfile",
+      "path": "docs/utilities/python/tarfile.md",
+      "version": "3.13.5",
+      "status": "qualified_limited",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Lectura de distribuciones lingüísticas TAR comprimidas.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/expanded_inventory.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/tarfile.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/tomllib",
+      "path": "docs/utilities/python/tomllib.md",
+      "version": "3.13.5",
+      "status": "qualified_limited",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Lectura de requisitos declarados en pyproject.toml.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/configuration.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/tomllib/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/unittest",
+      "path": "docs/utilities/python/unittest.md",
+      "version": "3.13.5",
+      "status": "qualified_limited",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Ejecución de pruebas de contrato RED/GREEN y regresión.",
+      "ttqa_evidence": [
+        "evidence/engineering/tdd/refactor_regression.log"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/unittest/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "commands/clang",
+      "path": "docs/utilities/commands/clang.md",
+      "version": "17.0.0",
+      "status": "qualified_limited",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Análisis sintáctico de declaraciones C mediante AST.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/native_analysis.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "17.0.0",
+      "current_location": "/usr/local/swift/usr/bin/clang",
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "clang_icu"
+        ],
+        "version": null,
+        "location": "/usr/local/swift/usr/bin/clang",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "wp06_02": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp06_02",
+        "scope": "RLA source and bounded characterization"
+      }
+    },
+    {
+      "id": "python/pathlib",
+      "path": "docs/utilities/python/pathlib.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Identidad de rutas y localizadores de evidencia.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/original_inventory.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/pathlib/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/json",
+      "path": "docs/utilities/python/json.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Serialización de informes, manifiestos y metadatos.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/summary.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/json/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/io",
+      "path": "docs/utilities/python/io.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Lectura de archivos comprimidos desde bytes inalterados.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/expanded_inventory.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "frozen",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/re",
+      "path": "docs/utilities/python/re.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Detección heurística de literales y directivas.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/coupling.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/re/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/collections",
+      "path": "docs/utilities/python/collections.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Agrupación y conteo de ocurrencias.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/duplicates.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/collections/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/dataclasses",
+      "path": "docs/utilities/python/dataclasses.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Representación inmutable de entradas censadas.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/files.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/dataclasses.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/stat",
+      "path": "docs/utilities/python/stat.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Identificación de enlaces en metadatos ZIP.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/archive_issues.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "frozen",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/shutil",
+      "path": "docs/utilities/python/shutil.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Localización de Clang en el entorno.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/environment.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/shutil.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/tempfile",
+      "path": "docs/utilities/python/tempfile.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Aislamiento temporal de fuentes C y pruebas.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/native_analysis.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/tempfile.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/sys",
+      "path": "docs/utilities/python/sys.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Identificación de versión y módulos estándar.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/dependencies.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "built-in",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/argparse",
+      "path": "docs/utilities/python/argparse.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Contratos CLI de inspección y publicación.",
+      "ttqa_evidence": [
+        "evidence/engineering/tdd/inventory_runner/real_run.log"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/argparse.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/platform",
+      "path": "docs/utilities/python/platform.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Registro de la plataforma observada.",
+      "ttqa_evidence": [
+        "evidence/engineering/code_inventory/environment.json"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/platform.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/os",
+      "path": "docs/utilities/python/os.md",
+      "version": "3.13.5",
+      "status": "functional_transitive",
+      "evidence": [],
+      "ttqa_revision": "0.3.3-wp02",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Publicación sin reemplazar un ZIP previamente existente.",
+      "ttqa_evidence": [
+        "evidence/engineering/tdd/wp02_publication/green.log"
+      ],
+      "ttqa_priority": "WP02; scope limited to observed behavior",
+      "current_version": "3.13.5",
+      "current_location": "Python standard library",
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "frozen",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/inspect",
+      "path": "docs/utilities/python/inspect.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "inspect_signature"
+        ],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/inspect.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/importlib",
+      "path": "docs/utilities/python/importlib.md",
+      "status": "located_not_retested",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "located_not_retested",
+      "evidence": [],
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/importlib/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/struct",
+      "path": "docs/utilities/python/struct.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "struct_binary"
+        ],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/struct.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/mmap",
+      "path": "docs/utilities/python/mmap.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "mmap_read"
+        ],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/lib-dynload/mmap.cpython-313-x86_64-linux-gnu.so",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/compileall",
+      "path": "docs/utilities/python/compileall.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "compileall_positive_negative"
+        ],
+        "version": "3.13.5",
+        "location": "/usr/lib/python3.13/compileall.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/coverage",
+      "path": "docs/utilities/python/coverage.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "coverage_probe"
+        ],
+        "version": "7.13.3",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/coverage/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/cffi",
+      "path": "docs/utilities/python/cffi.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "cffi_strlen"
+        ],
+        "version": "2.0.0",
+        "location": "/opt/pyvenv/lib/python3.13/site-packages/cffi/__init__.py",
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/ruff",
+      "path": "docs/utilities/python/ruff.md",
+      "status": "not_located",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "not_located",
+      "evidence": [],
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/pycodestyle",
+      "path": "docs/utilities/python/pycodestyle.md",
+      "status": "not_located",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "not_located",
+      "evidence": [],
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/pydocstyle",
+      "path": "docs/utilities/python/pydocstyle.md",
+      "status": "not_located",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "not_located",
+      "evidence": [],
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "python/mypy",
+      "path": "docs/utilities/python/mypy.md",
+      "status": "not_located",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "not_located",
+      "evidence": [],
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      }
+    },
+    {
+      "id": "commands/file",
+      "path": "docs/utilities/commands/file.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "file_elf"
+        ],
+        "version": null,
+        "location": "/usr/bin/file",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "file-5.46"
+      }
+    },
+    {
+      "id": "commands/readelf",
+      "path": "docs/utilities/commands/readelf.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "elf_header"
+        ],
+        "version": null,
+        "location": "/usr/bin/readelf",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "GNU readelf (GNU Binutils for Debian) 2.44"
+      }
+    },
+    {
+      "id": "commands/nm",
+      "path": "docs/utilities/commands/nm.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "elf_symbols"
+        ],
+        "version": null,
+        "location": "/usr/bin/nm",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "GNU nm (GNU Binutils for Debian) 2.44"
+      }
+    },
+    {
+      "id": "commands/objdump",
+      "path": "docs/utilities/commands/objdump.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "elf_dependencies"
+        ],
+        "version": null,
+        "location": "/usr/bin/objdump",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "GNU objdump (GNU Binutils for Debian) 2.44"
+      }
+    },
+    {
+      "id": "commands/strings",
+      "path": "docs/utilities/commands/strings.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "strings"
+        ],
+        "version": null,
+        "location": "/usr/bin/strings",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "GNU strings (GNU Binutils for Debian) 2.44"
+      }
+    },
+    {
+      "id": "commands/xxd",
+      "path": "docs/utilities/commands/xxd.md",
+      "status": "not_located",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "not_located",
+      "evidence": [],
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": null
+      }
+    },
+    {
+      "id": "commands/od",
+      "path": "docs/utilities/commands/od.md",
+      "status": "qualified_limited",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "qualified_limited",
+      "evidence": [],
+      "wp04": {
+        "status": "qualified_limited",
+        "located": true,
+        "controls": [
+          "od"
+        ],
+        "version": null,
+        "location": "/usr/bin/od",
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": 0,
+        "version_probe": "od (GNU coreutils) 9.7"
+      }
+    },
+    {
+      "id": "commands/gdb",
+      "path": "docs/utilities/commands/gdb.md",
+      "status": "not_located",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "not_located",
+      "evidence": [],
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": null
+      }
+    },
+    {
+      "id": "commands/valgrind",
+      "path": "docs/utilities/commands/valgrind.md",
+      "status": "not_located",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "not_located",
+      "evidence": [],
+      "wp04": {
+        "status": "not_located",
+        "located": false,
+        "controls": [],
+        "version": null,
+        "location": null,
+        "evidence": "evidence/engineering/wp04/tool_status.json",
+        "version_probe_exit": null
+      }
+    },
+    {
+      "id": "linguistic-resources/rla-es",
+      "path": "docs/utilities/linguistic-resources/rla-es.md",
+      "status": "located_not_retested",
+      "ttqa_revision": "0.3.3-wp04",
+      "ttqa_status": "located_not_retested",
+      "evidence": [],
+      "wp04": {
+        "status": "located_not_retested",
+        "located": true,
+        "controls": [],
+        "version": null,
+        "location": [
+          "/mnt/data/ttqa_wp04_checkpoint/resources/rla-es-master.zip"
+        ],
+        "evidence": "evidence/engineering/wp04/tool_status.json"
+      },
+      "wp06_01": {
+        "status": "identity_inventory_only",
+        "evidence": "evidence/engineering/wp06_01/inventory",
+        "qualification": "previous status preserved; new qualification pending"
+      },
+      "wp06_02": {
+        "status": "qualified_limited",
+        "evidence": "evidence/engineering/wp06_02",
+        "scope": "RLA source and bounded characterization"
+      }
+    }
+  ],
+  "ttqa_revision": "0.3.3-wp02",
+  "source_revision": "GI05-11 0.11.7",
+  "historical_count": 39,
+  "additional_count": 37,
+  "wp04_revision": "0.3.3-wp04",
+  "wp04_summary": {
+    "functional_transitive": 2,
+    "qualified_limited": 36,
+    "located_not_retested": 51,
+    "not_located": 8
+  },
+  "wp05_02_revision": "0.3.3-wp05-02",
+  "wp05_02_summary": "evidence/engineering/wp05_02/summary.json",
+  "wp05_03_revision": "0.3.3-wp05-03",
+  "wp06_01_revision": "0.3.3-wp06-01",
+  "wp06_01_summary": "evidence/engineering/wp06_01/inventory/summary.json"
+}

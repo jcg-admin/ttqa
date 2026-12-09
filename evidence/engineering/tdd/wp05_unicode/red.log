@@ -1,0 +1,214 @@
+FFFFFFFFFFFF.F                                                           [100%]
+=================================== FAILURES ===================================
+___________________________________ test_nfc ___________________________________
+
+    def test_nfc():
+        """Compone acentos sin eliminar distinciones ni ligaduras."""
+>       assert normalize_text('Me\u0301xico ﬁ') == 'México ﬁ'
+E       AssertionError: assert 'Me\u0301xico \ufb01' == 'M\xe9xico \ufb01'
+E         
+E         - México ﬁ
+E         ?  ^
+E         + México ﬁ
+E         ?  ^^
+
+tests/normalization/test_unicode.py:15: AssertionError
+___________________________________ test_nfd ___________________________________
+
+    def test_nfd():
+        """Descompone formas canónicas."""
+>       assert normalize_text('é', 'NFD') == 'e\u0301'
+E       AssertionError: assert '\xe9' == 'e\u0301'
+E         
+E         - é
+E         + é
+
+tests/normalization/test_unicode.py:20: AssertionError
+__________________________________ test_nfkc ___________________________________
+
+    def test_nfkc():
+        """La compatibilidad es una elección explícita y puede perder forma."""
+>       assert normalize_text('ﬁ ① ²', 'NFKC') == 'fi 1 2'
+E       AssertionError: assert 'ﬁ ① ²' == 'fi 1 2'
+E         
+E         - fi 1 2
+E         + ﬁ ① ²
+
+tests/normalization/test_unicode.py:25: AssertionError
+__________________________________ test_nfkd ___________________________________
+
+    def test_nfkd():
+        """Descompone compatibilidad y equivalencia canónica."""
+>       assert normalize_text('ﬁ é', 'NFKD') == 'fi e\u0301'
+E       AssertionError: assert 'ﬁ é' == 'fi é'
+E         
+E         - fi é
+E         + ﬁ é
+
+tests/normalization/test_unicode.py:30: AssertionError
+______________________________ test_invalid_form _______________________________
+
+    def test_invalid_form():
+        """Rechaza formas desconocidas incluso con texto vacío."""
+>       with pytest.raises(ValueError, match='form'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/normalization/test_unicode.py:35: Failed
+______________________________ test_invalid_text _______________________________
+
+    def test_invalid_text():
+        """Rechaza tipos que no representan texto."""
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'TypeError'>
+
+tests/normalization/test_unicode.py:41: Failed
+____________________________ test_composition_span _____________________________
+
+    def test_composition_span():
+        """Localiza una composición y los caracteres posteriores."""
+        result = normalize_with_spans('Me\u0301xico')
+        assert result.original == 'Me\u0301xico'
+>       assert result.text == 'México'
+E       AssertionError: assert 'Me\u0301xico' == 'M\xe9xico'
+E         
+E         - México
+E         ?  ^
+E         + México
+E         ?  ^^
+
+tests/normalization/test_unicode.py:49: AssertionError
+_____________________________ test_expansion_span ______________________________
+
+    def test_expansion_span():
+        """Dos caracteres derivados pueden tener un mismo origen."""
+        result = normalize_with_spans('aﬁb', 'NFKC')
+>       assert result.text == 'afib'
+E       AssertionError: assert 'aﬁb' == 'afib'
+E         
+E         - afib
+E         + aﬁb
+
+tests/normalization/test_unicode.py:57: AssertionError
+_____________________________ test_reordered_marks _____________________________
+
+    def test_reordered_marks():
+        """El intervalo conservador incluye las marcas reordenadas."""
+        result = normalize_with_spans('q\u0307\u0323x', 'NFD')
+>       assert result.text == 'q\u0323\u0307x'
+E       AssertionError: assert 'q\u0307\u0323x' == 'q\u0323\u0307x'
+E         
+E         - q̣̇x
+E         ?   -
+E         + q̣̇x
+E         ?  +
+
+tests/normalization/test_unicode.py:64: AssertionError
+_________________________________ test_hangul __________________________________
+
+    def test_hangul():
+        """No separa una composición Hangul entre localizadores."""
+        result = normalize_with_spans('x\u1100\u1161\u11a8y')
+>       assert result.text == 'x각y'
+E       AssertionError: assert 'x\u1100\u1161\u11a8y' == 'x\uac01y'
+E         
+E         - x각y
+E         + x각y
+
+tests/normalization/test_unicode.py:72: AssertionError
+______________________________ test_invalid_span _______________________________
+
+    def test_invalid_span():
+        """Rechaza intervalos vacíos, negativos o fuera del resultado."""
+        result = normalize_with_spans('a')
+        for start, end in [(0, 0), (-1, 1), (0, 2), (True, 1)]:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/normalization/test_unicode.py:80: Failed
+_______________________________ test_whitespace ________________________________
+
+    def test_whitespace():
+        """Preserva el contrato histórico separado de Unicode."""
+>       assert collapse_whitespace(' \n A\u00a0B\t ') == 'A B'
+E       AssertionError: assert ' \n A\xa0B\t ' == 'A B'
+E         
+E         - A B
+E         +  
+E         +  A B
+
+tests/normalization/test_unicode.py:86: AssertionError
+______________________________ test_combinations _______________________________
+
+    def test_combinations():
+        """Contrasta combinaciones con la implementación estándar completa."""
+        alphabet = ['a', 'é', '\u0301', '\u0323', '\u1100', '\u1161',
+                    '\u11a8', 'ﬁ', '\u0344', '\u0f73', '😀']
+        for form in ('NFC', 'NFD', 'NFKC', 'NFKD'):
+            for parts in itertools.product(alphabet, repeat=2):
+                source = ''.join(parts)
+                result = normalize_with_spans(source, form)
+                assert result.text == unicodedata.normalize(form, source)
+>               assert len(result.spans) == len(result.text)
+E               AssertionError: assert 0 == 2
+E                +  where 0 = len(())
+E                +    where () = NormalizedText(original='aa', text='aa', spans=(), form='NFC', coarse_mapping=False).spans
+E                +  and   2 = len('aa')
+E                +    where 'aa' = NormalizedText(original='aa', text='aa', spans=(), form='NFC', coarse_mapping=False).text
+
+tests/normalization/test_unicode.py:104: AssertionError
+=========================== short test summary info ============================
+FAILED tests/normalization/test_unicode.py::test_nfc - AssertionError: assert 'Me\u0301xico \ufb01' == 'M\xe9xico \ufb01'
+  
+  - México ﬁ
+  ?  ^
+  + México ﬁ
+  ?  ^^
+FAILED tests/normalization/test_unicode.py::test_nfd - AssertionError: assert '\xe9' == 'e\u0301'
+  
+  - é
+  + é
+FAILED tests/normalization/test_unicode.py::test_nfkc - AssertionError: assert 'ﬁ ① ²' == 'fi 1 2'
+  
+  - fi 1 2
+  + ﬁ ① ²
+FAILED tests/normalization/test_unicode.py::test_nfkd - AssertionError: assert 'ﬁ é' == 'fi é'
+  
+  - fi é
+  + ﬁ é
+FAILED tests/normalization/test_unicode.py::test_invalid_form - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/normalization/test_unicode.py::test_invalid_text - Failed: DID NOT RAISE <class 'TypeError'>
+FAILED tests/normalization/test_unicode.py::test_composition_span - AssertionError: assert 'Me\u0301xico' == 'M\xe9xico'
+  
+  - México
+  ?  ^
+  + México
+  ?  ^^
+FAILED tests/normalization/test_unicode.py::test_expansion_span - AssertionError: assert 'aﬁb' == 'afib'
+  
+  - afib
+  + aﬁb
+FAILED tests/normalization/test_unicode.py::test_reordered_marks - AssertionError: assert 'q\u0307\u0323x' == 'q\u0323\u0307x'
+  
+  - q̣̇x
+  ?   -
+  + q̣̇x
+  ?  +
+FAILED tests/normalization/test_unicode.py::test_hangul - AssertionError: assert 'x\u1100\u1161\u11a8y' == 'x\uac01y'
+  
+  - x각y
+  + x각y
+FAILED tests/normalization/test_unicode.py::test_invalid_span - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/normalization/test_unicode.py::test_whitespace - AssertionError: assert ' \n A\xa0B\t ' == 'A B'
+  
+  - A B
+  +  
+  +  A B
+FAILED tests/normalization/test_unicode.py::test_combinations - AssertionError: assert 0 == 2
+ +  where 0 = len(())
+ +    where () = NormalizedText(original='aa', text='aa', spans=(), form='NFC', coarse_mapping=False).spans
+ +  and   2 = len('aa')
+ +    where 'aa' = NormalizedText(original='aa', text='aa', spans=(), form='NFC', coarse_mapping=False).text
+13 failed, 1 passed in 0.10s

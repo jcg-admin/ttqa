@@ -1,0 +1,13 @@
+{
+  "task_id": "chapter-01-production",
+  "source": {
+    "path": "production/chapter-01/page_candidates.json",
+    "sha256": "b37345446703df165e5476ba523897b46473ed1bc5529ec91d7ea354e90739bf"
+  },
+  "result": {
+    "path": "production/chapter-01/chapter_01_es_mx_draft.pdf",
+    "sha256": "b4ca07f27ec78b7426fb194a2570ccc7ca5f716e8c53de13890e8d64b4b3d153"
+  },
+  "provenance": "reorganización 0.3.3; resultados históricos no modificados",
+  "recovery": "recovery.json"
+}

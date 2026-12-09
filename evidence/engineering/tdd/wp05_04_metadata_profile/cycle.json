@@ -1,0 +1,146 @@
+{
+  "requirement_id": "wp05_04_metadata_profile",
+  "red_reason": "Expected missing behavior, see RED log.",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "review": "Recorded stages; integrated final regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/compare_pdf_engines.py.txt",
+        "bytes": 2518,
+        "sha256": "0c3b07e422a5348abc7d6a0215f8c7bce85fbff5389179f116d4184f5eaf17b2"
+      },
+      "test": {
+        "path": "red/test_pdf_metadata_profile.py.txt",
+        "bytes": 5613,
+        "sha256": "bdd16c74629942c3220f13a77aa8a133171a9be476ffc4410a40db6fe62c5325"
+      },
+      "inputs": [
+        {
+          "path": "red/compare_pdf_engines.py.txt",
+          "bytes": 2518,
+          "sha256": "0c3b07e422a5348abc7d6a0215f8c7bce85fbff5389179f116d4184f5eaf17b2"
+        },
+        {
+          "path": "red/pdf.py.txt",
+          "bytes": 8811,
+          "sha256": "853b9f11c6e808221a00628fc83d65fc83c3351e0f15624cd1dfcd6163007190"
+        },
+        {
+          "path": "red/pdf_fixtures.py.txt",
+          "bytes": 4207,
+          "sha256": "a182a5b746f96dfbbbd5ec1906c884c2939e6fb4f62f389db3fdeced6d623188"
+        },
+        {
+          "path": "red/test_pdf_metadata_profile.py.txt",
+          "bytes": 5613,
+          "sha256": "bdd16c74629942c3220f13a77aa8a133171a9be476ffc4410a40db6fe62c5325"
+        },
+        {
+          "path": "red/named.pdf",
+          "bytes": 1434,
+          "sha256": "ec7f61614e613a130a67f9cc9eef9fe3c5f51cf3189274dbae542ef6c03e05fe"
+        }
+      ],
+      "log": {
+        "path": "red.log",
+        "bytes": 9188,
+        "sha256": "efea12f902321bdc471fdd3e45929a0505106e34f157ac43a6871493d969efc4"
+      },
+      "exit_code": 1
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/compare_pdf_engines.py.txt",
+        "bytes": 3892,
+        "sha256": "3c326dfb5032b92a1d9c2d80ac7bd00263d2dfa138a01d4d845b9972cb9e4d34"
+      },
+      "test": {
+        "path": "green/test_pdf_metadata_profile.py.txt",
+        "bytes": 5613,
+        "sha256": "bdd16c74629942c3220f13a77aa8a133171a9be476ffc4410a40db6fe62c5325"
+      },
+      "inputs": [
+        {
+          "path": "green/compare_pdf_engines.py.txt",
+          "bytes": 3892,
+          "sha256": "3c326dfb5032b92a1d9c2d80ac7bd00263d2dfa138a01d4d845b9972cb9e4d34"
+        },
+        {
+          "path": "green/pdf.py.txt",
+          "bytes": 10261,
+          "sha256": "96e5e70894a0b052861173f696af6414511e0efdf5e734257b57290fbf2f1377"
+        },
+        {
+          "path": "green/pdf_fixtures.py.txt",
+          "bytes": 4207,
+          "sha256": "a182a5b746f96dfbbbd5ec1906c884c2939e6fb4f62f389db3fdeced6d623188"
+        },
+        {
+          "path": "green/test_pdf_metadata_profile.py.txt",
+          "bytes": 5613,
+          "sha256": "bdd16c74629942c3220f13a77aa8a133171a9be476ffc4410a40db6fe62c5325"
+        },
+        {
+          "path": "green/named.pdf",
+          "bytes": 1434,
+          "sha256": "ec7f61614e613a130a67f9cc9eef9fe3c5f51cf3189274dbae542ef6c03e05fe"
+        }
+      ],
+      "log": {
+        "path": "green.log",
+        "bytes": 115,
+        "sha256": "8412ee7cfeba438e6a419f7e392ff4b8a871ec61f07b2ae6364b5a1d54e3ef60"
+      },
+      "exit_code": 0
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/compare_pdf_engines.py.txt",
+        "bytes": 3892,
+        "sha256": "3c326dfb5032b92a1d9c2d80ac7bd00263d2dfa138a01d4d845b9972cb9e4d34"
+      },
+      "test": {
+        "path": "refactor/test_pdf_metadata_profile.py.txt",
+        "bytes": 5613,
+        "sha256": "bdd16c74629942c3220f13a77aa8a133171a9be476ffc4410a40db6fe62c5325"
+      },
+      "inputs": [
+        {
+          "path": "refactor/compare_pdf_engines.py.txt",
+          "bytes": 3892,
+          "sha256": "3c326dfb5032b92a1d9c2d80ac7bd00263d2dfa138a01d4d845b9972cb9e4d34"
+        },
+        {
+          "path": "refactor/named.pdf",
+          "bytes": 1434,
+          "sha256": "ec7f61614e613a130a67f9cc9eef9fe3c5f51cf3189274dbae542ef6c03e05fe"
+        },
+        {
+          "path": "refactor/pdf.py.txt",
+          "bytes": 10261,
+          "sha256": "96e5e70894a0b052861173f696af6414511e0efdf5e734257b57290fbf2f1377"
+        },
+        {
+          "path": "refactor/pdf_fixtures.py.txt",
+          "bytes": 4207,
+          "sha256": "a182a5b746f96dfbbbd5ec1906c884c2939e6fb4f62f389db3fdeced6d623188"
+        },
+        {
+          "path": "refactor/test_pdf_metadata_profile.py.txt",
+          "bytes": 5613,
+          "sha256": "bdd16c74629942c3220f13a77aa8a133171a9be476ffc4410a40db6fe62c5325"
+        }
+      ],
+      "log": {
+        "path": "refactor.log",
+        "bytes": 612,
+        "sha256": "c4cd785d156570461831fbd4923215d146dbe12a188b4fca5fc2e3bbf81ce6c1"
+      },
+      "exit_code": 0
+    }
+  ]
+}

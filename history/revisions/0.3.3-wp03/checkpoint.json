@@ -1,0 +1,105 @@
+{
+  "revision": "0.3.3",
+  "parent_sha256": "282630d5b4d02288a3eb233a321513d703f36ba7ff8734d36063bf9767db5d3c",
+  "pc03": {
+    "P24-DEF": "open",
+    "P12-SEC12": "open",
+    "P452-BA": "open",
+    "P452-ANALYST": "open",
+    "P24-FIGURE": "open",
+    "P111-TABLE": "open",
+    "P503-ANALYZE": "open",
+    "P480-APPENDIX-B": "open",
+    "P481-APPENDIX-B": "open"
+  },
+  "accepted_memory_count": 0,
+  "next": [
+    "resolver las alertas localizadas con PT05 y contexto A19",
+    "evaluación semántica separada de batch-001",
+    "alineación por bloques y evaluación del capítulo 1",
+    "producción del capítulo 2"
+  ],
+  "source_sha256": "7869776a48c8b53a0a2d51e17036d6f7dc55a5a92ac924e4195904b4a82ee00b",
+  "inventory": {
+    "physical_pages": 514,
+    "physical_blocks": 11340,
+    "semantic_inventory": "partial"
+  },
+  "chapter_01": {
+    "source_pages": [
+      11,
+      20
+    ],
+    "draft_pages": 10,
+    "status": "provisional_not_accepted",
+    "outside_chapter_links_pending": 2
+  },
+  "exchange_sha256": "755e42161723adff087d320f5918751f4882fbc31e5f052fd89d93a6d3d7d923",
+  "receiver_tests": 14,
+  "structural_checks": 32,
+  "structural_regressions": 5,
+  "parent": "0.3.2",
+  "orthography": {
+    "status": "qualified_limited",
+    "resource": "expanded",
+    "identity": {
+      "archive": "es_MX-es_MX.tar.gz",
+      "member_prefix": "es_MX-es_MX/es_MX",
+      "declared_entries": 66663,
+      "actual_entries": 66663,
+      "aff_sha256": "d966cb748e4a688ed75ec84b50c0835ac438e5325ee4fce703a093794f9cba7e",
+      "dic_sha256": "ad8b55c780666986eee038cc6f290e88779058429d77cb73f312d6daad584d08"
+    },
+    "counts": {
+      "recognized": 2897,
+      "policy_excluded": 547,
+      "review": 78
+    },
+    "review_unique": 41,
+    "generation": "not_qualified"
+  },
+  "change_scope": "organization_only",
+  "previous_checkpoint": "history/revisions/0.3.2/checkpoint.json",
+  "previous_pending_0_3_0": [
+    "evaluación separada real batch-001 y recepción",
+    "cotejo semántico independiente batch-002",
+    "segmentación semántica y revisión visual de bloques",
+    "reconstrucción de capítulo completo"
+  ],
+  "consolidation_provenance": "evidence/consolidation_provenance.json",
+  "workspace": ".agents/workspace/README.md",
+  "exchange_contract": "exchange/batch-001/contracts/0.3.0",
+  "disposition": "history/changes.json",
+  "implementation": {
+    "target_release": "0.3.4",
+    "checkpoint_label": "0.3.3-wp03",
+    "completed_scope": "WP01, WP02, WP03 engineering policy limited",
+    "next_package": "WP04",
+    "previous_implementation": "not_recovered",
+    "baseline_evidence": "evidence/engineering/baseline",
+    "publication_policy": "publish each package before next package; no nested historical releases",
+    "completed_packages": [
+      "WP01",
+      "WP02",
+      "WP03"
+    ],
+    "wp02_evidence": "evidence/engineering/code_inventory",
+    "wp02_tdd": "evidence/engineering/tdd",
+    "wp02_status": "completed_limited",
+    "code_promoted": 0,
+    "historical_functional_tests": "not_reexecuted_in_wp02",
+    "utility_catalog_count": 76,
+    "wp03_status": "completed_limited",
+    "engineering_authority": "docs/engineering/engineering_conventions.md",
+    "linguistic_plan": "docs/engineering/linguistic_capabilities_plan.md",
+    "linguistic_implementation": "planned_for_wp06_if_justified",
+    "wp03_evidence": "evidence/engineering/wp03",
+    "wp03_tests": 31,
+    "wp03_tdd": "evidence/engineering/tdd/wp03_policy/cycle.json",
+    "engineering_controls": {
+      "EC04": "documented",
+      "EC06": "wp03_checker_cycle_verified"
+    },
+    "remaining_style_review": "historical findings retained by locator"
+  }
+}

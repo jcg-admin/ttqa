@@ -1,0 +1,157 @@
+[
+  {
+    "input": "production/batch-001/candidates/P12-SEC12-r2.json",
+    "input_sha256": "d925afa38d396cafb32f627156206b1edbbc20df6b789ac8dd7961572d95e0f3",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "recognized": 185,
+      "policy_excluded": 19,
+      "review": 10
+    },
+    "semantic_acceptance": "not_established",
+    "next": "revisar alertas según contexto y PT05"
+  },
+  {
+    "input": "production/batch-001/candidates/P24-DEF-r2.json",
+    "input_sha256": "8a7eecae24ed6ad58905c7686019eee2d068c4c0613482b4870747b3c08ed49b",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "policy_excluded": 6,
+      "recognized": 31
+    },
+    "semantic_acceptance": "not_established",
+    "next": "conservar control; continuar evaluación semántica"
+  },
+  {
+    "input": "production/batch-001/candidates/P452-ANALYST-r2.json",
+    "input_sha256": "a1f1c8e30ca87a12ef5765d64417ba7d8b4b9ecf8e52b94f751bdb9df87ed0ac",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "policy_excluded": 6,
+      "recognized": 26,
+      "review": 1
+    },
+    "semantic_acceptance": "not_established",
+    "next": "revisar alertas según contexto y PT05"
+  },
+  {
+    "input": "production/batch-001/candidates/P452-BA-r2.json",
+    "input_sha256": "2a22c16193c7da367985aedbdb62744d6a8ad7c668ba41dcb4287a126c379410",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "policy_excluded": 3,
+      "recognized": 26
+    },
+    "semantic_acceptance": "not_established",
+    "next": "conservar control; continuar evaluación semántica"
+  },
+  {
+    "input": "production/batch-002/candidates/P111-TABLE-r2.json",
+    "input_sha256": "9e8ebf5b139059feb09550d84006a71914def44d826c3b97b6eb447aa36310ab",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "recognized": 199,
+      "policy_excluded": 30
+    },
+    "semantic_acceptance": "not_established",
+    "next": "conservar control; continuar evaluación semántica"
+  },
+  {
+    "input": "production/batch-002/candidates/P24-FIGURE-r1.json",
+    "input_sha256": "433d5ef37627dc8e198d6ad5690044397b0e2fe7c11b5e372ab25a0bea6abece",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "recognized": 2,
+      "policy_excluded": 6,
+      "review": 1
+    },
+    "semantic_acceptance": "not_established",
+    "next": "revisar alertas según contexto y PT05"
+  },
+  {
+    "input": "production/batch-002/candidates/P480-APPENDIX-B-r1.json",
+    "input_sha256": "e677e771631e4d1e5cf9010aef0a35f51e612a6f85b3f839eac567cd208f4045",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "recognized": 1,
+      "policy_excluded": 98
+    },
+    "semantic_acceptance": "not_established",
+    "next": "conservar control; continuar evaluación semántica"
+  },
+  {
+    "input": "production/batch-002/candidates/P481-APPENDIX-B-r1.json",
+    "input_sha256": "443c232e34fe00dfe3d0d6bff582f5e70a42c699ce64905f859c7e324ce6b00e",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "recognized": 1,
+      "policy_excluded": 119
+    },
+    "semantic_acceptance": "not_established",
+    "next": "conservar control; continuar evaluación semántica"
+  },
+  {
+    "input": "production/batch-002/candidates/P503-ANALYZE-r2.json",
+    "input_sha256": "9669a47ae6795408364bc9c8632024d52d602bc19253d69f76629de4953c98cf",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "review": 7,
+      "policy_excluded": 2,
+      "recognized": 1
+    },
+    "semantic_acceptance": "not_established",
+    "next": "revisar alertas según contexto y PT05"
+  },
+  {
+    "input": "production/chapter-01/page_candidates.json",
+    "input_sha256": "b37345446703df165e5476ba523897b46473ed1bc5529ec91d7ea354e90739bf",
+    "available": true,
+    "recovered": true,
+    "included_in_orthography_operation": true,
+    "artifact": "evidence/orthographic_audit.json",
+    "structural_verification": "test_audit",
+    "counts": {
+      "recognized": 2425,
+      "policy_excluded": 258,
+      "review": 59
+    },
+    "semantic_acceptance": "not_established",
+    "next": "revisar alertas según contexto y PT05"
+  }
+]

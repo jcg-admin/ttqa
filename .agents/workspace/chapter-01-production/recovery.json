@@ -1,0 +1,6 @@
+{
+  "task_id": "chapter-01-production",
+  "next": "Alinear bloques, corregir, evaluar y reconciliar enlaces.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

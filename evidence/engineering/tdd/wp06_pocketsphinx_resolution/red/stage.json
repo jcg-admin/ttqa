@@ -1,0 +1,25 @@
+{
+  "stage": "red",
+  "exit_code": 1,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/research/test_pocketsphinx_model.py",
+  "source": {
+    "path": "red/source.py.txt",
+    "sha256": "15dbaf67333f6109513bba4878d24d62e8232ae2c770eae52aa24d130fcc86a5",
+    "bytes": 259
+  },
+  "test": {
+    "path": "red/test.py.txt",
+    "sha256": "b0d109c349bbf3f0edefdfca7492f12a0000ae554663f0a14e9c06b055e48ae3",
+    "bytes": 2339
+  },
+  "log": {
+    "path": "red/log.txt",
+    "sha256": "f6029e6092748aae804bdb665232d9e3596d00a06d6d18015dbc798840e3fd61",
+    "bytes": 7810
+  },
+  "inputs": {
+    "path": "red/inputs.sha256",
+    "sha256": "8b15d4cf58b179f8fa02b963385beed89d1c842ea3c4239fb10bbbbfe70bb424",
+    "bytes": 158
+  }
+}

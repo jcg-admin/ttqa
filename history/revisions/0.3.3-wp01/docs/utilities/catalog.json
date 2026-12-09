@@ -1,0 +1,1089 @@
+{
+  "revision": "0.11.7",
+  "entries": [
+    {
+      "id": "native/libespeak",
+      "path": "docs/utilities/native/libespeak.md",
+      "version": "1.48.15",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/espeak.json",
+        "iteration-0.11.7/native-espeak.wav"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "libespeak.so.1"
+    },
+    {
+      "id": "native/libhunspell",
+      "path": "docs/utilities/native/libhunspell.md",
+      "version": "1.7.2",
+      "status": "functional_partial_generation",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.6/morphology.csv",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/hunspell.json"
+      ],
+      "ttqa_revision": "0.3.1",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Reconocimiento, sugerencias, análisis y raíces en es-MX; generación no cualificada.",
+      "ttqa_evidence": [
+        "evidence/resource_inventory.json",
+        "evidence/qualification.json",
+        "evidence/orthographic_audit.json",
+        "evidence/regressions.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "libhunspell-1.7.so.0"
+    },
+    {
+      "id": "native/libicuuc",
+      "path": "docs/utilities/native/libicuuc.md",
+      "version": "76.1",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.7/icu.c",
+        "iteration-0.11.7/icu.log"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Normalización y locale mediante ICU; prueba C original repetida.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "libicuuc.so.76"
+    },
+    {
+      "id": "native/libicui18n",
+      "path": "docs/utilities/native/libicui18n.md",
+      "version": "76.1",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "controls.json",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.7/icu.c",
+        "iteration-0.11.7/icu.log"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Detección de caracteres confundibles.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "libicui18n.so.76"
+    },
+    {
+      "id": "native/libicudata",
+      "path": "docs/utilities/native/libicudata.md",
+      "version": "76.1",
+      "status": "located",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Datos de ICU usados transitivamente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "libicudata.so.76"
+    },
+    {
+      "id": "python/ctypes",
+      "path": "docs/utilities/python/ctypes.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/pocketsphinx_probe.py"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Acceso directo a Hunspell.",
+      "ttqa_evidence": [
+        "evidence/hunspell.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual"
+    },
+    {
+      "id": "python/subprocess",
+      "path": "docs/utilities/python/subprocess.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual"
+    },
+    {
+      "id": "python/unicodedata",
+      "path": "docs/utilities/python/unicodedata.md",
+      "version": "biblioteca estándar",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "NFC y NFKC derivadas; original inalterado.",
+      "ttqa_evidence": [
+        "evidence/unicode.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual"
+    },
+    {
+      "id": "python/importlib-metadata",
+      "path": "docs/utilities/python/importlib-metadata.md",
+      "version": "biblioteca estándar",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Censo de versiones Python.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual"
+    },
+    {
+      "id": "python/hashlib",
+      "path": "docs/utilities/python/hashlib.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Verificación de identidad e integridad, no de significado.",
+      "ttqa_evidence": [
+        "evidence/source_integrity.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual"
+    },
+    {
+      "id": "python/rapidfuzz",
+      "path": "docs/utilities/python/rapidfuzz.md",
+      "version": "3.14.3",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "run.py",
+        "iteration-0.11.5/execute.py",
+        "iteration-0.11.5/priority_screening.csv",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/priority_phonetics.csv",
+        "iteration-0.11.7/select.py",
+        "iteration-0.11.7/priority_screening.csv"
+      ],
+      "document_revision": "0.11.5",
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Recuperación de candidatos PT05; no aceptación de términos.",
+      "ttqa_evidence": [
+        "evidence/terminology_retrieval.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "3.14.3",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/textblob",
+      "path": "docs/utilities/python/textblob.md",
+      "version": "0.19.0",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "run.py"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "0.19.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/numpy",
+      "path": "docs/utilities/python/numpy.md",
+      "version": "2.3.5",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Operaciones numéricas en la recuperación léxica.",
+      "ttqa_evidence": [
+        "evidence/context_retrieval.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "2.3.5",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/scipy",
+      "path": "docs/utilities/python/scipy.md",
+      "version": "1.17.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional_transitive",
+      "ttqa_purpose": "Matrices dispersas en TF-IDF.",
+      "ttqa_evidence": [
+        "evidence/context_retrieval.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "1.17.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/scikit-learn",
+      "path": "docs/utilities/python/scikit-learn.md",
+      "version": "1.8.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "TF-IDF de nueve unidades; A19 explícito prevalece sobre ranking.",
+      "ttqa_evidence": [
+        "evidence/context_retrieval.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "1.8.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/pyphen",
+      "path": "docs/utilities/python/pyphen.md",
+      "version": "0.17.2",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.5/execute.py",
+        "iteration-0.11.5/priority_screening.csv"
+      ],
+      "document_revision": "0.11.5",
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Separación silábica es; no se demostró variante es-MX.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "0.17.2",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/cmudict",
+      "path": "docs/utilities/python/cmudict.md",
+      "version": "1.1.3",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": "1.1.3",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/faker",
+      "path": "docs/utilities/python/faker.md",
+      "version": "40.1.2",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "40.1.2",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "commands/espeak",
+      "path": "docs/utilities/commands/espeak.md",
+      "version": "1.48.15",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.6/control-es-la.wav",
+        "iteration-0.11.6/control-en-us.wav"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "/usr/bin/espeak"
+    },
+    {
+      "id": "commands/uconv",
+      "path": "docs/utilities/commands/uconv.md",
+      "version": "2.1 / ICU 76.1",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/uconv"
+    },
+    {
+      "id": "commands/ldconfig",
+      "path": "docs/utilities/commands/ldconfig.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/sbin/ldconfig"
+    },
+    {
+      "id": "commands/dpkg-query",
+      "path": "docs/utilities/commands/dpkg-query.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/dpkg-query"
+    },
+    {
+      "id": "commands/pkg-config",
+      "path": "docs/utilities/commands/pkg-config.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Resolución de interfaces ICU.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/bin/pkg-config"
+    },
+    {
+      "id": "commands/sha256sum",
+      "path": "docs/utilities/commands/sha256sum.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Identidad del PDF original.",
+      "ttqa_evidence": [
+        "evidence/pdf_census.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/bin/sha256sum"
+    },
+    {
+      "id": "commands/pip",
+      "path": "docs/utilities/commands/pip.md",
+      "version": "25.1.1",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/opt/pyvenv/bin/pip"
+    },
+    {
+      "id": "commands/venv",
+      "path": "docs/utilities/commands/venv.md",
+      "version": "no registrada por separado",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "commands/uv",
+      "path": "docs/utilities/commands/uv.md",
+      "version": "0.10.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/opt/pyvenv/bin/uv"
+    },
+    {
+      "id": "linguistic-resources/hunspell-en-us",
+      "path": "docs/utilities/linguistic-resources/hunspell-en-us.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Diccionario inglés con controles positivos y negativos.",
+      "ttqa_evidence": [
+        "evidence/hunspell.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/share/hunspell/en_US.aff y en_US.dic"
+    },
+    {
+      "id": "linguistic-resources/pocketsphinx",
+      "path": "docs/utilities/linguistic-resources/pocketsphinx.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/priority_phonetics.csv",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json",
+        "iteration-0.11.7/select.py",
+        "iteration-0.11.7/priority_screening.csv"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "linguistic-resources/textblob-en-spelling",
+      "path": "docs/utilities/linguistic-resources/textblob-en-spelling.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "linguistic-resources/textblob-en-lexicon",
+      "path": "docs/utilities/linguistic-resources/textblob-en-lexicon.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "located",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "linguistic-resources/espeak-data",
+      "path": "docs/utilities/linguistic-resources/espeak-data.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "linguistic-resources/pyphen-dictionaries",
+      "path": "docs/utilities/linguistic-resources/pyphen-dictionaries.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Patrones genéricos es; no diccionario ortográfico.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/opt/pyvenv/lib/python3.13/site-packages/pyphen/dictionaries/hyph_es.dic"
+    },
+    {
+      "id": "linguistic-resources/cmudict-data",
+      "path": "docs/utilities/linguistic-resources/cmudict-data.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "linguistic-resources/faker-providers",
+      "path": "docs/utilities/linguistic-resources/faker-providers.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "historical_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "commands/gcc",
+      "path": "docs/utilities/commands/gcc.md",
+      "version": "14.2.0",
+      "status": "functional",
+      "evidence": [
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.6/native_dependencies.txt"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Compilación del control C de ICU.",
+      "ttqa_evidence": [
+        "evidence/icu.log"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": null,
+      "current_location": "/usr/bin/gcc"
+    },
+    {
+      "id": "python/wave",
+      "path": "docs/utilities/python/wave.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/native-espeak.wav"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual"
+    },
+    {
+      "id": "native/libpocketsphinx",
+      "path": "docs/utilities/native/libpocketsphinx.md",
+      "version": "ABI 3",
+      "status": "functional_basic",
+      "evidence": [
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "libpocketsphinx.so.3"
+    },
+    {
+      "id": "native/libsphinxbase",
+      "path": "docs/utilities/native/libsphinxbase.md",
+      "version": "ABI 3",
+      "status": "functional_basic",
+      "evidence": [
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json"
+      ],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located_not_retested",
+      "ttqa_purpose": "Conservar como recurso de referencia; no hay prueba específica TTQA en esta revisión.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "diferida: audio/fonética, fuera del objetivo inmediato de PDF escrito",
+      "current_version": null,
+      "current_location": "libsphinxbase.so.3"
+    },
+    {
+      "id": "python/pymupdf",
+      "path": "docs/utilities/python/pymupdf.md",
+      "version": "1.26.7",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Censo 514 páginas; reproducción de tabla e índice.",
+      "ttqa_evidence": [
+        "evidence/destination_replay/pilot_results.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "1.26.7",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/pdfplumber",
+      "path": "docs/utilities/python/pdfplumber.md",
+      "version": "0.11.9",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Apertura de 514 páginas, extracción de siete muestras.",
+      "ttqa_evidence": [
+        "evidence/pdf_census.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "0.11.9",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/pypdf",
+      "path": "docs/utilities/python/pypdf.md",
+      "version": "5.9.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Conteo independiente de páginas.",
+      "ttqa_evidence": [
+        "evidence/pdf_census.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "5.9.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/reportlab",
+      "path": "docs/utilities/python/reportlab.md",
+      "version": "4.4.9",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Composición sintética con fuente Unicode y enlace.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "4.4.9",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/pillow",
+      "path": "docs/utilities/python/pillow.md",
+      "version": "12.3.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Lectura de render y dimensiones.",
+      "ttqa_evidence": [
+        "evidence/composition.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "12.3.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/fonttools",
+      "path": "docs/utilities/python/fonttools.md",
+      "version": "4.63.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Inspección de fuentes pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "4.63.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/jsonschema",
+      "path": "docs/utilities/python/jsonschema.md",
+      "version": "4.26.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Recepción original y diez pruebas de intercambio.",
+      "ttqa_evidence": [
+        "evidence/exchange_replay/test_results.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "4.26.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/lxml",
+      "path": "docs/utilities/python/lxml.md",
+      "version": "6.1.1",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Intercambio XML pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "6.1.1",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/spacy",
+      "path": "docs/utilities/python/spacy.md",
+      "version": "3.8.11",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Modelos y segmentación aún no cualificados.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "3.8.11",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/language-tool-python",
+      "path": "docs/utilities/python/language-tool-python.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "unavailable",
+      "ttqa_purpose": "No instalado según metadata; servicio no investigado.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": null
+    },
+    {
+      "id": "python/pytest",
+      "path": "docs/utilities/python/pytest.md",
+      "version": "9.0.2",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Framework de pruebas candidato; no se utilizó para estos controles.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "9.0.2",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/pypdfium2",
+      "path": "docs/utilities/python/pypdfium2.md",
+      "version": "5.8.0",
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Renderizador alternativo pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": "5.8.0",
+      "current_location": "Distribución del intérprete actual; consultar importlib.metadata"
+    },
+    {
+      "id": "python/sqlite3",
+      "path": "docs/utilities/python/sqlite3.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "functional",
+      "ttqa_purpose": "Control transaccional en memoria de nueve IDs únicos.",
+      "ttqa_evidence": [
+        "evidence/sqlite_control.json"
+      ],
+      "ttqa_priority": "alta o media según actividad; alcance limitado a la prueba",
+      "current_version": "Python 3.13.5",
+      "current_location": "Biblioteca estándar / intérprete actual"
+    },
+    {
+      "id": "linguistic-resources/hunspell-es-mx",
+      "path": "docs/utilities/linguistic-resources/hunspell-es-mx.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.3.1",
+      "ttqa_status": "qualified_limited",
+      "ttqa_purpose": "Reconocimiento, sugerencias, análisis y raíces en es-MX; generación no cualificada.",
+      "ttqa_evidence": [
+        "evidence/resource_inventory.json",
+        "evidence/qualification.json",
+        "evidence/orthographic_audit.json",
+        "evidence/regressions.log"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "resources/expanded/es_MX.aff + es_MX.dic"
+    },
+    {
+      "id": "commands/pdftoppm",
+      "path": "docs/utilities/commands/pdftoppm.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Renderizador alternativo localizado.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/pdftoppm"
+    },
+    {
+      "id": "commands/pdftotext",
+      "path": "docs/utilities/commands/pdftotext.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Extractor alternativo localizado.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/pdftotext"
+    },
+    {
+      "id": "commands/fc-list",
+      "path": "docs/utilities/commands/fc-list.md",
+      "version": null,
+      "status": "new_candidate",
+      "evidence": [],
+      "ttqa_revision": "0.1.0",
+      "ttqa_status": "located",
+      "ttqa_purpose": "Inventario de fuentes pendiente.",
+      "ttqa_evidence": [
+        "evidence/environment.json"
+      ],
+      "ttqa_priority": "por determinar mediante prueba y requisito concreto",
+      "current_version": null,
+      "current_location": "/usr/bin/fc-list"
+    }
+  ],
+  "ttqa_revision": "0.1.0",
+  "source_revision": "GI05-11 0.11.7",
+  "historical_count": 39,
+  "additional_count": 17
+}

@@ -1,0 +1,53 @@
+namespace,id,scope,candidate_responsibility,status_or_limit,authority_or_evidence
+plan_WP06_A,WP06-A01,Identificar necesidades de integración nativa.,B01,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A02,Recuperar bibliotecas y encabezados.,B04,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A03,Identificar versiones y ABI.,B04,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A04,Examinar interfaces y símbolos.,B02/B03/B04,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A05,Analizar formatos binarios cuando sea necesario.,B03/B04,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A06,Revisar licenciamiento y restricciones.,B04/B07,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A07,Comparar alternativas Python y C.,B01/B05,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A08,Establecer contratos de memoria y errores.,B04,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A09,Crear fixtures nativos.,B02/B03/B05,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A10,Aplicar TDD.,B05,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A11,Compilar y ejecutar pruebas.,B03/B05,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A12,Evaluar advertencias y sanitizadores disponibles.,B04/B05,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A13,Integrar con Python.,B05,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A14,Ejecutar pruebas de integración.,B06,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+plan_WP06_A,WP06-A15,"Preservar fuentes, encabezados y evidencia.",B07,mapping_proposed_not_equivalence,Plan base §13.4; evaluación de contrato pendiente
+linguistic_WP06_L,WP06-L01,Recuperar inventario de recursos e interfaces lingüísticas de GI05 y TTQA,WP06-01,completed_limited_reported,"linguistic_capabilities_plan.md; Identidad de archivos, versiones, licencias, evidencia y alcance previo"
+linguistic_WP06_L,WP06-L02,"Investigar RLA-ES (convertir, convertir2, extraer y scripts de generación realmente localizados)",WP06-02,completed_limited_reported,"linguistic_capabilities_plan.md; Contrato observado desde fuente; entradas, salidas, errores y relaciones con .aff/.dic; ninguna ejecución no justificada"
+linguistic_WP06_L,WP06-L03,Reproducir y caracterizar las incompatibilidades de C17,WP06-02,completed_limited_reported,"linguistic_capabilities_plan.md; Diagnósticos exactos, estándar, advertencias, fuente y herramientas; original inalterado"
+linguistic_WP06_L,WP06-L04,Cualificar Hunspell en es-MX,WP06-03/B03,completed_limited_reported,"linguistic_capabilities_plan.md; Reconocimiento, sugerencias, análisis, raíces y generación; diferenciar interfaz disponible de resultado útil; casos positivos, negativos y ambiguos"
+linguistic_WP06_L,WP06-L05,Cualificar ICU,WP06-04/B02,completed_limited_reported,"linguistic_capabilities_plan.md; NFC/NFD, locales es-MX, equivalencias y confusables con controles; no confundir normalización con equivalencia semántica"
+linguistic_WP06_L,WP06-L06,Investigar eSpeak y `espeak-data`,WP06-05,completed_limited_reported,"linguistic_capabilities_plan.md; Inventario de reglas, voces y datos; API/ABI, encabezados y símbolos, pronunciación y variantes con fixtures; prioridad condicionada a necesidades escritas"
+linguistic_WP06_L,WP06-L07,Investigar PocketSphinx cuando contribuya a una necesidad fonética,WP06-06/R01,completed_limited_reported,"linguistic_capabilities_plan.md; Diccionario y representación fonética, compatibilidad de idiomas y límites; reconocimiento de audio no es requisito de traducción escrita"
+linguistic_WP06_L,WP06-L08,Identificar brechas lingüísticas concretas,B01,in_progress,"linguistic_capabilities_plan.md; Matriz capacidad/interfaz/limitación/necesidad/alternativas; decidir reutilizar, adaptar, implementar o diferir"
+linguistic_WP06_L,WP06-L09,Implementar las capacidades faltantes justificadas,B05,in_progress,"linguistic_capabilities_plan.md; TDD y caracterización; Python o C; preservar fuentes, encabezados, bindings, compilación, pruebas y licencias"
+linguistic_WP06_L,WP06-L10,Integrar y probar capacidades promovidas,B06,in_progress,"linguistic_capabilities_plan.md; Mismo contrato en proyectos independientes, casos es-MX, terminología técnica en inglés, localizadores y revisiones"
+linguistic_WP06_L,WP06-L11,"Actualizar fichas, catálogo y evidencia",WP06 consolidation,pending,"linguistic_capabilities_plan.md; Separar observado, inferido, cualificado y pendiente; actualizar checkpoint y publicar WP06 antes de continuar"
+operational_WP06_07,A01,Recuperar decisiones y limitaciones,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A02,Matriz de capacidades,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A03,Consumidores activos,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A04,Correspondencia A01–A36,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A05,Duplicaciones Python/nativo,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A06,Brechas,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A07,Prioridad TTQA escrito,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A08,BreakIterator,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A09,UnicodeSet y Script,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A10,SpoofChecker,WP06-07,verified; original authority not reconciled,Ciclos de confusables e integración; alcance limitado
+operational_WP06_07,A11,StringSearch,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A12,Separación silábica RLA-ES,WP06-07,in_progress; original authority not reconciled,hyphenation/summary.json; 16 passed; comparación integrada pendiente
+operational_WP06_07,A13,Tesauro,WP06-07,verified_limited; original authority not reconciled,evidence/engineering/wp06_07/thesaurus/summary.json
+operational_WP06_07,A14,Morfología,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A15,Identidad de recursos,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A16,Dependencias opcionales,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A17,Errores y advertencias,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A18,Localizadores,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A19,Pruebas de integración,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A20,TDD,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A21,Integración,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A22,Reproducción 78 alertas,WP06-07,verified; original authority not reconciled,cp4/replay/summary.json
+operational_WP06_07,A23,Aislamiento,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A24,Regresión y E10,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A25,Consumidores y fichas,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07
+operational_WP06_07,A26,Publicación y verificación,WP06-07,in_progress; original authority not reconciled,capability_dispositions.json; pytest.log; evidencia previa wp06_07

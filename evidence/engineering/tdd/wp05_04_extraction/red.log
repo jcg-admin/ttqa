@@ -1,0 +1,429 @@
+FFFFFFFFFFF.FFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ EngineTests.test_engines ___________________________
+
+self = <test_pdf_engines.EngineTests testMethod=test_engines>
+
+    def test_engines(self):
+        """Recupera cuatro páginas mediante cada interfaz alternativa."""
+>       snapshot = read_document(FIXTURES / 'mixed.pdf')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_engines.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def read_document(
+        path: Path, expected_sha256: str | None = None,
+    ) -> DocumentSnapshot:
+        """Recupera una instantánea de entrada con identidad comprobada."""
+>       raise NotImplementedError('Document identity not implemented')
+E       NotImplementedError: Document identity not implemented
+
+src/documents/identity.py:27: NotImplementedError
+____________________ EngineTests.test_order_and_characters _____________________
+
+self = <test_pdf_engines.EngineTests testMethod=test_order_and_characters>
+
+    def test_order_and_characters(self):
+        """Una población idéntica no implica la misma secuencia."""
+>       first, second, third = compare_pages(
+            ['A B', 'Me\u0301xico', 'm²'], ['B A', 'México', 'm2'])
+
+tests/extraction/test_pdf_engines.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = ['A B', 'México', 'm²'], candidate = ['B A', 'México', 'm2']
+
+    def compare_pages(reference: list[str], candidate: list[str]) -> list[dict]:
+        """Compara secuencia y población de caracteres sin inferir significado."""
+>       raise NotImplementedError('Text comparison not implemented')
+E       NotImplementedError: Text comparison not implemented
+
+tools/qualification/compare_pdf_engines.py:15: NotImplementedError
+_____________________ EngineTests.test_page_count_mismatch _____________________
+
+self = <test_pdf_engines.EngineTests testMethod=test_page_count_mismatch>
+
+    def test_page_count_mismatch(self):
+        """No compara páginas desalineadas ni trunca resultados."""
+        with self.assertRaisesRegex(ValueError, 'Page count mismatch'):
+>           compare_pages(['one', 'two'], ['one'])
+
+tests/extraction/test_pdf_engines.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def compare_pages(reference: list[str], candidate: list[str]) -> list[dict]:
+        """Compara secuencia y población de caracteres sin inferir significado."""
+>       raise NotImplementedError('Text comparison not implemented')
+E       NotImplementedError: Text comparison not implemented
+
+tools/qualification/compare_pdf_engines.py:15: NotImplementedError
+_______________________ EngineTests.test_unknown_engine ________________________
+
+self = <test_pdf_engines.EngineTests testMethod=test_unknown_engine>
+
+    def test_unknown_engine(self):
+        """Rechaza una interfaz que no está definida en el contrato."""
+>       snapshot = read_document(FIXTURES / 'other.pdf')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_engines.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/other.pdf')
+expected_sha256 = None
+
+    def read_document(
+        path: Path, expected_sha256: str | None = None,
+    ) -> DocumentSnapshot:
+        """Recupera una instantánea de entrada con identidad comprobada."""
+>       raise NotImplementedError('Document identity not implemented')
+E       NotImplementedError: Document identity not implemented
+
+src/documents/identity.py:27: NotImplementedError
+_________________ DocumentIdentityTests.test_invalid_identity __________________
+
+self = <test_pdf_inventory.DocumentIdentityTests testMethod=test_invalid_identity>
+
+    def test_invalid_identity(self):
+        """Rechaza una huella que no tiene el formato contratado."""
+        with self.assertRaisesRegex(ValueError, 'Invalid expected SHA-256'):
+>           read_document(FIXTURES / 'mixed.pdf', 'invalid')
+
+tests/extraction/test_pdf_inventory.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def read_document(
+        path: Path, expected_sha256: str | None = None,
+    ) -> DocumentSnapshot:
+        """Recupera una instantánea de entrada con identidad comprobada."""
+>       raise NotImplementedError('Document identity not implemented')
+E       NotImplementedError: Document identity not implemented
+
+src/documents/identity.py:27: NotImplementedError
+_____________________ DocumentIdentityTests.test_non_file ______________________
+
+self = <test_pdf_inventory.DocumentIdentityTests testMethod=test_non_file>
+
+    def test_non_file(self):
+        """Rechaza un directorio como entrada documental."""
+        with self.assertRaisesRegex(ValueError, 'regular file'):
+>           read_document(FIXTURES)
+
+tests/extraction/test_pdf_inventory.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def read_document(
+        path: Path, expected_sha256: str | None = None,
+    ) -> DocumentSnapshot:
+        """Recupera una instantánea de entrada con identidad comprobada."""
+>       raise NotImplementedError('Document identity not implemented')
+E       NotImplementedError: Document identity not implemented
+
+src/documents/identity.py:27: NotImplementedError
+_____________________ DocumentIdentityTests.test_snapshot ______________________
+
+self = <test_pdf_inventory.DocumentIdentityTests testMethod=test_snapshot>
+
+    def test_snapshot(self):
+        """Conserva bytes y huella exactos del archivo."""
+        path = FIXTURES / 'mixed.pdf'
+        data = path.read_bytes()
+        sha = hashlib.sha256(data).hexdigest()
+>       result = read_document(path, sha)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = '99551b8feb8feab8501043ceb6f0a87137b1435c534f54e990c4bc99ec04e6f4'
+
+    def read_document(
+        path: Path, expected_sha256: str | None = None,
+    ) -> DocumentSnapshot:
+        """Recupera una instantánea de entrada con identidad comprobada."""
+>       raise NotImplementedError('Document identity not implemented')
+E       NotImplementedError: Document identity not implemented
+
+src/documents/identity.py:27: NotImplementedError
+__________________ DocumentIdentityTests.test_wrong_identity ___________________
+
+self = <test_pdf_inventory.DocumentIdentityTests testMethod=test_wrong_identity>
+
+    def test_wrong_identity(self):
+        """Rechaza una identidad distinta de la fuente observada."""
+        with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+>           read_document(FIXTURES / 'mixed.pdf', '0' * 64)
+
+tests/extraction/test_pdf_inventory.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def read_document(
+        path: Path, expected_sha256: str | None = None,
+    ) -> DocumentSnapshot:
+        """Recupera una instantánea de entrada con identidad comprobada."""
+>       raise NotImplementedError('Document identity not implemented')
+E       NotImplementedError: Document identity not implemented
+
+src/documents/identity.py:27: NotImplementedError
+________________________ PdfInventoryTests.test_counts _________________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_counts>
+
+    def test_counts(self):
+        """Distingue recursos, apariciones y trazados gráficos."""
+>       actual = extract_inventory(FIXTURES / 'mixed.pdf')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+_______________ PdfInventoryTests.test_document_local_block_ids ________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_document_local_block_ids>
+
+    def test_document_local_block_ids(self):
+        """Un identificador de bloque debe incluir la identidad del PDF."""
+>       first = extract_inventory(FIXTURES / 'mixed.pdf')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+___________________ PdfInventoryTests.test_extraction_order ____________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_extraction_order>
+
+    def test_extraction_order(self):
+        """Distingue el orden del motor del orden espacial heurístico."""
+>       page = extract_inventory(FIXTURES / 'mixed.pdf')['page_text'][0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+______________________ PdfInventoryTests.test_invalid_pdf ______________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_invalid_pdf>
+
+    def test_invalid_pdf(self):
+        """Rechaza archivos que no pueden interpretarse como PDF."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'broken.pdf'
+            path.write_bytes(b'not a PDF')
+            with self.assertRaisesRegex(ValueError, 'Invalid PDF'):
+>               extract_inventory(path)
+
+tests/extraction/test_pdf_inventory.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+_____________________ PdfInventoryTests.test_legacy_parity _____________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_legacy_parity>
+
+    def test_legacy_parity(self):
+        """Conserva todos los campos de las poblaciones históricas."""
+        path = FIXTURES / 'mixed.pdf'
+        expected = legacy_inventory(path)
+>       actual = extract_inventory(path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+________________ PdfInventoryTests.test_links_and_destinations _________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_links_and_destinations>
+
+    def test_links_and_destinations(self):
+        """Distingue destino interno de URL y preserva rectángulos."""
+>       actual = extract_inventory(FIXTURES / 'mixed.pdf')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+_________________ PdfInventoryTests.test_no_text_is_not_blank __________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_no_text_is_not_blank>
+
+    def test_no_text_is_not_blank(self):
+        """No identifica como blancas todas las páginas sin texto."""
+>       actual = extract_inventory(FIXTURES / 'mixed.pdf')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+______________ PdfInventoryTests.test_normalized_block_localizer _______________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_normalized_block_localizer>
+
+    def test_normalized_block_localizer(self):
+        """Comprueba la composición sin reemplazar el bloque original."""
+        text = 'Me\u0301xico'
+        block = {'text': text,
+                 'sha256': hashlib.sha256(text.encode()).hexdigest()}
+>       result = block_representation(block)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+block = {'sha256': 'e3683a19af9d6d49b6e57a9f051bedeba63756a64e91805068abcda81c6491a2', 'text': 'México'}
+form = 'NFC'
+
+    def block_representation(
+        block: dict, form: str = 'NFC',
+    ) -> NormalizedText:
+        """Recupera texto derivado con intervalos de origen del bloque."""
+>       raise NotImplementedError('Block representation not implemented')
+E       NotImplementedError: Block representation not implemented
+
+src/extraction/pdf.py:19: NotImplementedError
+________________ PdfInventoryTests.test_password_protected_pdf _________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_password_protected_pdf>
+
+    def test_password_protected_pdf(self):
+        """Rechaza un documento que requiere autenticación no prevista."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'protected.pdf'
+            with fitz.open(FIXTURES / 'other.pdf') as document:
+                document.save(path, encryption=fitz.PDF_ENCRYPT_AES_256,
+                              owner_pw='owner', user_pw='user')
+            with self.assertRaisesRegex(ValueError, 'requires a password'):
+>               extract_inventory(path)
+
+tests/extraction/test_pdf_inventory.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+_________________ PdfInventoryTests.test_rotation_and_geometry _________________
+
+self = <test_pdf_inventory.PdfInventoryTests testMethod=test_rotation_and_geometry>
+
+    def test_rotation_and_geometry(self):
+        """Conserva cajas y rotación sin convertir las coordenadas."""
+>       actual = extract_inventory(FIXTURES / 'mixed.pdf')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_inventory.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/mnt/data/ttqa_wp05_04/tests/fixtures/documents/mixed.pdf')
+expected_sha256 = None
+
+    def extract_inventory(
+        path: Path, expected_sha256: str | None = None,
+    ) -> dict:
+        """Recupera inventario y representaciones sin modificar el original."""
+>       raise NotImplementedError('PDF inventory not implemented')
+E       NotImplementedError: PDF inventory not implemented
+
+src/extraction/pdf.py:12: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/extraction/test_pdf_engines.py::EngineTests::test_engines - NotImplementedError: Document identity not implemented
+FAILED tests/extraction/test_pdf_engines.py::EngineTests::test_order_and_characters - NotImplementedError: Text comparison not implemented
+FAILED tests/extraction/test_pdf_engines.py::EngineTests::test_page_count_mismatch - NotImplementedError: Text comparison not implemented
+FAILED tests/extraction/test_pdf_engines.py::EngineTests::test_unknown_engine - NotImplementedError: Document identity not implemented
+FAILED tests/extraction/test_pdf_inventory.py::DocumentIdentityTests::test_invalid_identity - NotImplementedError: Document identity not implemented
+FAILED tests/extraction/test_pdf_inventory.py::DocumentIdentityTests::test_non_file - NotImplementedError: Document identity not implemented
+FAILED tests/extraction/test_pdf_inventory.py::DocumentIdentityTests::test_snapshot - NotImplementedError: Document identity not implemented
+FAILED tests/extraction/test_pdf_inventory.py::DocumentIdentityTests::test_wrong_identity - NotImplementedError: Document identity not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_counts - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_document_local_block_ids - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_extraction_order - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_invalid_pdf - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_legacy_parity - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_links_and_destinations - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_no_text_is_not_blank - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_normalized_block_localizer - NotImplementedError: Block representation not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_password_protected_pdf - NotImplementedError: PDF inventory not implemented
+FAILED tests/extraction/test_pdf_inventory.py::PdfInventoryTests::test_rotation_and_geometry - NotImplementedError: PDF inventory not implemented
+18 failed, 1 passed in 0.29s

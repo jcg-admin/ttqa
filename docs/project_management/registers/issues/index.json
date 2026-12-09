@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "derived": true,
+  "entries": [
+    {
+      "id": "ISS-0001",
+      "record_type": "issue",
+      "title": "Terminaciones reportadas antes de cumplir el alcance autorizado",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "project_management",
+        "continuity"
+      ],
+      "relations": [
+        {
+          "type": "related_to",
+          "target": "LL-0007",
+          "version": "0.1.1"
+        },
+        {
+          "type": "related_to",
+          "target": "LL-0008",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "ISS-0001.md",
+      "sha256": "b1f1169d1db4aa49acfde0cc637e0059817c094101f8dd8cd8502d8273a1a5b8"
+    }
+  ]
+}

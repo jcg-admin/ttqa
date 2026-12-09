@@ -1,0 +1,43 @@
+{
+  "expanded": {
+    "archive": "es_MX-es_MX.tar.gz",
+    "member_prefix": "es_MX-es_MX/es_MX",
+    "declared_entries": 66663,
+    "actual_entries": 66663,
+    "aff_sha256": "d966cb748e4a688ed75ec84b50c0835ac438e5325ee4fce703a093794f9cba7e",
+    "dic_sha256": "ad8b55c780666986eee038cc6f290e88779058429d77cb73f312d6daad584d08"
+  },
+  "rla_base": {
+    "archive": "es_MX-es_MX.tar.gz",
+    "member_prefix": "es_MX-es_MX/fuente/es_MX",
+    "declared_entries": 59093,
+    "actual_entries": 59093,
+    "aff_sha256": "d966cb748e4a688ed75ec84b50c0835ac438e5325ee4fce703a093794f9cba7e",
+    "dic_sha256": "44ce35af220962c68f97962776639bef271f7d90a85ba924b539a36e33315f82"
+  },
+  "npm_2_0_0": {
+    "archive": "dictionary-es-mx-2.0.0.tgz",
+    "member_prefix": "package/index",
+    "declared_entries": 58263,
+    "actual_entries": 58263,
+    "aff_sha256": "4dc9ddafc140e0fc27a40fe808ff3d77138e12bf3db5748832f03d780aadecfa",
+    "dic_sha256": "bfb17f2e285505fbe7a2d8c1785906e7ed2cd7f6fd6182afb9d8ac0e7e16d202"
+  },
+  "rla_source": {
+    "files": 642,
+    "ready_mx_pairs": [],
+    "status": "source_not_built"
+  },
+  "es_MX-es_MX.tar.gz": {
+    "sha256": "66b36c9a935790cf12a578102f9db6de670a2862a5741508fc695bb7e4b99810",
+    "bytes": 3922616
+  },
+  "rla-es-master.zip": {
+    "sha256": "4be4467456db6247752b4b117f0be45c41285a5b4b2e4892eae932f5071629c8",
+    "bytes": 3458656
+  },
+  "dictionary-es-mx-2.0.0.tgz": {
+    "sha256": "89f26b9821ab0ebbca319c52ca875a87d8e2abbb56cae0f06c0940d51b5e54cd",
+    "bytes": 240613
+  }
+}

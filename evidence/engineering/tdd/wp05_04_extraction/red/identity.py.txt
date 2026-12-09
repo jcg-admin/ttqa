@@ -1,0 +1,27 @@
+"""Contratos de identidad sobre una instantánea de bytes."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class DocumentIdentity:
+    """Identifica bytes exactos, independientemente de su ubicación."""
+
+    sha256: str
+    size_bytes: int
+
+
+@dataclass(frozen=True)
+class DocumentSnapshot:
+    """Conserva el contenido leído y su identidad documental."""
+
+    identity: DocumentIdentity
+    content: bytes
+
+
+def read_document(
+    path: Path, expected_sha256: str | None = None,
+) -> DocumentSnapshot:
+    """Recupera una instantánea de entrada con identidad comprobada."""
+    raise NotImplementedError('Document identity not implemented')

@@ -1,0 +1,181 @@
+test_c_declarations_not_system_headers (test_code_inventory.CTests.test_c_declarations_not_system_headers)
+Recupera declaraciones propias y excluye cabeceras externas. ... FAIL
+test_c_invalid_syntax_is_not_success (test_code_inventory.CTests.test_c_invalid_syntax_is_not_success)
+Conserva el diagnóstico de análisis de una fuente inválida. ... FAIL
+test_archive_depth_limit_and_invalid_archive (test_code_inventory.InventoryTests.test_archive_depth_limit_and_invalid_archive)
+No confunde archivos no inspeccionados con un censo completo. ... FAIL
+test_exact_duplicates_distinguish_occurrences (test_code_inventory.InventoryTests.test_exact_duplicates_distinguish_occurrences)
+Agrupa por bytes y conserva los localizadores distintos. ... FAIL
+test_manifest_rejects_tampering_and_extra_file (test_code_inventory.InventoryTests.test_manifest_rejects_tampering_and_extra_file)
+Comprueba huellas y cobertura antes de analizar fuentes. ... FAIL
+test_origin_classification (test_code_inventory.InventoryTests.test_origin_classification)
+Distingue TTQA, antecedentes y distribuciones de terceros. ... FAIL
+test_recursive_members_and_languages (test_code_inventory.InventoryTests.test_recursive_members_and_languages)
+Incluye fuentes anidadas, cabeceras, scripts y configuración. ... ERROR
+test_unsafe_member_and_duplicate_are_reported (test_code_inventory.InventoryTests.test_unsafe_member_and_duplicate_are_reported)
+Rechaza rutas inseguras y miembros ZIP ambiguos. ... /usr/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'same.py'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+FAIL
+test_classes_methods_properties_and_signatures (test_code_inventory.PythonTests.test_classes_methods_properties_and_signatures)
+Distingue métodos, funciones locales y propiedades. ... FAIL
+test_consumer_candidates_are_not_execution_claims (test_code_inventory.PythonTests.test_consumer_candidates_are_not_execution_claims)
+Recupera una llamada local y una importación entre módulos. ... FAIL
+test_imports_coupling_and_calls (test_code_inventory.PythonTests.test_imports_coupling_and_calls)
+Conserva dependencias, localizadores y llamadas candidatas. ... FAIL
+test_structural_duplicates_are_candidates (test_code_inventory.PythonTests.test_structural_duplicates_are_candidates)
+Agrupa cuerpos iguales sin declarar equivalencia semántica. ... FAIL
+test_syntax_error_preserved (test_code_inventory.PythonTests.test_syntax_error_preserved)
+Una fuente inválida queda inventariada con diagnóstico. ... FAIL
+
+======================================================================
+ERROR: test_recursive_members_and_languages (test_code_inventory.InventoryTests.test_recursive_members_and_languages)
+Incluye fuentes anidadas, cabeceras, scripts y configuración.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 48, in test_recursive_members_and_languages
+    self.assertEqual(kinds["code.py"], "python")
+                     ~~~~~^^^^^^^^^^^
+KeyError: 'code.py'
+
+======================================================================
+FAIL: test_c_declarations_not_system_headers (test_code_inventory.CTests.test_c_declarations_not_system_headers)
+Recupera declaraciones propias y excluye cabeceras externas.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 214, in test_c_declarations_not_system_headers
+    self.assertEqual(report["status"], "parsed")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pending' != 'parsed'
+- pending
++ parsed
+
+
+======================================================================
+FAIL: test_c_invalid_syntax_is_not_success (test_code_inventory.CTests.test_c_invalid_syntax_is_not_success)
+Conserva el diagnóstico de análisis de una fuente inválida.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 231, in test_c_invalid_syntax_is_not_success
+    self.assertTrue(report["attempts"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_archive_depth_limit_and_invalid_archive (test_code_inventory.InventoryTests.test_archive_depth_limit_and_invalid_archive)
+No confunde archivos no inspeccionados con un censo completo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 68, in test_archive_depth_limit_and_invalid_archive
+    self.assertEqual(len(entries), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exact_duplicates_distinguish_occurrences (test_code_inventory.InventoryTests.test_exact_duplicates_distinguish_occurrences)
+Agrupa por bytes y conserva los localizadores distintos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 79, in test_exact_duplicates_distinguish_occurrences
+    self.assertEqual(len(groups), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_manifest_rejects_tampering_and_extra_file (test_code_inventory.InventoryTests.test_manifest_rejects_tampering_and_extra_file)
+Comprueba huellas y cobertura antes de analizar fuentes.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 99, in test_manifest_rejects_tampering_and_extra_file
+    self.assertEqual(census.verify_manifest(good), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_origin_classification (test_code_inventory.InventoryTests.test_origin_classification)
+Distingue TTQA, antecedentes y distribuciones de terceros.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 85, in test_origin_classification
+    self.assertEqual(census.classify_origin("tools/a.py"), "ttqa")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unknown' != 'ttqa'
+- unknown
++ ttqa
+
+
+======================================================================
+FAIL: test_unsafe_member_and_duplicate_are_reported (test_code_inventory.InventoryTests.test_unsafe_member_and_duplicate_are_reported)
+Rechaza rutas inseguras y miembros ZIP ambiguos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 60, in test_unsafe_member_and_duplicate_are_reported
+    self.assertEqual({item["kind"] for item in issues},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"unsafe_path", "duplicate_member"})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'duplicate_member'
+'unsafe_path'
+
+======================================================================
+FAIL: test_classes_methods_properties_and_signatures (test_code_inventory.PythonTests.test_classes_methods_properties_and_signatures)
+Distingue métodos, funciones locales y propiedades.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 142, in test_classes_methods_properties_and_signatures
+    self.assertEqual(report["status"], "parsed")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pending' != 'parsed'
+- pending
++ parsed
+
+
+======================================================================
+FAIL: test_consumer_candidates_are_not_execution_claims (test_code_inventory.PythonTests.test_consumer_candidates_are_not_execution_claims)
+Recupera una llamada local y una importación entre módulos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 192, in test_consumer_candidates_are_not_execution_claims
+    self.assertTrue(any(x["target"] == "foo" and
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        x["resolution"] == "local_candidate" for x in links))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_imports_coupling_and_calls (test_code_inventory.PythonTests.test_imports_coupling_and_calls)
+Conserva dependencias, localizadores y llamadas candidatas.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 161, in test_imports_coupling_and_calls
+    self.assertTrue(any(i["alias"] == "system" for i in report["imports"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_structural_duplicates_are_candidates (test_code_inventory.PythonTests.test_structural_duplicates_are_candidates)
+Agrupa cuerpos iguales sin declarar equivalencia semántica.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 181, in test_structural_duplicates_are_candidates
+    self.assertEqual(len(groups), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_syntax_error_preserved (test_code_inventory.PythonTests.test_syntax_error_preserved)
+Una fuente inválida queda inventariada con diagnóstico.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_code_inventory.py", line 173, in test_syntax_error_preserved
+    self.assertEqual(report["status"], "parse_error")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pending' != 'parse_error'
+- pending
++ parse_error
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.004s
+
+FAILED (failures=12, errors=1)

@@ -1,0 +1,6 @@
+{
+  "task_id": "tool-qualification",
+  "next": "Cualificar solo capacidades nuevas requeridas por producción.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

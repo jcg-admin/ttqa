@@ -1,0 +1,218 @@
+FFFFFFFFF.F.                                                             [100%]
+=================================== FAILURES ===================================
+____________________________ TokenTests.test_audit _____________________________
+
+self = <test_linguistic_contracts.TokenTests testMethod=test_audit>
+
+    def test_audit(self):
+        """Aplica exclusiones completas sin aprobar el significado."""
+        checker = MagicMock()
+        checker.spell.side_effect = lambda word: word == 'México'
+        result = audit_text('Business Analysis Me\u0301xico err',
+                            ['Business Analysis'], checker)
+>       self.assertEqual([x['status'] for x in result['tokens']],
+                         ['policy_excluded', 'policy_excluded',
+                          'recognized', 'review'])
+E       AssertionError: Lists differ: [] != ['policy_excluded', 'policy_excluded', 'recognized', 'review']
+E       
+E       Second list contains 4 additional elements.
+E       First extra element 0:
+E       'policy_excluded'
+E       
+E       - []
+E       + ['policy_excluded', 'policy_excluded', 'recognized', 'review']
+
+tests/linguistics/test_linguistic_contracts.py:47: AssertionError
+_______________________ TokenTests.test_decomposed_word ________________________
+
+self = <test_linguistic_contracts.TokenTests testMethod=test_decomposed_word>
+
+    def test_decomposed_word(self):
+        """Conserva la palabra completa y los puntos de código."""
+>       token, = tokenize('Me\u0301xico')
+        ^^^^^^
+E       ValueError: too many values to unpack (expected 1)
+
+tests/linguistics/test_linguistic_contracts.py:21: ValueError
+_________________________ TokenTests.test_empty_policy _________________________
+
+self = <test_linguistic_contracts.TokenTests testMethod=test_empty_policy>
+
+    def test_empty_policy(self):
+        """Una política vacía no excluye ninguna palabra."""
+        checker = MagicMock()
+        checker.spell.return_value = True
+        result = audit_text('México', [], checker)
+        self.assertEqual(result['exclusions'], [])
+>       self.assertEqual(result['tokens'][0]['status'], 'recognized')
+                         ^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/linguistics/test_linguistic_contracts.py:72: IndexError
+___________________ TokenTests.test_leading_mark_and_numbers ___________________
+
+self = <test_linguistic_contracts.TokenTests testMethod=test_leading_mark_and_numbers>
+
+    def test_leading_mark_and_numbers(self):
+        """No convierte números o marcas aisladas en palabras."""
+>       self.assertEqual([x.word for x in tokenize('\u0301a ² 12 _b')],
+                         ['a', 'b'])
+E       AssertionError: Lists differ: ['a', '²', 'b'] != ['a', 'b']
+E       
+E       First differing element 1:
+E       '²'
+E       'b'
+E       
+E       First list contains 1 additional elements.
+E       First extra element 2:
+E       'b'
+E       
+E       - ['a', '²', 'b']
+E       ?       -----
+E       
+E       + ['a', 'b']
+
+tests/linguistics/test_linguistic_contracts.py:34: AssertionError
+__________________ TokenTests.test_marks_outside_basic_block ___________________
+
+self = <test_linguistic_contracts.TokenTests testMethod=test_marks_outside_basic_block>
+
+    def test_marks_outside_basic_block(self):
+        """Incluye marcas combinantes de otros bloques Unicode."""
+>       token, = tokenize('a\u1ab0b')
+        ^^^^^^
+E       ValueError: too many values to unpack (expected 1)
+
+tests/linguistics/test_linguistic_contracts.py:29: ValueError
+_____________________ TokenTests.test_no_partial_exclusion _____________________
+
+self = <test_linguistic_contracts.TokenTests testMethod=test_no_partial_exclusion>
+
+    def test_no_partial_exclusion(self):
+        """No excluye prefijos ni fragmentos con marcas adyacentes."""
+        checker = MagicMock()
+        checker.spell.return_value = False
+        result = audit_text('Terminals Term\u0301 Term', ['Term'], checker)
+>       self.assertEqual([x['status'] for x in result['tokens']],
+                         ['review', 'review', 'policy_excluded'])
+E       AssertionError: Lists differ: [] != ['review', 'review', 'policy_excluded']
+E       
+E       Second list contains 3 additional elements.
+E       First extra element 0:
+E       'review'
+E       
+E       - []
+E       + ['review', 'review', 'policy_excluded']
+
+tests/linguistics/test_linguistic_contracts.py:62: AssertionError
+_________________________ TokenTests.test_spacing_mark _________________________
+
+self = <test_linguistic_contracts.TokenTests testMethod=test_spacing_mark>
+
+    def test_spacing_mark(self):
+        """Conserva marcas de categoría Mc dentro de palabras."""
+>       self.assertEqual([x.word for x in tokenize('का')], ['का'])
+E       AssertionError: Lists differ: ['क'] != ['का']
+E       
+E       First differing element 0:
+E       'क'
+E       'का'
+E       
+E       - ['क']
+E       + ['का']
+E       ?    +
+
+tests/linguistics/test_linguistic_contracts.py:39: AssertionError
+___________________ NativeContractTests.test_closed_context ____________________
+
+self = <test_linguistic_contracts.NativeContractTests testMethod=test_closed_context>
+
+    def test_closed_context(self):
+        """No permite reingresar a un contexto cerrado."""
+        handle = Hunspell(RESOURCE / 'es_MX.aff', RESOURCE / 'es_MX.dic')
+        handle.close()
+        with self.assertRaisesRegex(RuntimeError, 'closed'):
+            with handle:
+>               self.fail('Closed context entered')
+E               AssertionError: Closed context entered
+
+tests/linguistics/test_linguistic_contracts.py:102: AssertionError
+_________________ NativeContractTests.test_constructor_cleanup _________________
+
+self = <test_linguistic_contracts.NativeContractTests testMethod=test_constructor_cleanup>
+
+    def test_constructor_cleanup(self):
+        """Libera el manejador si la codificación no es válida."""
+        library = MagicMock()
+        library.Hunspell_create.return_value = 123
+        library.Hunspell_get_dic_encoding.return_value = b'bad-codec'
+        with patch('src.linguistics.hunspell.ct.CDLL',
+                   return_value=library):
+>           with self.assertRaises(LookupError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: LookupError not raised
+
+tests/linguistics/test_linguistic_contracts.py:85: AssertionError
+____________________ NativeContractTests.test_invalid_type _____________________
+TypeError: argument of type 'int' is not iterable
+
+During handling of the above exception, another exception occurred:
+
+self = <test_linguistic_contracts.NativeContractTests testMethod=test_invalid_type>
+
+    def test_invalid_type(self):
+        """Rechaza tipos no textuales con diagnóstico explícito."""
+        with Hunspell(RESOURCE / 'es_MX.aff',
+                      RESOURCE / 'es_MX.dic') as handle:
+>           with self.assertRaisesRegex(TypeError, 'Expected Unicode text'):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: "Expected Unicode text" does not match "argument of type 'int' is not iterable"
+
+tests/linguistics/test_linguistic_contracts.py:93: AssertionError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_linguistic_contracts.py::TokenTests::test_audit - AssertionError: Lists differ: [] != ['policy_excluded', 'policy_excluded', 'recognized', 'review']
+
+Second list contains 4 additional elements.
+First extra element 0:
+'policy_excluded'
+
+- []
++ ['policy_excluded', 'policy_excluded', 'recognized', 'review']
+FAILED tests/linguistics/test_linguistic_contracts.py::TokenTests::test_decomposed_word - ValueError: too many values to unpack (expected 1)
+FAILED tests/linguistics/test_linguistic_contracts.py::TokenTests::test_empty_policy - IndexError: list index out of range
+FAILED tests/linguistics/test_linguistic_contracts.py::TokenTests::test_leading_mark_and_numbers - AssertionError: Lists differ: ['a', '²', 'b'] != ['a', 'b']
+
+First differing element 1:
+'²'
+'b'
+
+First list contains 1 additional elements.
+First extra element 2:
+'b'
+
+- ['a', '²', 'b']
+?       -----
+
++ ['a', 'b']
+FAILED tests/linguistics/test_linguistic_contracts.py::TokenTests::test_marks_outside_basic_block - ValueError: too many values to unpack (expected 1)
+FAILED tests/linguistics/test_linguistic_contracts.py::TokenTests::test_no_partial_exclusion - AssertionError: Lists differ: [] != ['review', 'review', 'policy_excluded']
+
+Second list contains 3 additional elements.
+First extra element 0:
+'review'
+
+- []
++ ['review', 'review', 'policy_excluded']
+FAILED tests/linguistics/test_linguistic_contracts.py::TokenTests::test_spacing_mark - AssertionError: Lists differ: ['क'] != ['का']
+
+First differing element 0:
+'क'
+'का'
+
+- ['क']
++ ['का']
+?    +
+FAILED tests/linguistics/test_linguistic_contracts.py::NativeContractTests::test_closed_context - AssertionError: Closed context entered
+FAILED tests/linguistics/test_linguistic_contracts.py::NativeContractTests::test_constructor_cleanup - AssertionError: LookupError not raised
+FAILED tests/linguistics/test_linguistic_contracts.py::NativeContractTests::test_invalid_type - AssertionError: "Expected Unicode text" does not match "argument of type 'int' is not iterable"
+10 failed, 2 passed in 0.26s

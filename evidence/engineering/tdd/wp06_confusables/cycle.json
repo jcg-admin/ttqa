@@ -1,0 +1,83 @@
+{
+  "requirement_id": "WP06-07-A10",
+  "red_reason": "The current audit rejects an opt-in comparator and cannot emit separate confusable alerts. Both functional tests fail on the unsupported keyword, not on an import.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Separate Unicode alerts from historical orthography, retain source intervals and per-call terms; native integration is pending.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_confusable_audit.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "e466f1dda385c709f322d950e197c8fb2d8f77c4c74b082d9dcb65ca3cb8ca02",
+        "bytes": 4230
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "3141773056dfb500fce1b67040aaf73b36ebfc3efe180dd893dbdecaa7d2084c",
+        "bytes": 1118
+      },
+      "log": {
+        "path": "red/log.txt",
+        "sha256": "191bd2eacd5f3adfed1a152f4162baf2216afe37edd755e1ec2d93dfcf18f744",
+        "bytes": 1863
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "5c9dbf6c368c0752b8a53f9dc7a338566ea72ad22ab29cd81b71b50a7e1a7464",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_confusable_audit.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "7688c457db2b4f5d8ff137b760fdfddaec394041929787a1b306bc42ca68406e",
+        "bytes": 4821
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "3141773056dfb500fce1b67040aaf73b36ebfc3efe180dd893dbdecaa7d2084c",
+        "bytes": 1118
+      },
+      "log": {
+        "path": "green/log.txt",
+        "sha256": "68683c941f53fd55547c17b6a1b7a966702a2b51e89bd6832b00e772606b6b6e",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "a45d4cc4059dac96c1de48c13410ad897f608e9790c2c3f808f222a3e2e0c5d0",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_confusable_audit.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "fc18ce52016648b4446d9e8049173f8664d5591a27a75bbec77805735b27152d",
+        "bytes": 4833
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "3141773056dfb500fce1b67040aaf73b36ebfc3efe180dd893dbdecaa7d2084c",
+        "bytes": 1118
+      },
+      "log": {
+        "path": "refactor/log.txt",
+        "sha256": "e8b12eb9c14e20ba6d6f42d6a6564099a0106363b2d2c716df325fb3a6e8b6f6",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "d81b61ef4fb24e48b1e2d9cefd2efefbffbfa124c036ed70b0cbcd5b75b49050",
+        "bytes": 158
+      }
+    }
+  ]
+}

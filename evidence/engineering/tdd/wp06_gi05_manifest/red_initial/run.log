@@ -1,0 +1,268 @@
+F.FFFF.                                                                  [100%]
+=================================== FAILURES ===================================
+______________________________ test_map_manifest _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_map_manifest0')
+
+    def test_map_manifest(tmp_path):
+        """Acepta el formato de mapa sin cambiar la revisión original."""
+        members = [('source.py', b'print(1)'), ('data/value.txt', b'abc')]
+>       result = verify_fixture(tmp_path, members, manifest_for(members))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/research/test_gi05_archive.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/research/test_gi05_archive.py:38: in verify_fixture
+    return verify_gi05_archive(source, anchor or digest(data))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/research/gi05_archive.py:14: in verify_gi05_archive
+    return verify_manifest(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:116: in verify_manifest
+    return verify_zip(io.BytesIO(source))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:109: in verify_zip
+    return verify_records(names, archive.read,
+src/persistence/manifest.py:78: in verify_records
+    expected = expected_records(read(MANIFEST_NAME))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b'{"revision": "historical", "files": {"source.py": "d287bb7f9d15abdc5b6e98536263815744b6ef21c8f3c839fc434ca70d8efe99", "data/value.txt": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}}'
+
+    def expected_records(data: bytes) -> dict:
+        """Valida la forma, tipos e identidad declarada de cada registro."""
+        manifest = decode_json(data)
+        if (not isinstance(manifest, dict)
+                or manifest.get('algorithm', 'SHA-256') != 'SHA-256'
+                or not isinstance(manifest.get('files'), list)):
+>           raise ValueError('Invalid SHA-256 manifest')
+E           ValueError: Invalid SHA-256 manifest
+
+src/persistence/manifest.py:57: ValueError
+_____________________________ test_altered_member ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_altered_member0')
+
+    def test_altered_member(tmp_path):
+        """Rechaza bytes distintos bajo un manifiesto histórico inalterado."""
+        with pytest.raises(ValueError, match='checksum mismatch'):
+>           verify_fixture(tmp_path, [('a', b'y')], manifest_for([('a', b'x')]))
+
+tests/research/test_gi05_archive.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/research/test_gi05_archive.py:38: in verify_fixture
+    return verify_gi05_archive(source, anchor or digest(data))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/research/gi05_archive.py:14: in verify_gi05_archive
+    return verify_manifest(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:116: in verify_manifest
+    return verify_zip(io.BytesIO(source))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:109: in verify_zip
+    return verify_records(names, archive.read,
+src/persistence/manifest.py:78: in verify_records
+    expected = expected_records(read(MANIFEST_NAME))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b'{"revision": "historical", "files": {"a": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"}}'
+
+    def expected_records(data: bytes) -> dict:
+        """Valida la forma, tipos e identidad declarada de cada registro."""
+        manifest = decode_json(data)
+        if (not isinstance(manifest, dict)
+                or manifest.get('algorithm', 'SHA-256') != 'SHA-256'
+                or not isinstance(manifest.get('files'), list)):
+>           raise ValueError('Invalid SHA-256 manifest')
+E           ValueError: Invalid SHA-256 manifest
+
+src/persistence/manifest.py:57: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_altered_member0')
+
+    def test_altered_member(tmp_path):
+        """Rechaza bytes distintos bajo un manifiesto histórico inalterado."""
+>       with pytest.raises(ValueError, match='checksum mismatch'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'checksum mismatch'
+E         Actual message: 'Invalid SHA-256 manifest'
+
+tests/research/test_gi05_archive.py:57: AssertionError
+_____________________________ test_unlisted_member _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_unlisted_member0')
+
+    def test_unlisted_member(tmp_path):
+        """Rechaza miembros que no estén declarados en el mapa."""
+        with pytest.raises(ValueError, match='coverage mismatch'):
+>           verify_fixture(tmp_path, [('a', b'x'), ('b', b'y')],
+                           manifest_for([('a', b'x')]))
+
+tests/research/test_gi05_archive.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/research/test_gi05_archive.py:38: in verify_fixture
+    return verify_gi05_archive(source, anchor or digest(data))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/research/gi05_archive.py:14: in verify_gi05_archive
+    return verify_manifest(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:116: in verify_manifest
+    return verify_zip(io.BytesIO(source))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:109: in verify_zip
+    return verify_records(names, archive.read,
+src/persistence/manifest.py:78: in verify_records
+    expected = expected_records(read(MANIFEST_NAME))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b'{"revision": "historical", "files": {"a": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"}}'
+
+    def expected_records(data: bytes) -> dict:
+        """Valida la forma, tipos e identidad declarada de cada registro."""
+        manifest = decode_json(data)
+        if (not isinstance(manifest, dict)
+                or manifest.get('algorithm', 'SHA-256') != 'SHA-256'
+                or not isinstance(manifest.get('files'), list)):
+>           raise ValueError('Invalid SHA-256 manifest')
+E           ValueError: Invalid SHA-256 manifest
+
+src/persistence/manifest.py:57: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_unlisted_member0')
+
+    def test_unlisted_member(tmp_path):
+        """Rechaza miembros que no estén declarados en el mapa."""
+>       with pytest.raises(ValueError, match='coverage mismatch'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'coverage mismatch'
+E         Actual message: 'Invalid SHA-256 manifest'
+
+tests/research/test_gi05_archive.py:63: AssertionError
+_______________________________ test_unsafe_path _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_unsafe_path0')
+
+    def test_unsafe_path(tmp_path):
+        """Rechaza rutas que escapan de una raíz de recuperación."""
+        members = [('../unsafe', b'x')]
+        with pytest.raises(ValueError, match='Invalid historical member'):
+>           verify_fixture(tmp_path, members, manifest_for(members))
+
+tests/research/test_gi05_archive.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/research/test_gi05_archive.py:38: in verify_fixture
+    return verify_gi05_archive(source, anchor or digest(data))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/research/gi05_archive.py:14: in verify_gi05_archive
+    return verify_manifest(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:116: in verify_manifest
+    return verify_zip(io.BytesIO(source))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = <_io.BytesIO object at 0x7f945b2c9cb0>
+
+    def verify_zip(source) -> dict:
+        """Valida miembros ZIP regulares sin extraerlos al sistema de archivos."""
+        with zipfile.ZipFile(source) as archive:
+            names = archive.namelist()
+            if len(names) != len(set(names)):
+                raise ValueError('Duplicate ZIP member')
+            for entry in archive.infolist():
+                mode = stat.S_IFMT(entry.external_attr >> 16)
+                if (not valid_member(entry.filename) or entry.is_dir()
+                        or (entry.create_system == 3
+                            and mode not in (0, stat.S_IFREG))):
+>                   raise ValueError(f'Invalid ZIP member: {entry.filename}')
+E                   ValueError: Invalid ZIP member: ../unsafe
+
+src/persistence/manifest.py:106: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_unsafe_path0')
+
+    def test_unsafe_path(tmp_path):
+        """Rechaza rutas que escapan de una raíz de recuperación."""
+        members = [('../unsafe', b'x')]
+>       with pytest.raises(ValueError, match='Invalid historical member'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Invalid historical member'
+E         Actual message: 'Invalid ZIP member: ../unsafe'
+
+tests/research/test_gi05_archive.py:71: AssertionError
+____________________________ test_duplicate_member _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_duplicate_member0')
+
+    def test_duplicate_member(tmp_path):
+        """Rechaza nombres duplicados aunque los datos coincidan."""
+        members = [('a', b'x'), ('a', b'x')]
+        with pytest.raises(ValueError, match='Duplicate historical member'):
+>           verify_fixture(tmp_path, members, manifest_for(members))
+
+tests/research/test_gi05_archive.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/research/test_gi05_archive.py:38: in verify_fixture
+    return verify_gi05_archive(source, anchor or digest(data))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/research/gi05_archive.py:14: in verify_gi05_archive
+    return verify_manifest(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/persistence/manifest.py:116: in verify_manifest
+    return verify_zip(io.BytesIO(source))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = <_io.BytesIO object at 0x7f945a8164d0>
+
+    def verify_zip(source) -> dict:
+        """Valida miembros ZIP regulares sin extraerlos al sistema de archivos."""
+        with zipfile.ZipFile(source) as archive:
+            names = archive.namelist()
+            if len(names) != len(set(names)):
+>               raise ValueError('Duplicate ZIP member')
+E               ValueError: Duplicate ZIP member
+
+src/persistence/manifest.py:100: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_duplicate_member0')
+
+    def test_duplicate_member(tmp_path):
+        """Rechaza nombres duplicados aunque los datos coincidan."""
+        members = [('a', b'x'), ('a', b'x')]
+>       with pytest.raises(ValueError, match='Duplicate historical member'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Duplicate historical member'
+E         Actual message: 'Duplicate ZIP member'
+
+tests/research/test_gi05_archive.py:78: AssertionError
+=========================== short test summary info ============================
+FAILED tests/research/test_gi05_archive.py::test_map_manifest - ValueError: Invalid SHA-256 manifest
+FAILED tests/research/test_gi05_archive.py::test_altered_member - AssertionError: Regex pattern did not match.
+  Expected regex: 'checksum mismatch'
+  Actual message: 'Invalid SHA-256 manifest'
+FAILED tests/research/test_gi05_archive.py::test_unlisted_member - AssertionError: Regex pattern did not match.
+  Expected regex: 'coverage mismatch'
+  Actual message: 'Invalid SHA-256 manifest'
+FAILED tests/research/test_gi05_archive.py::test_unsafe_path - AssertionError: Regex pattern did not match.
+  Expected regex: 'Invalid historical member'
+  Actual message: 'Invalid ZIP member: ../unsafe'
+FAILED tests/research/test_gi05_archive.py::test_duplicate_member - AssertionError: Regex pattern did not match.
+  Expected regex: 'Duplicate historical member'
+  Actual message: 'Duplicate ZIP member'
+5 failed, 2 passed in 0.11s

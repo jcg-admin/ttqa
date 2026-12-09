@@ -1,0 +1,24 @@
+"""Representación de tokens con localizadores de origen."""
+
+import re
+from dataclasses import dataclass
+
+from src.normalization.unicode import normalize_text
+
+
+@dataclass(frozen=True)
+class Token:
+    """Palabra y sus límites en el texto original."""
+
+    word: str
+    start: int
+    end: int
+    normalized: str
+
+
+def tokenize(text: str) -> tuple[Token, ...]:
+    """Reproduce la expresión regular histórica para caracterización."""
+    pattern = r'[^\W\d_]+(?:[\u0300-\u036f]+)?'
+    return tuple(Token(m.group(), m.start(), m.end(),
+                       normalize_text(m.group()))
+                 for m in re.finditer(pattern, text))

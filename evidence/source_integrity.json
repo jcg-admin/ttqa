@@ -1,0 +1,37 @@
+[
+  {
+    "name": "gi05-11-0.11.7-evidence.zip",
+    "sha256": "893d4247cabbe8d709df7f70c4c3337d8ceffac2417b94b6713dea3867bc7773",
+    "members": 128,
+    "verified": 127,
+    "mismatches": []
+  },
+  {
+    "name": "p24_codex_evaluation_input.zip",
+    "sha256": "5289a8d19032068365c67007e5f997cb2b0ab7995b1153e5ff305dac8c22479e",
+    "members": 6,
+    "verified": 5,
+    "mismatches": []
+  },
+  {
+    "name": "p24_evaluation_expediente.zip",
+    "sha256": "9eaec638bb3b381b01405db7242ea6bf199b41605c2e79ad2bbc7ebe9d3921ce",
+    "members": 14,
+    "verified": 13,
+    "mismatches": []
+  },
+  {
+    "name": "p24_work_intake_and_evidence.zip",
+    "sha256": "233164425ea6d56d76bdf2782eb9fe34e13558309931ae407f014c85a9a879a6",
+    "members": 31,
+    "verified": 30,
+    "mismatches": []
+  },
+  {
+    "name": "ttqa_140_evidence.zip",
+    "sha256": "e22e3bfe8faedf63ad075f175e3479bdccdb3aa3074038082cdbc57a94cca26b",
+    "members": 61,
+    "verified": 60,
+    "mismatches": []
+  }
+]

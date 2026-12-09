@@ -1,0 +1,82 @@
+..FF.....FF...                                                           [100%]
+=================================== FAILURES ===================================
+____ EvaluationContracts.test_batch_manifest_consistent_but_wrong_candidate ____
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_batch_manifest_consistent_but_wrong_candidate>
+
+    def test_batch_manifest_consistent_but_wrong_candidate(self):
+        """Rechaza una entrada que no corresponde al candidato incluido."""
+        from src.persistence.integrity import digest
+        from src.persistence.manifest import manifest_records
+        data_path = self.folder / 'evaluation_input.json'
+        data = json.loads(data_path.read_text())
+        data['units'][0]['blocks'][0]['candidate'] = 'Unrelated text'
+        raw = json.dumps(data).encode()
+        data_path.write_bytes(raw)
+        identity_path = self.folder / 'input_identity.json'
+        identity = json.loads(identity_path.read_text())
+        identity['input_sha256'] = digest(raw)
+        identity_path.write_text(json.dumps(identity))
+        schema_path = self.folder / 'result_schema.json'
+        schema = json.loads(schema_path.read_text())
+        schema['properties']['input_sha256']['const'] = digest(raw)
+        schema_path.write_text(json.dumps(schema))
+        manifest = self.folder / 'manifest.json'
+        manifest.write_text(json.dumps({'files': manifest_records(self.folder)}))
+        result = copy.deepcopy(self.batch)
+        result['input_sha256'] = digest(raw)
+        result['units'][0]['blocks'][0]['alignment_evidence'][0][
+            'candidate_quote'] = 'Unrelated text'
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:190: AssertionError
+_________________ EvaluationContracts.test_batch_null_finding __________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_batch_null_finding>
+
+    def test_batch_null_finding(self):
+        """Rechaza un defecto que no identifica evidencia en ningún lado."""
+        value = copy.deepcopy(self.batch)
+        unit = value['units'][0]
+        block = unit['blocks'][0]
+        unit['verdict'] = block['verdict'] = 'fail'
+        block['source_to_candidate'] = 'fail'
+        block['findings'] = [{'direction': 'source_to_candidate',
+                              'severity': 'major', 'source_quote': None,
+                              'candidate_quote': None,
+                              'explanation': 'No evidence'}]
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:163: AssertionError
+______________ EvaluationContracts.test_p24_missing_schema_anchor ______________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_p24_missing_schema_anchor>
+
+    def test_p24_missing_schema_anchor(self):
+        """No acepta un esquema cuya identidad no se ha declarado."""
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:148: AssertionError
+__________________ EvaluationContracts.test_p24_schema_anchor __________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_p24_schema_anchor>
+
+    def test_p24_schema_anchor(self):
+        """Rechaza un esquema que no corresponde al contrato autorizado."""
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:141: AssertionError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_batch_manifest_consistent_but_wrong_candidate - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_batch_null_finding - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_p24_missing_schema_anchor - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_p24_schema_anchor - AssertionError: ValueError not raised
+4 failed, 10 passed in 1.08s

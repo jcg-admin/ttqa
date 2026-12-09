@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "input_sha256",
+    "execution_type",
+    "mechanism",
+    "limitations",
+    "units"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0"
+    },
+    "input_sha256": {
+      "const": "b32b180773f5cb5cfbf194a62c8a8676c0d47c5d13005b5268abf2220f6a03ac"
+    },
+    "execution_type": {
+      "enum": [
+        "separate_ai_evaluation",
+        "synthetic_control",
+        "same_session_review"
+      ]
+    },
+    "mechanism": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit_id",
+          "revision",
+          "candidate_sha256",
+          "context_digest",
+          "source_sha256",
+          "blocks",
+          "verdict"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "candidate_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "context_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "block_id",
+                "source_to_candidate",
+                "candidate_to_source",
+                "terminology",
+                "naturalness",
+                "invariants",
+                "verdict",
+                "alignment_evidence",
+                "findings"
+              ],
+              "properties": {
+                "block_id": {
+                  "type": "integer"
+                },
+                "source_to_candidate": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "inconclusive"
+                  ]
+                },
+                "candidate_to_source": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "inconclusive"
+                  ]
+                },
+                "terminology": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "inconclusive"
+                  ]
+                },
+                "naturalness": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "inconclusive"
+                  ]
+                },
+                "invariants": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "inconclusive"
+                  ]
+                },
+                "verdict": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "inconclusive"
+                  ]
+                },
+                "alignment_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_quote",
+                      "candidate_quote",
+                      "explanation"
+                    ],
+                    "properties": {
+                      "source_quote": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "candidate_quote": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "direction",
+                      "severity",
+                      "source_quote",
+                      "candidate_quote",
+                      "explanation"
+                    ],
+                    "properties": {
+                      "direction": {
+                        "enum": [
+                          "source_to_candidate",
+                          "candidate_to_source",
+                          "terminology",
+                          "naturalness",
+                          "invariants"
+                        ]
+                      },
+                      "severity": {
+                        "enum": [
+                          "minor",
+                          "major",
+                          "critical",
+                          "uncertain"
+                        ]
+                      },
+                      "source_quote": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "candidate_quote": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail",
+              "inconclusive"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

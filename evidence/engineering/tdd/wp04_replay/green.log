@@ -1,0 +1,27 @@
+test_classification (test_tool_probe.ToolProbeTests.test_classification)
+Localización no equivale a cualificación. ... ok
+test_command_exit (test_tool_probe.ToolProbeTests.test_command_exit)
+Conserva el código de salida y los flujos. ... ok
+test_dictionary_count (test_tool_probe.ToolProbeTests.test_dictionary_count)
+Conserva cabecera y conteo sin interpretar formas flexionadas. ... ok
+test_dictionary_mismatch (test_tool_probe.ToolProbeTests.test_dictionary_mismatch)
+Un conteo discrepante conserva su diagnóstico. ... ok
+test_identity (test_tool_probe.ToolProbeTests.test_identity)
+Identifica bytes sin alterar el archivo. ... ok
+test_missing_command (test_tool_probe.ToolProbeTests.test_missing_command)
+Distingue herramienta no localizada de una ejecución. ... ok
+test_missing_file (test_tool_probe.ToolProbeTests.test_missing_file)
+Una ausencia no se convierte en identidad válida. ... ok
+test_timeout (test_tool_probe.ToolProbeTests.test_timeout)
+Un límite de tiempo no se declara éxito. ... ok
+test_catalog_ids_unique_on_replay (test_wp04_census.CensusTests.test_catalog_ids_unique_on_replay)
+Repetir el censo no duplica los candidatos ya registrados. ... ok
+test_fonttools_alias (test_wp04_census.CensusTests.test_fonttools_alias)
+El nombre de distribución no se confunde con el módulo. ... ok
+test_missing_optional_resource (test_wp04_census.CensusTests.test_missing_optional_resource)
+Un recurso opcional ausente no interrumpe el censo completo. ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.982s
+
+OK

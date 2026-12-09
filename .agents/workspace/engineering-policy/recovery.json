@@ -1,0 +1,11 @@
+{
+  "task_id": "engineering-policy",
+  "status": "completed_limited",
+  "next_package": "WP04",
+  "checkpoint": "checkpoint.json",
+  "remaining": [
+    "qualify_required_tools",
+    "review_style_on_promotion",
+    "execute_wp06_linguistic_plan"
+  ]
+}

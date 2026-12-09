@@ -1,0 +1,13 @@
+{
+  "task_id": "document-inventory",
+  "source": {
+    "path": "inventory/pages.json",
+    "sha256": "c2bb7aaf976f2add205a94fcdbaf57f2864ae61d37ecf322618368d0d470064a"
+  },
+  "result": {
+    "path": "inventory/unit_candidates.json",
+    "sha256": "652db88631f8709dd11c022c3e605b05e8aa0298cc92cb4ed1eb859dbf3d30d3"
+  },
+  "provenance": "reorganización 0.3.3; resultados históricos no modificados",
+  "recovery": "recovery.json"
+}

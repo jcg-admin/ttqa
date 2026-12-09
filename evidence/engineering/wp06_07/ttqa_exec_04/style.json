@@ -1,0 +1,6 @@
+{
+  "src/linguistics/functional_review.py": [],
+  "src/evaluation/intake.py": [],
+  "tests/linguistics/test_functional_review.py": [],
+  "tests/evaluation/test_linguistic_receipt.py": []
+}

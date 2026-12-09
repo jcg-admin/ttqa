@@ -1,0 +1,244 @@
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+_________________________ PersistenceTests.test_digest _________________________
+
+self = <test_persistence.PersistenceTests testMethod=test_digest>
+
+    def test_digest(self):
+        """Conserva huellas de bytes y archivos en bloques pequeños."""
+        expected = hashlib.sha256(b'original').hexdigest()
+>       self.assertEqual(digest(b'original'), expected)
+E       AssertionError: '' != '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5'
+E       + 0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5
+
+tests/persistence/test_persistence.py:60: AssertionError
+_____________________ PersistenceTests.test_invalid_chunk ______________________
+
+self = <test_persistence.PersistenceTests testMethod=test_invalid_chunk>
+
+    def test_invalid_chunk(self):
+        """Rechaza tamaños de lectura inválidos."""
+        for size in (0, -1, True):
+>           with self.assertRaises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ValueError not raised
+
+tests/persistence/test_persistence.py:67: AssertionError
+______________________ PersistenceTests.test_invalid_json ______________________
+
+self = <test_persistence.PersistenceTests testMethod=test_invalid_json>
+
+    def test_invalid_json(self):
+        """No escribe valores no serializables ni números no finitos."""
+        path = self.root / 'data.json'
+        for value in (object(), float('nan')):
+>           with self.assertRaises((TypeError, ValueError)):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: (<class 'TypeError'>, <class 'ValueError'>) not raised
+
+tests/persistence/test_persistence.py:93: AssertionError
+____________________ PersistenceTests.test_invalid_manifest ____________________
+
+self = <test_persistence.PersistenceTests testMethod=test_invalid_manifest>
+
+    def test_invalid_manifest(self):
+        """Rechaza registros repetidos, tipos y algoritmos incompatibles."""
+        manifest = self.make_manifest()
+        row = manifest['files'][0]
+        invalid = [dict(manifest, files=[row, row]),
+                   dict(manifest, files=[dict(row, bytes=True)]),
+                   dict(manifest, files=[dict(row, sha256='0' * 64)]),
+                   dict(manifest, algorithm='MD5'),
+                   dict(manifest, files=[dict(row, path='../text')])]
+        for value in invalid:
+>           with self.assertRaises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ValueError not raised
+
+tests/persistence/test_persistence.py:165: AssertionError
+______________________ PersistenceTests.test_json_format _______________________
+
+self = <test_persistence.PersistenceTests testMethod=test_json_format>
+
+    def test_json_format(self):
+        """Conserva UTF-8, sangría y salto de línea histórico."""
+        path = self.root / 'data.json'
+        value = {'word': 'México', 'count': 2}
+        write_json(path, value)
+        expected = json.dumps(value, ensure_ascii=False, indent=2) + '\n'
+>       self.assertEqual(path.read_bytes(), expected.encode())
+                         ^^^^^^^^^^^^^^^^^
+
+tests/persistence/test_persistence.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/tmpq3xsd85g/project/data.json'), mode = 'rb'
+buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpq3xsd85g/project/data.json'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+____________________ PersistenceTests.test_manifest_records ____________________
+
+self = <test_persistence.PersistenceTests testMethod=test_manifest_records>
+
+    def test_manifest_records(self):
+        """Recupera el inventario con exclusión del manifiesto raíz."""
+        expected = self.make_manifest()['files']
+>       self.assertEqual(manifest_records(self.root), expected)
+E       AssertionError: Lists differ: [] != [{'path': 'text', 'bytes': 8, 'sha256': '0[61 chars]e5'}]
+E       
+E       Second list contains 1 additional elements.
+E       First extra element 0:
+E       {'path': 'text', 'bytes': 8, 'sha256': '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5'}
+E       
+E       - []
+E       + [{'bytes': 8,
+E       +   'path': 'text',
+E       +   'sha256': '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5'}]
+
+tests/persistence/test_persistence.py:110: AssertionError
+______________________ PersistenceTests.test_no_overwrite ______________________
+
+self = <test_persistence.PersistenceTests testMethod=test_no_overwrite>
+
+    def test_no_overwrite(self):
+        """Exige autorización explícita antes de reemplazar un resultado."""
+        path = self.root / 'data.json'
+        path.write_bytes(b'{}')
+>       with self.assertRaises(FileExistsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: FileExistsError not raised
+
+tests/persistence/test_persistence.py:83: AssertionError
+_________________________ PersistenceTests.test_paths __________________________
+
+self = <test_persistence.PersistenceTests testMethod=test_paths>
+
+    def test_paths(self):
+        """Rechaza rutas ambiguas, absolutas o de salida del proyecto."""
+        self.assertTrue(valid_member('.agents/context.md'))
+        for name in ('', '.', '../x', '/x', 'a//b', 'a/./b', 'a/',
+                     'C:x', 'a\\b', 'a\x00b', 'a!/b'):
+>           self.assertFalse(valid_member(name), name)
+E           AssertionError: True is not false :
+
+tests/persistence/test_persistence.py:105: AssertionError
+________________________ PersistenceTests.test_symlink _________________________
+
+self = <test_persistence.PersistenceTests testMethod=test_symlink>
+
+    def test_symlink(self):
+        """Rechaza enlaces simbólicos incluso si apuntan dentro del árbol."""
+        self.make_manifest()
+        (self.root / 'link').symlink_to(self.root / 'text')
+        for operation in (manifest_records, verify_manifest):
+>           with self.assertRaises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ValueError not raised
+
+tests/persistence/test_persistence.py:144: AssertionError
+______________________ PersistenceTests.test_tree_and_zip ______________________
+
+self = <test_persistence.PersistenceTests testMethod=test_tree_and_zip>
+
+    def test_tree_and_zip(self):
+        """Verifica el mismo contrato mediante árbol, ZIP y bytes."""
+        manifest = self.make_manifest()
+        expected = {'verified': 1, 'members': 2, 'status': 'pass'}
+        path = self.archive(manifest)
+        for source in (self.root, path, path.read_bytes()):
+>           self.assertEqual(verify_manifest(source), expected)
+E           AssertionError: {'verified': 0, 'members': 0, 'status': 'pass'} != {'verified': 1, 'members': 2, 'status': 'pass'}
+E           - {'members': 0, 'status': 'pass', 'verified': 0}
+E           ?             ^                                ^
+E           
+E           + {'members': 2, 'status': 'pass', 'verified': 1}
+E           ?             ^                                ^
+
+tests/persistence/test_persistence.py:118: AssertionError
+_________________ PersistenceTests.test_tree_extra_and_missing _________________
+
+self = <test_persistence.PersistenceTests testMethod=test_tree_extra_and_missing>
+
+    def test_tree_extra_and_missing(self):
+        """Rechaza tanto archivos adicionales como ausentes."""
+        self.make_manifest()
+        extra = self.root / 'extra'
+        extra.touch()
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/persistence/test_persistence.py:132: AssertionError
+_____________________ PersistenceTests.test_tree_tampered ______________________
+
+self = <test_persistence.PersistenceTests testMethod=test_tree_tampered>
+
+    def test_tree_tampered(self):
+        """Rechaza contenido alterado aun con tamaño idéntico."""
+        self.make_manifest()
+        (self.root / 'text').write_bytes(b'changed!')
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/persistence/test_persistence.py:124: AssertionError
+__________________ PersistenceTests.test_zip_invalid_members ___________________
+
+self = <test_persistence.PersistenceTests testMethod=test_zip_invalid_members>
+
+    def test_zip_invalid_members(self):
+        """Rechaza duplicados, rutas inseguras y enlaces en ZIP."""
+        manifest = self.make_manifest()
+        for options in ({'duplicate': True}, {'extra': '../escape'},
+                        {'link': True}, {'extra': 'unexpected'}):
+>           with self.assertRaises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ValueError not raised
+
+tests/persistence/test_persistence.py:152: AssertionError
+=========================== short test summary info ============================
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_digest - AssertionError: '' != '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5'
++ 0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_invalid_chunk - AssertionError: ValueError not raised
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_invalid_json - AssertionError: (<class 'TypeError'>, <class 'ValueError'>) not raised
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_invalid_manifest - AssertionError: ValueError not raised
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_json_format - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpq3xsd85g/project/data.json'
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_manifest_records - AssertionError: Lists differ: [] != [{'path': 'text', 'bytes': 8, 'sha256': '0[61 chars]e5'}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'path': 'text', 'bytes': 8, 'sha256': '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5'}
+
+- []
++ [{'bytes': 8,
++   'path': 'text',
++   'sha256': '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5'}]
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_no_overwrite - AssertionError: FileExistsError not raised
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_paths - AssertionError: True is not false :
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_symlink - AssertionError: ValueError not raised
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_tree_and_zip - AssertionError: {'verified': 0, 'members': 0, 'status': 'pass'} != {'verified': 1, 'members': 2, 'status': 'pass'}
+- {'members': 0, 'status': 'pass', 'verified': 0}
+?             ^                                ^
+
++ {'members': 2, 'status': 'pass', 'verified': 1}
+?             ^                                ^
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_tree_extra_and_missing - AssertionError: ValueError not raised
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_tree_tampered - AssertionError: ValueError not raised
+FAILED tests/persistence/test_persistence.py::PersistenceTests::test_zip_invalid_members - AssertionError: ValueError not raised
+13 failed in 0.14s

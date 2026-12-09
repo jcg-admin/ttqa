@@ -1,0 +1,75 @@
+....F....F.....F.F                                                       [100%]
+=================================== FAILURES ===================================
+_______________ EvaluationContracts.test_batch_receipt_synthetic _______________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_batch_receipt_synthetic>
+
+    def test_batch_receipt_synthetic(self):
+        """Un control sintético no adquiere estado de aceptación."""
+        from src.evaluation.intake import receive_result
+        source = self.folder.parent / 'batch_result.json'
+        source.write_text(json.dumps(self.batch))
+        output = self.folder.parent / 'batch_receipt'
+        receipt = receive_result(self.folder, source, output, profile='batch',
+                                 anchor=self.anchor,
+                                 mode='synthetic_control')
+>       self.assertEqual(receipt['state'], 'exchange_test_only')
+                         ^^^^^^^^^^^^^^^^
+E       KeyError: 'state'
+
+tests/evaluation/test_evaluation_contracts.py:236: KeyError
+______________ EvaluationContracts.test_invalid_receipt_no_output ______________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_invalid_receipt_no_output>
+
+    def test_invalid_receipt_no_output(self):
+        """Una entrada inválida no crea un directorio de recepción."""
+        from src.evaluation.intake import receive_result
+        source = self.folder.parent / 'invalid.json'
+        source.write_bytes(b'{}')
+        output = self.folder.parent / 'invalid'
+>       with self.assertRaises(Exception) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Exception not raised
+
+tests/evaluation/test_evaluation_contracts.py:219: AssertionError
+_______________________ EvaluationContracts.test_receipt _______________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_receipt>
+
+    def test_receipt(self):
+        """Persiste bytes exactos y rechaza la sustitución de un recibo."""
+        from src.evaluation.intake import receive_result
+        source = self.folder.parent / 'result.json'
+        source.write_bytes(self.p24_result)
+        output = self.folder.parent / 'receipt'
+        receipt = receive_result(P24, source, output, profile='p24',
+                                 anchor=self.p24_anchor,
+                                 schema_anchor=self.schema_anchor)
+>       self.assertEqual(receipt['state'], 'received_pending_adjudication')
+                         ^^^^^^^^^^^^^^^^
+E       KeyError: 'state'
+
+tests/evaluation/test_evaluation_contracts.py:203: KeyError
+_________________ EvaluationContracts.test_wrong_mode_receipt __________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_wrong_mode_receipt>
+
+    def test_wrong_mode_receipt(self):
+        """No admite una declaración real en una recepción sintética."""
+        from src.evaluation.intake import receive_result
+        source = self.folder.parent / 'batch_result.json'
+        self.batch['execution_type'] = 'separate_ai_evaluation'
+        source.write_text(json.dumps(self.batch))
+        output = self.folder.parent / 'batch_receipt'
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:246: AssertionError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_batch_receipt_synthetic - KeyError: 'state'
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_invalid_receipt_no_output - AssertionError: Exception not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_receipt - KeyError: 'state'
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_wrong_mode_receipt - AssertionError: ValueError not raised
+4 failed, 14 passed in 1.16s

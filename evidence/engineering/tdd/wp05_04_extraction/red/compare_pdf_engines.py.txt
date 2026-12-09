@@ -1,0 +1,15 @@
+"""Contrasta representaciones de texto de motores PDF independientes."""
+
+from src.documents.identity import DocumentSnapshot
+
+
+def extract_alternative(
+    snapshot: DocumentSnapshot, engine: str,
+) -> list[str]:
+    """Recupera una cadena por página mediante un motor alternativo."""
+    raise NotImplementedError('Alternative extraction not implemented')
+
+
+def compare_pages(reference: list[str], candidate: list[str]) -> list[dict]:
+    """Compara secuencia y población de caracteres sin inferir significado."""
+    raise NotImplementedError('Text comparison not implemented')

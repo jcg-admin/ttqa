@@ -1,0 +1,101 @@
+{
+  "requirement_id": "wp05_04_policy_review",
+  "red_reason": "Expected missing behavior, see RED log.",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "review": "Recorded stages; integrated final regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/orthography.py.txt",
+        "bytes": 4015,
+        "sha256": "953424528d13abcc246e92773899b529b9f81dc70836797c2fc8dad5895ec891"
+      },
+      "test": {
+        "path": "red/test_generic_policy.py.txt",
+        "bytes": 1885,
+        "sha256": "1a5d7f858911a9eb124b023cd9ffdd8dd79cd71157204a2aa48281db66b969f9"
+      },
+      "inputs": [
+        {
+          "path": "red/orthography.py.txt",
+          "bytes": 4015,
+          "sha256": "953424528d13abcc246e92773899b529b9f81dc70836797c2fc8dad5895ec891"
+        },
+        {
+          "path": "red/test_generic_policy.py.txt",
+          "bytes": 1885,
+          "sha256": "1a5d7f858911a9eb124b023cd9ffdd8dd79cd71157204a2aa48281db66b969f9"
+        }
+      ],
+      "log": {
+        "path": "red.log",
+        "bytes": 3982,
+        "sha256": "f1a20b12e03a65363aac0ee06bda61c1193377c325dc9952cb1ac89111ec1aa5"
+      },
+      "exit_code": 1
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/orthography.py.txt",
+        "bytes": 4230,
+        "sha256": "e466f1dda385c709f322d950e197c8fb2d8f77c4c74b082d9dcb65ca3cb8ca02"
+      },
+      "test": {
+        "path": "green/test_generic_policy.py.txt",
+        "bytes": 1885,
+        "sha256": "1a5d7f858911a9eb124b023cd9ffdd8dd79cd71157204a2aa48281db66b969f9"
+      },
+      "inputs": [
+        {
+          "path": "green/orthography.py.txt",
+          "bytes": 4230,
+          "sha256": "e466f1dda385c709f322d950e197c8fb2d8f77c4c74b082d9dcb65ca3cb8ca02"
+        },
+        {
+          "path": "green/test_generic_policy.py.txt",
+          "bytes": 1885,
+          "sha256": "1a5d7f858911a9eb124b023cd9ffdd8dd79cd71157204a2aa48281db66b969f9"
+        }
+      ],
+      "log": {
+        "path": "green.log",
+        "bytes": 114,
+        "sha256": "e0745b8e8851c89a723c78be4920b461431e883330acfa5ff8c0d2ae55c49187"
+      },
+      "exit_code": 0
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/orthography.py.txt",
+        "bytes": 4230,
+        "sha256": "e466f1dda385c709f322d950e197c8fb2d8f77c4c74b082d9dcb65ca3cb8ca02"
+      },
+      "test": {
+        "path": "refactor/test_generic_policy.py.txt",
+        "bytes": 1885,
+        "sha256": "1a5d7f858911a9eb124b023cd9ffdd8dd79cd71157204a2aa48281db66b969f9"
+      },
+      "inputs": [
+        {
+          "path": "refactor/orthography.py.txt",
+          "bytes": 4230,
+          "sha256": "e466f1dda385c709f322d950e197c8fb2d8f77c4c74b082d9dcb65ca3cb8ca02"
+        },
+        {
+          "path": "refactor/test_generic_policy.py.txt",
+          "bytes": 1885,
+          "sha256": "1a5d7f858911a9eb124b023cd9ffdd8dd79cd71157204a2aa48281db66b969f9"
+        }
+      ],
+      "log": {
+        "path": "refactor.log",
+        "bytes": 612,
+        "sha256": "c4cd785d156570461831fbd4923215d146dbe12a188b4fca5fc2e3bbf81ce6c1"
+      },
+      "exit_code": 0
+    }
+  ]
+}

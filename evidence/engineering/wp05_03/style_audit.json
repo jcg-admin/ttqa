@@ -1,0 +1,11 @@
+{
+  "src/linguistics/__init__.py": [],
+  "src/linguistics/hunspell.py": [],
+  "src/linguistics/orthography.py": [],
+  "src/linguistics/tokenization.py": [],
+  "tests/linguistics/test_linguistic_contracts.py": [],
+  "tests/linguistics/test_audit_files.py": [],
+  "tests/linguistics/test_audit_replay.py": [],
+  "tools/qualification/replay_wp05_03.py": [],
+  "tools/maintenance/finalize_wp05_03.py": []
+}

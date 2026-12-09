@@ -1,0 +1,33 @@
+{
+  "parent_sha256": "0aedbbc6f96c0dad3a4e27990879726e8981560defb690dd7f3597632aabf6d7",
+  "protected_files": 642,
+  "by_prefix": {
+    ".agents": 101,
+    "exchange": 10,
+    "history": 361,
+    "inventory": 6,
+    "production": 56,
+    "recovered": 92,
+    "resources": 9,
+    "sources": 7
+  },
+  "source_sha256": "7869776a48c8b53a0a2d51e17036d6f7dc55a5a92ac924e4195904b4a82ee00b",
+  "pc03": {
+    "P24-DEF": "open",
+    "P12-SEC12": "open",
+    "P452-BA": "open",
+    "P452-ANALYST": "open",
+    "P24-FIGURE": "open",
+    "P111-TABLE": "open",
+    "P503-ANALYZE": "open",
+    "P480-APPENDIX-B": "open",
+    "P481-APPENDIX-B": "open"
+  },
+  "accepted_memory_count": 0,
+  "baseline_unchanged": true,
+  "r01_model": "/usr/share/pocketsphinx/model/en-us",
+  "r01_members_verified": 11,
+  "historical_structured_replay_equal": true,
+  "old_src_tests_preserved": true,
+  "no_new_dependencies": true
+}

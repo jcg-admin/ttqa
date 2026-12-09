@@ -1,0 +1,58 @@
+"""Contrasta representaciones de texto de motores PDF independientes."""
+
+import io
+import subprocess
+from collections import Counter
+
+from src.documents.identity import DocumentSnapshot
+from src.normalization.unicode import collapse_whitespace, normalize_text
+from src.persistence.integrity import digest
+
+
+def extract_alternative(
+    snapshot: DocumentSnapshot, engine: str,
+) -> list[str]:
+    """Recupera una cadena por página mediante un motor alternativo."""
+    if engine == 'pdfplumber':
+        import pdfplumber
+
+        with pdfplumber.open(io.BytesIO(snapshot.content)) as document:
+            pages = []
+            for page in document.pages:
+                pages.append(page.extract_text() or '')
+                page.close()
+            return pages
+    if engine == 'pypdf':
+        from pypdf import PdfReader
+
+        document = PdfReader(io.BytesIO(snapshot.content))
+        return [page.extract_text() or '' for page in document.pages]
+    if engine == 'poppler':
+        command = ['pdftotext', '-enc', 'UTF-8', '-eol', 'unix', '-', '-']
+        process = subprocess.run(command, input=snapshot.content,
+                                 capture_output=True, check=True, timeout=180)
+        text = process.stdout.decode('utf-8')
+        if not text.endswith('\f'):
+            raise ValueError('Missing Poppler page delimiter')
+        return text[:-1].split('\f')
+    raise ValueError(f'Unknown PDF engine: {engine}')
+
+
+def compare_pages(reference: list[str], candidate: list[str]) -> list[dict]:
+    """Compara secuencia y población de caracteres sin inferir significado."""
+    if len(reference) != len(candidate):
+        raise ValueError('Page count mismatch')
+    rows = []
+    for index, (left, right) in enumerate(zip(reference, candidate), 1):
+        a = collapse_whitespace(normalize_text(left))
+        b = collapse_whitespace(normalize_text(right))
+        a_population = Counter(char for char in a if not char.isspace())
+        b_population = Counter(char for char in b if not char.isspace())
+        rows.append({'page': index, 'reference_characters': len(left),
+                     'candidate_characters': len(right),
+                     'reference_sha256': digest(left.encode('utf-8')),
+                     'candidate_sha256': digest(right.encode('utf-8')),
+                     'raw_sequence_equal': left == right,
+                     'normalized_sequence_equal': a == b,
+                     'nonspace_multiset_equal': a_population == b_population})
+    return rows

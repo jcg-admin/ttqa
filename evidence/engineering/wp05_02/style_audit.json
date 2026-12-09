@@ -1,0 +1,11 @@
+{
+  "src/normalization/__init__.py": [],
+  "src/normalization/unicode.py": [],
+  "tests/normalization/test_consumers.py": [],
+  "tests/normalization/test_normalization_characterization.py": [],
+  "tests/normalization/test_unicode.py": [],
+  "tools/qualification/qualify_unicode_wp05.py": [],
+  "tools/qualification/replay_wp05_02.py": [],
+  "tools/inspection/recover_unicode_sources.py": [],
+  "tools/maintenance/finalize_wp05_02.py": []
+}

@@ -1,0 +1,88 @@
+# libicudata
+
+**Revisión documental:** 0.11.4  
+**Versión del recurso registrada:** 76.1  
+**Estado:** located  
+**Procedencia:** GI05, evidencia preservada hasta 0.11.3. No se repitieron pruebas en esta revisión documental.
+
+## Propósito y aplicación
+
+Datos Unicode e internacionalización de ICU.
+
+## Interfaces, configuración y uso
+
+`libicudata.so.76`; carga registrada; uso indirecto desde ICU.
+
+## Restricciones y condiciones de reutilización
+
+No se cualificó API autónoma; mantener compatibilidad entre componentes ICU.
+
+Verificar disponibilidad, versión, licencias y resultados en el entorno de destino antes de incorporar el recurso a producción. Conservar el original y documentar cambios en nuevas revisiones.
+
+## Evidencia y recuperación
+
+- `native_probe.py` (ruta del expediente)
+- `native_functional_controls.json` (ruta del expediente)
+- `native_packages.tsv` (ruta del expediente)
+- `resource_hashes.json` (ruta del expediente)
+
+---
+
+## TTQA — revisión 0.1.0
+
+### Identificación
+
+- ID: `native/libicudata`.
+- Versión actual observada: libicudata.so.76.
+- Estado TTQA: `located`. Estado histórico: `located`.
+
+### Propósito
+
+Datos de ICU usados transitivamente.
+
+### Ubicación
+
+libicudata.so.76
+
+### Dependencias
+
+native: consultar dependencias e interfaces de la ficha histórica y `evidence/environment.json`. La resolución completa de dependencias no se verificó individualmente para recursos sin prueba.
+
+### Interfaces
+
+ABI 76; sin prueba aislada
+
+### Integración
+
+Datos de ICU usados transitivamente. La utilización en producción requiere conservar la identidad de entrada y registrar el resultado.
+
+### Ejemplos
+
+```text
+ctypes.util.find_library("icudata")
+```
+
+### Contratos
+
+Entradas y salidas delimitadas por el control citado. Para recursos nativos se deben validar códigos de error, longitudes, propiedad y liberación de memoria. No se atribuye un contrato no probado a una capacidad histórica.
+
+### Pruebas funcionales
+
+Estado `located`. Evidencia: `evidence/environment.json`. Solo se atribuye el alcance descrito; un recurso localizado no equivale a cualificación.
+
+### Limitaciones
+
+Prioridad: por determinar mediante prueba y requisito concreto. No demuestra equivalencia semántica ni aceptación del documento.
+
+### Licenciamiento
+
+Pendiente verificar condiciones aplicables a la distribución y adopción. No se redistribuyen binarios ni fuentes tipográficas del sistema. Consultar metadatos del paquete, licencia del proveedor y restricciones de datos.
+
+### Evidencia
+
+- `evidence/environment.json`
+- Fuentes históricas en sources/gi05-11-0.11.7-evidence.zip (rutas originales de la ficha).
+
+### Historial
+
+- 0.1.0: clasificación TTQA y registro de alcance comprobado en el entorno actual.

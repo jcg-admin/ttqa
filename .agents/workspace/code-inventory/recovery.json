@@ -1,0 +1,13 @@
+{
+  "task_id": "code-inventory",
+  "status": "completed_limited",
+  "package": "WP02",
+  "next_package": "WP03",
+  "checkpoint": "checkpoint.json",
+  "remaining": [
+    "characterize reusable candidates",
+    "formalize E10 and TDD",
+    "generalize code in WP05",
+    "historical regressions in WP07/WP12"
+  ]
+}

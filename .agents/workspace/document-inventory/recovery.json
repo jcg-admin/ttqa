@@ -1,0 +1,6 @@
+{
+  "task_id": "document-inventory",
+  "next": "Reconciliar inventario físico con unidades semánticas.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

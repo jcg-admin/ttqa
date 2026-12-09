@@ -1,0 +1,60 @@
+FFF.F                                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_previous_modified ____________________________
+
+lineage = (PosixPath('/tmp/pytest-of-root/pytest-14/test_previous_modified0'), '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fc...'initial.json', 'previous_checkpoint_sha256': 'c5752af83345c4ce475958cc1e980ff805bed23c01ee4a535405c22599e4f0f0', ...})
+
+    def test_previous_modified(lineage):
+        """Detecta alteraciones de la revisión anterior."""
+        root, _, _ = lineage
+        (root / 'initial.json').write_bytes(b'changed')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_lineage.py:43: Failed
+____________________________ test_previous_sequence ____________________________
+
+lineage = (PosixPath('/tmp/pytest-of-root/pytest-14/test_previous_sequence0'), '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fc...'initial.json', 'previous_checkpoint_sha256': 'c5752af83345c4ce475958cc1e980ff805bed23c01ee4a535405c22599e4f0f0', ...})
+
+    def test_previous_sequence(lineage):
+        """Rechaza un salto de secuencia en una revisión encadenada."""
+        _, _, state = lineage
+        state['sequence'] = 4
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_lineage.py:51: Failed
+_____________________________ test_incomplete_link _____________________________
+
+lineage = (PosixPath('/tmp/pytest-of-root/pytest-14/test_incomplete_link0'), '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5... 'source', 'revision': 'r1', 'sha256': '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5', ...}}, ...})
+
+    def test_incomplete_link(lineage):
+        """Un enlace parcial no constituye una revisión recuperable."""
+        _, _, state = lineage
+        del state['previous_checkpoint_path']
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_lineage.py:59: Failed
+_____________________________ test_method_changed ______________________________
+
+lineage = (PosixPath('/tmp/pytest-of-root/pytest-14/test_method_changed0'), '0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b...'initial.json', 'previous_checkpoint_sha256': 'c5752af83345c4ce475958cc1e980ff805bed23c01ee4a535405c22599e4f0f0', ...})
+
+    def test_method_changed(lineage):
+        """La cadena técnica no autoriza una decisión metodológica nueva."""
+        _, _, state = lineage
+        state['pc03']['U1'] = 'closed'
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_lineage.py:72: Failed
+=========================== short test summary info ============================
+FAILED tests/continuity/test_checkpoint_lineage.py::test_previous_modified - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_lineage.py::test_previous_sequence - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_lineage.py::test_incomplete_link - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_lineage.py::test_method_changed - Failed: DID NOT RAISE <class 'ValueError'>
+4 failed, 1 passed in 0.09s

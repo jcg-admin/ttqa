@@ -1,0 +1,102 @@
+[
+  {
+    "id": "A01",
+    "state": "completed",
+    "evidence_summary": "5 archivos ZIP verificados; PDF identificado"
+  },
+  {
+    "id": "A02",
+    "state": "completed",
+    "evidence_summary": "Censo efectivo del entorno"
+  },
+  {
+    "id": "A03",
+    "state": "completed",
+    "evidence_summary": "39 fichas recuperadas"
+  },
+  {
+    "id": "A04",
+    "state": "completed",
+    "evidence_summary": "Clasificación y estados actuales"
+  },
+  {
+    "id": "A05",
+    "state": "completed",
+    "evidence_summary": "Herramientas adicionales localizadas y pruebas acotadas"
+  },
+  {
+    "id": "A06",
+    "state": "partial",
+    "evidence_summary": "ICU y Hunspell; encabezados Hunspell no localizados"
+  },
+  {
+    "id": "A07",
+    "state": "partial",
+    "evidence_summary": "en_US probado; es-MX no localizado; patrones es genéricos"
+  },
+  {
+    "id": "A08",
+    "state": "completed",
+    "evidence_summary": "ICU C y Unicode Python"
+  },
+  {
+    "id": "A09",
+    "state": "partial",
+    "evidence_summary": "Ortografía y morfología inglés; español y generación pendientes"
+  },
+  {
+    "id": "A10",
+    "state": "completed_limited",
+    "evidence_summary": "Recuperación PT05, no equivalencia conceptual"
+  },
+  {
+    "id": "A11",
+    "state": "completed_limited",
+    "evidence_summary": "TF-IDF nueve unidades, no recuperación global cualificada"
+  },
+  {
+    "id": "A12",
+    "state": "completed_limited",
+    "evidence_summary": "Censo 514 y reproducción de pilotos"
+  },
+  {
+    "id": "A13",
+    "state": "completed_limited",
+    "evidence_summary": "Composición sintética y dos pilotos; no PDF completo"
+  },
+  {
+    "id": "A14",
+    "state": "completed",
+    "evidence_summary": "Recepción original recuperada y ejecutada"
+  },
+  {
+    "id": "A15",
+    "state": "completed_limited",
+    "evidence_summary": "17/17 frente a clave; suficiencia de evidencia e independencia pendientes"
+  },
+  {
+    "id": "A16",
+    "state": "partial",
+    "evidence_summary": "Controles de nueve unidades; evaluación semántica completa pendiente"
+  },
+  {
+    "id": "A17",
+    "state": "completed_as_analysis",
+    "evidence_summary": "Clasificación propuesta de mecanismos deterministas"
+  },
+  {
+    "id": "A18",
+    "state": "completed_as_analysis",
+    "evidence_summary": "Clasificación propuesta de IA e híbridos"
+  },
+  {
+    "id": "A19",
+    "state": "completed_preparation",
+    "evidence_summary": "Cuatro paquetes reales; sin nueva traducción aceptada"
+  },
+  {
+    "id": "A20",
+    "state": "completed",
+    "evidence_summary": "Expediente y manifiesto final"
+  }
+]

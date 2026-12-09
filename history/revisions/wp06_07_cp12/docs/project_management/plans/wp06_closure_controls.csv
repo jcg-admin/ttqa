@@ -1,0 +1,24 @@
+id,original_criterion,assessment,status
+CC01,Expediente padre identificado y verificado.,"CP11 SHA-256, 2809 miembros, 2808 entradas; identidad y cobertura verificadas.",satisfied_scoped; not_accepted_for_final_closure
+CC02,Las 26 actividades originales están recuperadas y conciliadas.,Fuente original de las 26 actividades no localizada; propuesta controlada sin aceptación.,open; not_accepted_for_final_closure
+CC03,La matriz de brechas está completa.,Matriz de 26 filas reconstruidas + B01–B05; exhaustividad limitada por CC02.,partial; not_accepted_for_final_closure
+CC04,Cada capacidad tiene una disposición justificada.,13 capacidades conocidas con disposición y justificación; no alcance original completo.,satisfied_scoped; not_accepted_for_final_closure
+CC05,Las capacidades productivas necesarias están implementadas.,Capacidades auxiliares integradas; composición final y contribución semántica/generación no demostradas.,partial; not_accepted_for_final_closure
+CC06,Los comportamientos nuevos cuentan con evidencia TDD auténtica.,"RED por ausencia, RED conductuales y GREEN preservados; no RED conductual independiente por cada contrato; prueba de consumidor final agregada después.",partial; not_accepted_for_final_closure
+CC07,Los contratos existentes permanecen preservados o cuentan con cambios justificados y probados.,384 activas sin fallos ni errores; componentes y pruebas históricas intactos.,satisfied_scoped; not_accepted_for_final_closure
+CC08,Las 78 alertas históricas están reproducidas conforme a su identidad y contrato.,"78 alertas con igualdad de objetos completos, identidad y clasificación.",satisfied_scoped; not_accepted_for_final_closure
+CC09,Los localizadores originales están preservados.,"Offsets, cajas, página, JSON pointer y vista derivada verificados; no reconstrucción visual completa.",partial; not_accepted_for_final_closure
+CC10,El aislamiento entre proyectos está demostrado.,Dos proyectos independientes de prueba con términos/identidades distintos; no demuestra dos libros completos.,satisfied_scoped; not_accepted_for_final_closure
+CC11,"Las regresiones acumuladas están ejecutadas y conciliadas, sin fallos o errores no resueltos que afecten el cierre.","384 recolectadas y ejecutadas, 0 fallos/errores/omitidas, 6 subtests, código 0.",satisfied_scoped; not_accepted_for_final_closure
+CC12,Las dependencias están identificadas y cualificadas para los contratos utilizados.,"Recursos, ICU y versiones del entorno consumido; no recualificación ABI/licencias total.",partial; not_accepted_for_final_closure
+CC13,La política R01 está respetada.,"R01 11 miembros verificados, sin dependencias nuevas ni copia del modelo.",satisfied_scoped; not_accepted_for_final_closure
+CC14,Las fuentes y decisiones PT05 permanecen inalteradas.,"Fuentes, PT05, candidatos y línea base byte por byte.",satisfied_scoped; not_accepted_for_final_closure
+CC15,PC03 permanece abierto en las nueve unidades piloto.,Nueve PC03 abiertos.,satisfied_scoped; not_accepted_for_final_closure
+CC16,La memoria aceptada permanece vacía.,Memoria aceptada vacía.,satisfied_scoped; not_accepted_for_final_closure
+CC17,El catálogo técnico está actualizado.,"97 fichas, actualización focalizada; consolidación final L11 reservada.",partial; not_accepted_for_final_closure
+CC18,La evidencia y los resultados están persistidos.,"Evidencia de implementación, TDD, comparación, regresión y replay persistida.",satisfied_scoped; not_accepted_for_final_closure
+CC19,El manifiesto SHA-256 está generado y verificado.,"Manifiesto candidato verificado: 2901 entradas, cobertura y hashes; comprobación final externa de CP12, no manifiesto de cierre.",satisfied_scoped; not_accepted_for_final_closure
+CC20,El expediente acumulativo WP06-07 existe efectivamente.,Expediente final WP06-07 no autorizado; publicación incremental no lo sustituye.,reserved; not_accepted_for_final_closure
+CC21,La verificación desde una extracción nueva es satisfactoria.,"Extracción independiente del candidato: 384 pruebas, código 0; 78 alertas estructuralmente idénticas; árbol inalterado; comprobación final externa CP12.",satisfied_scoped; not_accepted_for_final_closure
+CC22,Las limitaciones están registradas y no ocultan incumplimientos del alcance.,Limitaciones explícitas; evaluación integral original bloqueada por CC02.,partial; not_accepted_for_final_closure
+CC23,No existen actividades obligatorias pendientes o bloqueadas sin resolver.,Existen obligaciones abiertas y decisiones reservadas; no cierre.,open; not_accepted_for_final_closure

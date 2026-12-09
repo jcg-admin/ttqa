@@ -1,0 +1,83 @@
+{
+  "requirement_id": "WP06-L04-NATIVE-RESPONSES",
+  "red_reason": "Invalid spell codes and null list/element are not rejected with explicit native contract error.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Reject invalid native responses; release allocated list on null element; no new ABI symbols.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_native_response.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "b1afd3a19125e2b779c7f0df515a6f85f39a1ec19de773d2c4371b3dcab1df09",
+        "bytes": 4349
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "1fa0390204ae4dc875b153b16be31ad134b1b1b08b792b07dbbe215c801e7920",
+        "bytes": 1903
+      },
+      "log": {
+        "path": "red/run.log",
+        "sha256": "9b5bae92bd7555e9d6594d0ac445f5021831cbebe31a1f7966767b9a56e053ad",
+        "bytes": 5670
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "05a3ae07d4b1778f7e074c2c7fd5cca24ac59ca7f7a20b9119d724a10cb5d6b6",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_native_response.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "a562ae11cae1ef45ceba270495fec6b4c5699ac2ed02ea1f33091e748b6da922",
+        "bytes": 4739
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "1fa0390204ae4dc875b153b16be31ad134b1b1b08b792b07dbbe215c801e7920",
+        "bytes": 1903
+      },
+      "log": {
+        "path": "green/run.log",
+        "sha256": "f87e1ec159e73ceaff96b34a3bc29b017111816d05b56b64e23a829128ce891b",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "e3b956ef925f462f4b66858d54820f13af962f4544165668345f348f96ef4ef8",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_native_response.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "5a01a28ea8adbf9794a80c2d4b36fb6a11db2badf799dd1044ed591227bc3f1e",
+        "bytes": 4773
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "1fa0390204ae4dc875b153b16be31ad134b1b1b08b792b07dbbe215c801e7920",
+        "bytes": 1903
+      },
+      "log": {
+        "path": "refactor/run.log",
+        "sha256": "f87e1ec159e73ceaff96b34a3bc29b017111816d05b56b64e23a829128ce891b",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "461aa6e79e19a9f775909307e911526b1e8321d3425a7b38758fae9429ec1e91",
+        "bytes": 158
+      }
+    }
+  ]
+}

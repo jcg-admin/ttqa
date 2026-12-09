@@ -1,0 +1,116 @@
+{
+  "requirement_id": "wp05_04_consumers",
+  "red_reason": "Expected missing behavior, see RED log.",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "review": "Recorded stages; integrated final regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/inventory_pdf.py.txt",
+        "bytes": 534,
+        "sha256": "ea54c06a6c0b42718deb8ef55baa257da73ecf2230931b42540a2ced69fa3b00"
+      },
+      "test": {
+        "path": "red/test_pdf_consumers.py.txt",
+        "bytes": 5135,
+        "sha256": "b323babf14a13ae14ae52e384485f2bb5d9d7a84462962223e371ba14320ecc9"
+      },
+      "inputs": [
+        {
+          "path": "red/inventory_pdf.py.txt",
+          "bytes": 534,
+          "sha256": "ea54c06a6c0b42718deb8ef55baa257da73ecf2230931b42540a2ced69fa3b00"
+        },
+        {
+          "path": "red/test_pdf_consumers.py.txt",
+          "bytes": 5135,
+          "sha256": "b323babf14a13ae14ae52e384485f2bb5d9d7a84462962223e371ba14320ecc9"
+        },
+        {
+          "path": "red/verify_structures.py.txt",
+          "bytes": 5390,
+          "sha256": "89cb6e35ce3ac1312f816d7a4c3aef0d5767be653e0b2e31570efaea5fa83b43"
+        }
+      ],
+      "log": {
+        "path": "red.log",
+        "bytes": 7286,
+        "sha256": "5710c02167a8f42ea934985c2b5f533a93155565b2d283ab545f9067b2c60027"
+      },
+      "exit_code": 1
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/inventory_pdf.py.txt",
+        "bytes": 1360,
+        "sha256": "c61a4013d6ffc7e2ab99a4e81c0b01a5a2c69ba86de5812158b5638062c5d928"
+      },
+      "test": {
+        "path": "green/test_pdf_consumers.py.txt",
+        "bytes": 5135,
+        "sha256": "b323babf14a13ae14ae52e384485f2bb5d9d7a84462962223e371ba14320ecc9"
+      },
+      "inputs": [
+        {
+          "path": "green/inventory_pdf.py.txt",
+          "bytes": 1360,
+          "sha256": "c61a4013d6ffc7e2ab99a4e81c0b01a5a2c69ba86de5812158b5638062c5d928"
+        },
+        {
+          "path": "green/test_pdf_consumers.py.txt",
+          "bytes": 5135,
+          "sha256": "b323babf14a13ae14ae52e384485f2bb5d9d7a84462962223e371ba14320ecc9"
+        },
+        {
+          "path": "green/verify_structures.py.txt",
+          "bytes": 8663,
+          "sha256": "1c268b2f8774a3664de18a9f3d5ea63f606c301fab6cab5f37a2d1b49a7fdc1c"
+        }
+      ],
+      "log": {
+        "path": "green.log",
+        "bytes": 98,
+        "sha256": "2bb5cf5d9ef2d3e9358a1c1efa9bf5dbd8b6bc75494774f25b993fb237b5601c"
+      },
+      "exit_code": 0
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/inventory_pdf.py.txt",
+        "bytes": 1360,
+        "sha256": "c61a4013d6ffc7e2ab99a4e81c0b01a5a2c69ba86de5812158b5638062c5d928"
+      },
+      "test": {
+        "path": "refactor/test_pdf_consumers.py.txt",
+        "bytes": 5135,
+        "sha256": "b323babf14a13ae14ae52e384485f2bb5d9d7a84462962223e371ba14320ecc9"
+      },
+      "inputs": [
+        {
+          "path": "refactor/inventory_pdf.py.txt",
+          "bytes": 1360,
+          "sha256": "c61a4013d6ffc7e2ab99a4e81c0b01a5a2c69ba86de5812158b5638062c5d928"
+        },
+        {
+          "path": "refactor/test_pdf_consumers.py.txt",
+          "bytes": 5135,
+          "sha256": "b323babf14a13ae14ae52e384485f2bb5d9d7a84462962223e371ba14320ecc9"
+        },
+        {
+          "path": "refactor/verify_structures.py.txt",
+          "bytes": 8694,
+          "sha256": "ae5ceacc61a014dcf4cbbdfce6ac2c37294bba9c57ccdd9be177775fdd6b252f"
+        }
+      ],
+      "log": {
+        "path": "refactor.log",
+        "bytes": 612,
+        "sha256": "c4cd785d156570461831fbd4923215d146dbe12a188b4fca5fc2e3bbf81ce6c1"
+      },
+      "exit_code": 0
+    }
+  ]
+}

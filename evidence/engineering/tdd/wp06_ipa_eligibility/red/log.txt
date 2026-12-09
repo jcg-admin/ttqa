@@ -1,0 +1,80 @@
+..FFF..F.                                                                [100%]
+=================================== FAILURES ===================================
+_____________________ test_eligibility[k\xe6t-es-MX-False] _____________________
+
+ipa = 'kæt', language = 'es-MX', expected = False
+
+    @pytest.mark.parametrize('ipa,language,expected', [
+        ('kæt', 'en-US', True), ('kæt', 'en', True),
+        ('kæt', 'es-MX', False), ('kæt', 'es-la', False),
+        ('kætɲ', 'en-US', False), ('', 'en-US', False),
+        ('ˈ', 'en-US', False), ('kæt', 'unknown', False),
+    ])
+    def test_eligibility(ipa, language, expected):
+        """Impide usar representaciones incompletas o de otro idioma."""
+>       assert eligible(ipa, language) == expected
+E       AssertionError: assert True == False
+E        +  where True = eligible('kæt', 'es-MX')
+
+tests/research/test_ipa_arpabet.py:15: AssertionError
+_____________________ test_eligibility[k\xe6t-es-la-False] _____________________
+
+ipa = 'kæt', language = 'es-la', expected = False
+
+    @pytest.mark.parametrize('ipa,language,expected', [
+        ('kæt', 'en-US', True), ('kæt', 'en', True),
+        ('kæt', 'es-MX', False), ('kæt', 'es-la', False),
+        ('kætɲ', 'en-US', False), ('', 'en-US', False),
+        ('ˈ', 'en-US', False), ('kæt', 'unknown', False),
+    ])
+    def test_eligibility(ipa, language, expected):
+        """Impide usar representaciones incompletas o de otro idioma."""
+>       assert eligible(ipa, language) == expected
+E       AssertionError: assert True == False
+E        +  where True = eligible('kæt', 'es-la')
+
+tests/research/test_ipa_arpabet.py:15: AssertionError
+__________________ test_eligibility[k\xe6t\u0272-en-US-False] __________________
+
+ipa = 'kætɲ', language = 'en-US', expected = False
+
+    @pytest.mark.parametrize('ipa,language,expected', [
+        ('kæt', 'en-US', True), ('kæt', 'en', True),
+        ('kæt', 'es-MX', False), ('kæt', 'es-la', False),
+        ('kætɲ', 'en-US', False), ('', 'en-US', False),
+        ('ˈ', 'en-US', False), ('kæt', 'unknown', False),
+    ])
+    def test_eligibility(ipa, language, expected):
+        """Impide usar representaciones incompletas o de otro idioma."""
+>       assert eligible(ipa, language) == expected
+E       AssertionError: assert True == False
+E        +  where True = eligible('kætɲ', 'en-US')
+
+tests/research/test_ipa_arpabet.py:15: AssertionError
+____________________ test_eligibility[k\xe6t-unknown-False] ____________________
+
+ipa = 'kæt', language = 'unknown', expected = False
+
+    @pytest.mark.parametrize('ipa,language,expected', [
+        ('kæt', 'en-US', True), ('kæt', 'en', True),
+        ('kæt', 'es-MX', False), ('kæt', 'es-la', False),
+        ('kætɲ', 'en-US', False), ('', 'en-US', False),
+        ('ˈ', 'en-US', False), ('kæt', 'unknown', False),
+    ])
+    def test_eligibility(ipa, language, expected):
+        """Impide usar representaciones incompletas o de otro idioma."""
+>       assert eligible(ipa, language) == expected
+E       AssertionError: assert True == False
+E        +  where True = eligible('kæt', 'unknown')
+
+tests/research/test_ipa_arpabet.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tests/research/test_ipa_arpabet.py::test_eligibility[k\xe6t-es-MX-False] - AssertionError: assert True == False
+ +  where True = eligible('kæt', 'es-MX')
+FAILED tests/research/test_ipa_arpabet.py::test_eligibility[k\xe6t-es-la-False] - AssertionError: assert True == False
+ +  where True = eligible('kæt', 'es-la')
+FAILED tests/research/test_ipa_arpabet.py::test_eligibility[k\xe6t\u0272-en-US-False] - AssertionError: assert True == False
+ +  where True = eligible('kætɲ', 'en-US')
+FAILED tests/research/test_ipa_arpabet.py::test_eligibility[k\xe6t-unknown-False] - AssertionError: assert True == False
+ +  where True = eligible('kæt', 'unknown')
+4 failed, 5 passed in 0.11s

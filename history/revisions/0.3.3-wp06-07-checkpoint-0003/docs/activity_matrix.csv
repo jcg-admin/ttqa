@@ -1,0 +1,37 @@
+activity_id,canonical_activity,mechanisms,execution_class,qualification_scope
+A01,Identificar la necesidad de traducción,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence
+A02,Identificar y preservar el material original,SHA-256,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A03,Establecer especificaciones de traducción,IA + JSON Schema,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A04,Determinar la modalidad y viabilidad inicial,IA + censo,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A05,Caracterizar el documento,PyMuPDF + pypdf,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A06,Elaborar el inventario documental,PyMuPDF + Python,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A07,Recuperar la estructura lógica,PyMuPDF + ICU + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A08,Clasificar elementos documentales,Python + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A09,Preparar la representación de trabajo,Unicode + PyMuPDF,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A10,Verificar la preparación documental,SHA-256 + controles,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A11,Investigar el dominio y sus conceptos,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence
+A12,Establecer recursos terminológicos iniciales,PT05 + RapidFuzz + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A13,Identificar dependencias y relaciones,A19 + Python,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A14,Definir unidades de trabajo,PT03 + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A15,Organizar el contexto,TF-IDF + A19,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A16,Planificar la producción,checkpoint + IA,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A17,Cualificar mecanismos de ejecución,pruebas + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A18,Realizar y evaluar un piloto,piloto + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A19,Preparar el contexto de cada unidad,A19 + TF-IDF,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A20,Producir o recuperar la traducción,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence
+A21,Verificar invariantes y cobertura,Python + ICU,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A22,Evaluar fidelidad semántica,IA bilingüe,ai_required,Controls only; full activity acceptance depends on criteria and document evidence
+A23,Evaluar terminología y calidad lingüística,Hunspell + RapidFuzz + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A24,Diagnosticar los defectos,IA + controles,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A25,Realizar correcciones,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence
+A26,Verificar las correcciones,IA + regresiones,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A27,Consolidar la unidad revisada,SHA-256 + criterios,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A28,Ensamblar unidades traducidas,Python,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A29,Reconciliar el contenido,IA + recuperación,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A30,Reconstruir el documento,PyMuPDF + ReportLab + Pyphen,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A31,Validar la integridad documental,PyMuPDF + renderizado,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A32,Evaluar la calidad global,IA + pruebas,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A33,Determinar la aceptación,criterios + evidencia,hybrid,Controls only; full activity acceptance depends on criteria and document evidence
+A34,Entregar el documento,PDF + manifiesto,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A35,Consolidar y preservar el trabajo,ZIP + SHA-256,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence
+A36,Evaluar y mejorar el proceso,métricas + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence

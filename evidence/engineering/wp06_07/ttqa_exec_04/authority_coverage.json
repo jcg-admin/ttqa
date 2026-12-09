@@ -1,0 +1,15 @@
+{
+  "source": "evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",
+  "source_sha256": "58af3adcb57f0e2aeae9e1713bc1f2eafcefb0c00eefc8fc52314ce5a6f52916",
+  "original_sections": 37,
+  "criteria": 23,
+  "proposed_operations": 26,
+  "namespaces": {
+    "plan_WP06_A": 15,
+    "linguistic_WP06_L": 11,
+    "operational_WP06_07": 26
+  },
+  "section_coverage": "Complete textual crosswalk for §§12–17,18–20,21–23; all rows mapped, not equivalence or satisfaction",
+  "original_authority_recovered": false,
+  "proposal_approved": false
+}

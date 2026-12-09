@@ -1,0 +1,86 @@
+# pyphen-dictionaries
+
+**Revisión documental:** 0.11.4  
+**Versión del recurso registrada:** consultar recurso y versión del paquete  
+**Estado:** historical  
+**Procedencia:** GI05, evidencia preservada hasta 0.11.3. No se repitieron pruebas en esta revisión documental.
+
+## Propósito y aplicación
+
+Patrones de separación ortográfica
+
+## Interfaces, configuración y uso
+
+pyphen/dictionaries
+
+## Restricciones y condiciones de reutilización
+
+No son pronunciaciones.
+
+Verificar disponibilidad, versión, licencias y resultados en el entorno de destino antes de incorporar el recurso a producción. Conservar el original y documentar cambios en nuevas revisiones.
+
+## Evidencia y recuperación
+
+- `utility_catalog.md` (ruta del expediente)
+- `resource_hashes.json` (ruta del expediente)
+
+---
+
+## TTQA — revisión 0.1.0
+
+### Identificación
+
+- ID: `linguistic-resources/pyphen-dictionaries`.
+- Versión actual observada: /opt/pyvenv/lib/python3.13/site-packages/pyphen/dictionaries/hyph_es.dic.
+- Estado TTQA: `functional`. Estado histórico: `historical`.
+
+### Propósito
+
+Patrones genéricos es; no diccionario ortográfico.
+
+### Ubicación
+
+/opt/pyvenv/lib/python3.13/site-packages/pyphen/dictionaries/hyph_es.dic
+
+### Dependencias
+
+linguistic-resources: consultar dependencias e interfaces de la ficha histórica y `evidence/environment.json`. La resolución completa de dependencias no se verificó individualmente para recursos sin prueba.
+
+### Interfaces
+
+hyph_es.dic
+
+### Integración
+
+Patrones genéricos es; no diccionario ortográfico. La utilización en producción requiere conservar la identidad de entrada y registrar el resultado.
+
+### Ejemplos
+
+```text
+pyphen.Pyphen(lang="es")
+```
+
+### Contratos
+
+Entradas y salidas delimitadas por el control citado. Para recursos nativos se deben validar códigos de error, longitudes, propiedad y liberación de memoria. No se atribuye un contrato no probado a una capacidad histórica.
+
+### Pruebas funcionales
+
+Estado `functional`. Evidencia: `evidence/composition.json`. Solo se atribuye el alcance descrito; un recurso localizado no equivale a cualificación.
+
+### Limitaciones
+
+Prioridad: alta o media según actividad; alcance limitado a la prueba. No demuestra equivalencia semántica ni aceptación del documento.
+
+### Licenciamiento
+
+Pendiente verificar condiciones aplicables a la distribución y adopción. No se redistribuyen binarios ni fuentes tipográficas del sistema. Consultar metadatos del paquete, licencia del proveedor y restricciones de datos.
+
+### Evidencia
+
+- `evidence/composition.json`
+- Fuentes históricas en sources/gi05-11-0.11.7-evidence.zip (rutas originales de la ficha).
+
+### Historial
+
+- 0.1.0: clasificación TTQA y registro de alcance comprobado en el entorno actual.

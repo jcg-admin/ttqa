@@ -1,0 +1,36 @@
+{
+  "task_id": "linguistic-generalization",
+  "input_sha256": "dcbe79a460f87e81001155d107fe47bd9e4e58178d1fba599cd4c78369de137b",
+  "references": [
+    {
+      "path": "src/linguistics/hunspell.py",
+      "bytes": 4349,
+      "sha256": "b1afd3a19125e2b779c7f0df515a6f85f39a1ec19de773d2c4371b3dcab1df09"
+    },
+    {
+      "path": "src/linguistics/tokenization.py",
+      "bytes": 1493,
+      "sha256": "21806c7cade220486eea521837128140cd31f9cdb2bf62984aa4161bf15c7618"
+    },
+    {
+      "path": "src/linguistics/orthography.py",
+      "bytes": 4015,
+      "sha256": "953424528d13abcc246e92773899b529b9f81dc70836797c2fc8dad5895ec891"
+    },
+    {
+      "path": "production/orthography_policy.json",
+      "bytes": 5022,
+      "sha256": "df666984cb75141f91239ff1ab40d953cc1718692567ffa82c9c91ad496a6fda"
+    },
+    {
+      "path": "evidence/engineering/wp05_03/replay_final/summary.json",
+      "bytes": 394,
+      "sha256": "83c0f66fb053adce802aec010ee3f253f41549c4302202e9bc26a2388d9f3908"
+    },
+    {
+      "path": "docs/engineering/wp05_03_linguistics.md",
+      "bytes": 4885,
+      "sha256": "45503a3ff7f8ebb4b0bfc1c202f937d1262fecd8e3a7e4fbefee539c85082182"
+    }
+  ]
+}

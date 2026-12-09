@@ -1,0 +1,6 @@
+{
+  "task_id": "evaluation-generalization",
+  "status": "completed_limited",
+  "next_milestone": "WP05-07",
+  "checkpoint": "checkpoint.json"
+}

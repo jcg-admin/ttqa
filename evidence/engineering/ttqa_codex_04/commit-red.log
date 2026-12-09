@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+___________ ERROR collecting tests/inspection/test_commit_message.py ___________
+ImportError while importing test module '/workspace/ttqa/tests/inspection/test_commit_message.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/inspection/test_commit_message.py:5: in <module>
+    from tools.cloud.commit_message import violations
+E   ModuleNotFoundError: No module named 'tools.cloud.commit_message'
+=========================== short test summary info ============================
+ERROR tests/inspection/test_commit_message.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s

@@ -1,0 +1,1198 @@
+{
+  "files": [
+    {
+      "path": "tests/inspection/test_census_reporting.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 4
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 16,
+          "source_line": "        \"\"\"Vincula una copia idéntica a su ruta directa sin retirar la fuente.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 35,
+          "source_line": "                            x['sha256'] == digest(evidence.data) for x in refs))",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 50,
+          "source_line": "        \"\"\"Distingue biblioteca estándar, módulos locales y dependencias externas.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 68,
+          "source_line": "        \"\"\"Comprueba estados conservados, sustituidos y pérdidas de archivos.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tests/inspection/test_code_inventory.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 6
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 1,
+          "source_line": "\"\"\"Comprueba los contratos del censo de código sin ejecutar el código censado.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 173,
+          "source_line": "        self.assertTrue(any(a[\"name\"] == \"self.value\" for a in report[\"attributes\"]))",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 180,
+          "source_line": "        self.assertTrue(any(i[\"module\"] == \"pathlib\" for i in report[\"imports\"]))",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 186,
+          "source_line": "                            c[\"caller\"] == \"Child.run\" for c in report[\"calls\"]))",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 211,
+          "source_line": "                            x[\"resolution\"] == \"local_candidate\" for x in links))",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 213,
+          "source_line": "                            x[\"resolution\"] == \"import_candidate\" for x in links))",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tests/inspection/test_inventory_runner.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 1
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 48,
+          "source_line": "                inventory_runner.create_reports(stream.getvalue(), 'fixture.zip',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tests/inspection/test_wp02_publication.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 1
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 29,
+          "source_line": "        \"\"\"Relee la publicación, verifica la cobertura y evita sobrescribirla.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tools/inspection/census_reporting.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 20
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 1,
+          "source_line": "\"\"\"Clasifica y conserva resultados del censo sin promover código automáticamente.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 24,
+          "source_line": "        'Reconocimiento, sugerencias, análisis y raíces; generación no cualificada.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 27,
+          "source_line": "        'src/persistence/integrity.py', ('evidence/qualification_summary.json',),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 28,
+          "source_line": "        'Verificación de manifiestos; contrastar contratos y seguridad de rutas.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 30,
+          "source_line": "        'reusable_candidate', 'qualified_limited', 'src/evaluation/exchange.py',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 36,
+          "source_line": "        ('evidence/receiver_tests.json', 'evidence/reorganization/regressions.json'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 42,
+          "source_line": "        'Separar auditoría reutilizable de selección y cualificación de diccionarios.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 45,
+          "source_line": "        ('evidence/qualification_summary.json', 'evidence/retrieval_controls.json',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 50,
+          "source_line": "        'qualification_tool', 'qualified_limited', 'tools/qualification/native/',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 55,
+          "source_line": "        ('evidence/regressions.log', 'evidence/reorganization/regressions.json'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 59,
+          "source_line": "        ('evidence/receiver_tests.json', 'evidence/reorganization/regressions.json'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 65,
+          "source_line": "        'Controles de unidades específicas; evaluar extracción de invariantes comunes.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 69,
+          "source_line": "        'Constructor histórico; rescatar extracción e inventario con caracterización.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 82,
+          "source_line": "        'Publicación de WP01; separar integridad general de la revisión específica.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 108,
+          "source_line": "        'Constructor histórico preservado; no sustituye los controles vigentes.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 113,
+          "source_line": "        'Texto candidato y composición de capítulo 1; no generalizar sus datos.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 141,
+          "source_line": "        'Reconstrucción parcial de tabla e índice; parametrizar antes de reutilizar.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 168,
+          "source_line": "    \"\"\"Propone una disposición por ocurrencia sin modificar código histórico.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 201,
+          "source_line": "        scope = 'Miembro original de evidencia; no segunda implementación activa.'",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 211,
+          "source_line": "        scope = 'Declaración de configuración; disponibilidad no comprobada aquí.'",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tools/inspection/code_inventory.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 22
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 71,
+          "source_line": "                'archive_depth': self.depth, 'origin': classify_origin(self.path)}",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 188,
+          "source_line": "                        self.issue(path, 'duplicate_member', 'Ambiguous member')",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 214,
+          "source_line": "                        self.issue(path, 'duplicate_member', 'Ambiguous member')",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 220,
+          "source_line": "                    self.issue(path, 'non_regular_member', 'Not a regular file')",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 262,
+          "source_line": "            if digest(content) != row['sha256'] or len(content) != row['bytes']:",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 283,
+          "source_line": "    \"\"\"Compara firma y cuerpo AST sin nombre de función ni docstring inicial.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 360,
+          "source_line": "                       'property': any(item in ('property', 'builtins.property')",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 361,
+          "source_line": "                                       or item.endswith(('.setter', '.deleter', '.getter'))",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 375,
+          "source_line": "                                 'alias': item.asname or item.name.split('.')[0],",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 382,
+          "source_line": "            self.imports.append({'module': node.module or '', 'name': item.name,",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 389,
+          "source_line": "        self.calls.append({'caller': self.scope(), 'target': ast.unparse(node.func),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 448,
+          "source_line": "    \"\"\"Agrupa firmas/cuerpos AST iguales; no acredita equivalencia funcional.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 470,
+          "source_line": "    \"\"\"Conserva aristas candidatas locales/importadas y llamadas no resueltas.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 506,
+          "source_line": "            links.append({'path': report['path'], **call, 'resolution': resolution,",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 507,
+          "source_line": "                          'candidates': sorted(set(ids)), 'status': 'static_candidate'})",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 528,
+          "source_line": "    kinds = {'FunctionDecl', 'RecordDecl', 'EnumDecl', 'TypedefDecl', 'VarDecl'}",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 540,
+          "source_line": "               'definition': (any(x['kind'] == 'CompoundStmt' for x in children)",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 542,
+          "source_line": "                              bool(node.get('completeDefinition') or children)),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 552,
+          "source_line": "    \"\"\"Obtiene declaraciones C mediante Clang; no compila ni ejecuta binarios.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 556,
+          "source_line": "    # Estas coincidencias son directivas textuales, no expansión del preprocesador.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 563,
+          "source_line": "            report['includes'].append({'target': include[1], 'line': line_number})",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 597,
+          "source_line": "                report['status'] = 'parsed' if standard == 'c17' else 'parsed_legacy'",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tools/inspection/finalize_wp02.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 64,
+        "trailing_space": 2
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 23,
+          "source_line": "    'ast': ('python', 'Análisis estructural de fuentes Python sin importarlas.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 26,
+          "source_line": "            'No resuelve ejecución dinámica, tipos efectivos ni equivalencia.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 28,
+          "source_line": "                 'detect_encoding', 'python_analysis.json', 'qualified_limited',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 33,
+          "source_line": "                'Controlar duplicados, rutas, enlaces, CRC y límites de tamaño.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 34,
+          "source_line": "    'tarfile': ('python', 'Lectura de distribuciones lingüísticas TAR comprimidas.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 38,
+          "source_line": "    'tomllib': ('python', 'Lectura de requisitos declarados en pyproject.toml.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 41,
+          "source_line": "    'unittest': ('python', 'Ejecución de pruebas de contrato RED/GREEN y regresión.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 44,
+          "source_line": "                 'No equivale a cobertura integral ni revisión independiente.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 45,
+          "source_line": "    'clang': ('commands', 'Análisis sintáctico de declaraciones C mediante AST.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 48,
+          "source_line": "              'No enlaza ni ejecuta. GNU89 se usó por una incompatibilidad C17.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 56,
+          "source_line": "    'io': ('python', 'Lectura de archivos comprimidos desde bytes inalterados.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 64,
+          "source_line": "                    'functional_transitive', 'Distinguir ocurrencias y contenidos.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 67,
+          "source_line": "                    'functional_transitive', 'No valida automáticamente los tipos.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 76,
+          "source_line": "                 'functional_transitive', 'No sustituye persistencia de evidencia.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 79,
+          "source_line": "            'functional_transitive', 'La clasificación depende del intérprete.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 83,
+          "source_line": "                 'functional_transitive', 'El consumidor valida sus entradas.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 87,
+          "source_line": "    'os': ('python', 'Publicación sin reemplazar un ZIP previamente existente.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 89,
+          "source_line": "           'functional_transitive', 'El enlace duro exige soporte del sistema.'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 125,
+          "source_line": "        evidence = (root / evidence).resolve().relative_to(root.resolve()).as_posix()",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "trailing_space",
+          "line": 133,
+          "source_line": "**ID:** `{uid}`  "
+        },
+        {
+          "rule": "trailing_space",
+          "line": 134,
+          "source_line": "**Revisión TTQA:** {REVISION}  "
+        },
+        {
+          "rule": "line_over_79",
+          "line": 166,
+          "source_line": "Para el censo real, `python -m tools.inspection.inventory_runner PARENT.zip OUTPUT`.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 211,
+          "source_line": "    catalog['additional_count'] = len(catalog['entries']) - catalog['historical_count']",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 221,
+          "source_line": "    note += (f'Se agregaron {len(added)} fichas sobre recursos usados en WP02. '",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 237,
+          "source_line": "        ('code_inventory', 'extension_red.exitcode', 'extension_green.exitcode'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 252,
+          "source_line": "    if ('Ran 24 tests' not in final_log or not final_log.rstrip().endswith('OK')",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 253,
+          "source_line": "            or int((root / TDD / 'refactor_regression.exitcode').read_text()) != 0):",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 255,
+          "source_line": "    replay = json.loads((root / TDD / 'census_replay_comparison.json').read_text())",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 261,
+          "source_line": "        'files': [reference(root, p.relative_to(root).as_posix()) for p in files],",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 265,
+          "source_line": "            'Initial test snapshot reconstructed from the recorded extension patch; '",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 268,
+          "source_line": "            'New inspection and publication contracts tested; no general coverage claim.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 274,
+          "source_line": "    \"\"\"Comprueba sintaxis y límites de línea del código nuevo, sin certificarlos.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 283,
+          "source_line": "                                        ast.ClassDef)) and not ast.get_docstring(node)]",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 288,
+          "source_line": "                                       enumerate(text.splitlines(), 1) if len(line) > 99],",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 293,
+          "source_line": "        'scope': 'AST syntax, docstrings and line lengths; no full style analyzer',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 298,
+          "source_line": "    \"\"\"Cierra WP02 tras comprobar los resultados y preservar el expediente padre.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 300,
+          "source_line": "    if digest(parent_data) != PARENT_SHA or verify_manifest(parent_data) != 467:",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 302,
+          "source_line": "    original = json.loads((root / EVIDENCE / 'original_inventory.json').read_text())",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 312,
+          "source_line": "    if (summary['archive_issues'] or summary['code_and_configuration_occurrences'] != 105",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 332,
+          "source_line": "        'publish each package before next package; no nested historical releases')",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 342,
+          "source_line": "1. Verificar `manifest.json` con la utilidad de publicación o `tools/verify.py`.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 346,
+          "source_line": "4. Revisar `evidence/engineering/code_inventory/summary.json`, `disposition.json`",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 376,
+          "source_line": "    (root / workspace / 'assignment.md').write_text('''# Asignación — code-inventory",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 386,
+          "source_line": "- Constraints: no ejecutar código histórico ni de terceros; conservar identidad.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 388,
+          "source_line": "- Evidence: `evidence/engineering/code_inventory/` y `evidence/engineering/tdd/`.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 389,
+          "source_line": "- Reviewer: controles ejecutados en la misma sesión, sin independencia afirmada.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 394,
+          "source_line": "        'package': 'WP02', 'next_package': 'WP03', 'checkpoint': 'checkpoint.json',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 395,
+          "source_line": "        'remaining': ['characterize reusable candidates', 'formalize E10 and TDD',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 396,
+          "source_line": "                      'generalize code in WP05', 'historical regressions in WP07/WP12'],",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 411,
+          "source_line": "    update_file(root, recovery, json_bytes(checkpoint['implementation']), replacements)",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 416,
+          "source_line": "    # El manifiesto histórico del workspace conserva sus referencias originales.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 417,
+          "source_line": "    # Se añade una referencia a la frontera nueva mediante una revisión explícita.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 425,
+          "source_line": "    report_path.write_text('''# WP02 — Censo estructural y clasificación del código",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 487,
+          "source_line": "        ('A05', 'imports_dependencies', 'completed_limited', 'dependencies.json'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 491,
+          "source_line": "        ('A09', 'structural_candidates', 'completed_limited', 'duplicates.json'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 494,
+          "source_line": "        ('A12', 'maturity_classification', 'completed_limited', 'disposition.json'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 495,
+          "source_line": "        ('A13', 'proposed_disposition', 'completed_limited', 'symbol_disposition.json'),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 501,
+          "source_line": "    # El manifiesto original se conserva antes de que publish_tree lo sustituya.",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 506,
+          "source_line": "    replacements['manifest.json'] = previous_manifest.relative_to(root).as_posix()",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 512,
+          "source_line": "        'parent_paths': len(disposition), 'verified_parent_paths': len(disposition),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 513,
+          "source_line": "        'retained': retained, 'superseded_preserved': len(disposition) - retained,",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 515,
+          "source_line": "        'source_sha256': checkpoint['source_sha256'], 'utility_catalog_count': utility_count,",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 518,
+          "source_line": "                     'EC04': 'pending_wp03', 'EC06': 'wp02_new_contracts_tested'},",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 521,
+          "source_line": "    if digest((root / 'sources/BABOK_Guide_v3.pdf').read_bytes()) != checkpoint['source_sha256']:",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 528,
+          "source_line": "    info.update({'parent_paths_verified': len(disposition), 'retained': retained,",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 530,
+          "source_line": "                 'utility_catalog_count': utility_count, 'next_package': 'WP03'})",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tools/inspection/inventory_runner.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 21
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 60,
+          "source_line": "    \"\"\"Recupera declaraciones de dependencias, sin resolverlas ni instalarlas.\"\"\"",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 110,
+          "source_line": "                    or Path(report['path']).name.startswith(('test_', 'check_'))):",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 114,
+          "source_line": "                             'kind': ('named_test' if symbol['name'].startswith(",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 130,
+          "source_line": "                bool(s.get('property')) for r in reports for s in r['symbols']),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 134,
+          "source_line": "            'attribute_assignments': sum(len(r['attributes']) for r in reports),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 168,
+          "source_line": "                             'stat', 'subprocess', 'sys', 'tarfile', 'tempfile',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 206,
+          "source_line": "        'code_and_configuration_unique_contents': len({e.sha256 for e in code}),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 207,
+          "source_line": "        'source_code_occurrences': sum(e.language not in census.CONFIG_LANGUAGES",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 212,
+          "source_line": "        'languages_direct': dict(Counter(e.language for e in code if not e.depth)),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 215,
+          "source_line": "        'python_direct': python_metrics([r for r in reports if '!/' not in r['path']]),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 217,
+          "source_line": "                                       census.classify_origin(r['path']) == 'ttqa']),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 226,
+          "source_line": "        'dependency_categories': dict(Counter(r['category'] for r in dependencies)),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 229,
+          "source_line": "        'disposition_counts': dict(Counter(r['classification'] for r in dispositions)),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 240,
+          "source_line": "            'C AST covers top-level declarations under observed compiler options.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 241,
+          "source_line": "            'Non-Python/C sources and configuration are inventoried, not parsed fully.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 242,
+          "source_line": "            'Markdown code snippets and external release archives are not included.',",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 251,
+          "source_line": "        'original_inventory.json': [e.record() for e in entries if not e.depth],",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 256,
+          "source_line": "                          'status': r['status'], 'docstring': r.get('docstring')}",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 263,
+          "source_line": "        'dependencies.json': dependencies, 'configuration.json': config_records(code),",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 267,
+          "source_line": "        'symbol_disposition.json': symbol_actions(classes + functions + methods,",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 281,
+          "source_line": "    parser = argparse.ArgumentParser(description='Create a static code inventory')",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tools/inspection/publication.py",
+      "scope": "wp02",
+      "counts": {
+        "line_over_79": 1
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 8,
+          "source_line": "from tools.inspection.code_inventory import digest, valid_member, verify_manifest",
+          "disposition": "review_before_promotion",
+          "reason": "Legacy code retained without blanket line-length exemption."
+        }
+      ]
+    },
+    {
+      "path": "tools/inspection/engineering_policy.py",
+      "scope": "wp03",
+      "counts": {},
+      "findings": []
+    },
+    {
+      "path": "tests/inspection/test_engineering_policy.py",
+      "scope": "wp03",
+      "counts": {},
+      "findings": []
+    },
+    {
+      "path": "tools/inspection/finalize_wp03.py",
+      "scope": "wp03",
+      "counts": {
+        "line_over_79": 14
+      },
+      "findings": [
+        {
+          "rule": "line_over_79",
+          "line": 19,
+          "source_line": "PARENT_SHA = ('66442e7a721e04530ad1a30e71f230eda83c2c493820dc158c16fd86dd5e9808')",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 75,
+          "source_line": "            'exit_code': int((cycle_root / (suffix + '.exitcode')).read_text()),",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 118,
+          "source_line": "                                            'ruff', 'pycodestyle', 'pydocstyle',",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 123,
+          "source_line": "                       p.startswith(('tools/inspection/', 'tests/inspection/')))",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 140,
+          "source_line": "                                     'line-length exemption.' if name in old_files",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 141,
+          "source_line": "                                     else 'Review required; not auto-accepted.')",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 238,
+          "source_line": "               '5. Ejecutar `python -m unittest discover -s tests/inspection -v` '",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 244,
+          "source_line": "            {'id': 'WP03-A01', 'status': 'completed', 'result': 'E10 user text'},",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 245,
+          "source_line": "            {'id': 'WP03-A02', 'status': 'completed', 'result': 'canonical doc'},",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 248,
+          "source_line": "            {'id': 'WP03-A05', 'status': 'completed', 'result': 'promotion policy'},",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 251,
+          "source_line": "            {'id': 'WP03-A07', 'status': 'completed', 'result': 'characterization'},",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 269,
+          "source_line": "                             'disposition': 'retained' if same else 'historical',",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 277,
+          "source_line": "        'parent_sha256': PARENT_SHA, 'parent_files_verified': len(dispositions),",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        },
+        {
+          "rule": "line_over_79",
+          "line": 284,
+          "source_line": "                 'retained': retained, 'historical': len(dispositions)-retained})",
+          "disposition": "review_before_promotion",
+          "reason": "Review required; not auto-accepted."
+        }
+      ]
+    }
+  ],
+  "full_pep8_pep257_certification": false,
+  "scope": "syntax, line length, whitespace and docstring presence",
+  "historical_exceptions_auto_approved": 0
+}

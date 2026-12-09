@@ -1,0 +1,6 @@
+"""Interfaz inicial del coordinador del censo: RED."""
+
+
+def create_reports(data, name, output):
+    """Genera productos verificables de WP02."""
+    return None

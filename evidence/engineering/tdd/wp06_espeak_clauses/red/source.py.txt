@@ -1,0 +1,10 @@
+"""Controles de fonética con el estado nativo aislado por proceso."""
+
+import ctypes as c
+
+
+def collect_phonemes(text, translate, mode):
+    """Recupera la primera cláusula, como en el control histórico."""
+    buffer = c.create_string_buffer(text.encode('utf-8'))
+    pointer = c.c_void_p(c.addressof(buffer))
+    return [translate(c.byref(pointer), 1, mode).decode().strip()]

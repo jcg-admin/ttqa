@@ -1,0 +1,19 @@
++ dpkg-query -W '-f=${Package} ${Version} ${Architecture}\n' libhunspell-1.7-0
+libhunspell-1.7-0 1.7.2+really1.7.2-10+b4 amd64
+++ readlink -f /usr/lib/x86_64-linux-gnu/libhunspell-1.7.so.0
++ lib=/usr/lib/x86_64-linux-gnu/libhunspell-1.7.so.0.0.1
++ sha256sum /usr/lib/x86_64-linux-gnu/libhunspell-1.7.so.0.0.1 /workspace/scratch/ttqa-codex-03/debian/libhunspell-dev/usr/include/hunspell/hunspell.h
+7dc4e1d423b3e2c976359ae84a9bd8f6e2c19816322ceeddace6313244c50958  /usr/lib/x86_64-linux-gnu/libhunspell-1.7.so.0.0.1
+adcfed1f9aa673aefbd0ef05f3ab290dd4db8132639ed54847e46b29f05104e0  /workspace/scratch/ttqa-codex-03/debian/libhunspell-dev/usr/include/hunspell/hunspell.h
++ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -I /workspace/scratch/ttqa-codex-03/debian/libhunspell-dev/usr/include/hunspell /workspace/scratch/ttqa-codex-03/cc12/hunspell_abi.c /usr/lib/x86_64-linux-gnu/libhunspell-1.7.so.0.0.1 -o /workspace/scratch/ttqa-codex-03/cc12/hunspell_abi
++ ldd /workspace/scratch/ttqa-codex-03/cc12/hunspell_abi
+	linux-vdso.so.1 (0x00007f827d8e6000)
+	libhunspell-1.7.so.0 => /lib/x86_64-linux-gnu/libhunspell-1.7.so.0 (0x00007f827d7f2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f827d5fe000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f827d398000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f827d8e8000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f827d36b000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f827d279000)
++ /workspace/scratch/ttqa-codex-03/cc12/hunspell_abi resources/expanded/es_MX.aff resources/expanded/es_MX.dic
++ echo 'Nine C signatures compiled and linked; representative runtime check passed'
+Nine C signatures compiled and linked; representative runtime check passed

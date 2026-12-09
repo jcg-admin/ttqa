@@ -1,0 +1,13 @@
+{
+  "task_id": "p24-semantic-evaluation",
+  "source": {
+    "path": "evidence/p24_comparison.json",
+    "sha256": "d3a003e20f3e3dbc8821ba19e864e84f418617e854a0860f3f2d631748828b80"
+  },
+  "result": {
+    "path": "evidence/p24_adjudication.json",
+    "sha256": "b4cb4c69eeb51ce8b8ef9af603e4c9b1fae5822cc35f260ab321564a5e5fe804"
+  },
+  "provenance": "reorganización 0.3.3; resultados históricos no modificados",
+  "recovery": "recovery.json"
+}

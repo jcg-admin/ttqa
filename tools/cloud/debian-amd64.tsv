@@ -1,0 +1,8 @@
+libhunspell-dev	1.7.2+really1.7.2-10+b4	amd64	4572ddca2722f05443ad650d5df9f0340f4fa84ce5661b51f013b8417405c42f	pool/main/h/hunspell/libhunspell-dev_1.7.2+really1.7.2-10+b4_amd64.deb	package
+pocketsphinx-en-us	0.8+5prealpha+1-15	all	6bf9ef84f7dd96f497ff29a725e2a15500e9b8f73869f6854293aab7310ee28c	pool/main/p/pocketsphinx/pocketsphinx-en-us_0.8+5prealpha+1-15_all.deb	package
+clang-19	1:19.1.7-3+b1	amd64	bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4	pool/main/l/llvm-toolchain-19/clang-19_19.1.7-3+b1_amd64.deb	clang
+libclang-common-19-dev	1:19.1.7-3+b1	amd64	4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc	pool/main/l/llvm-toolchain-19/libclang-common-19-dev_19.1.7-3+b1_amd64.deb	clang
+libclang-cpp19	1:19.1.7-3+b1	amd64	a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47	pool/main/l/llvm-toolchain-19/libclang-cpp19_19.1.7-3+b1_amd64.deb	clang
+libclang1-19	1:19.1.7-3+b1	amd64	4e7e2a5fe236e280d32fb529350b3c1cfd9410a964629a57ea079a314c45d7a3	pool/main/l/llvm-toolchain-19/libclang1-19_19.1.7-3+b1_amd64.deb	clang
+libllvm19	1:19.1.7-3+b1	amd64	db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57	pool/main/l/llvm-toolchain-19/libllvm19_19.1.7-3+b1_amd64.deb	clang
+libz3-4	4.13.3-1	amd64	71383373523ef62d47eccf660cf6535c3febcbb3f88e54cb7a43124014b57359	pool/main/z/z3/libz3-4_4.13.3-1_amd64.deb	clang

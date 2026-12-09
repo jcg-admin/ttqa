@@ -1,0 +1,9 @@
+{
+  "controls": {
+    "src/linguistics/functional_review.py": [],
+    "scripts/linguistic_review.py": [],
+    "tests/linguistics/test_functional_review.py": [],
+    "tests/linguistics/test_review_consumer.py": []
+  },
+  "limitations": "Controles E10 locales, no certificación integral PEP8/257."
+}

@@ -1,0 +1,126 @@
+{
+  "tools/qualification/catalog_update.py": [],
+  "tools/qualification/finalize_wp04.py": [
+    {
+      "rule": "line_over_79",
+      "line": 66
+    },
+    {
+      "rule": "line_over_79",
+      "line": 187
+    },
+    {
+      "rule": "line_over_79",
+      "line": 188
+    },
+    {
+      "rule": "line_over_79",
+      "line": 203
+    },
+    {
+      "rule": "line_over_79",
+      "line": 225
+    },
+    {
+      "rule": "line_over_79",
+      "line": 276
+    },
+    {
+      "rule": "line_over_79",
+      "line": 323
+    },
+    {
+      "rule": "line_over_79",
+      "line": 324
+    }
+  ],
+  "tools/qualification/qualify_wp04.py": [
+    {
+      "rule": "line_over_79",
+      "line": 80
+    },
+    {
+      "rule": "line_over_79",
+      "line": 136
+    },
+    {
+      "rule": "line_over_79",
+      "line": 143
+    },
+    {
+      "rule": "line_over_79",
+      "line": 150
+    },
+    {
+      "rule": "line_over_79",
+      "line": 222
+    },
+    {
+      "rule": "line_over_79",
+      "line": 225
+    },
+    {
+      "rule": "line_over_79",
+      "line": 229
+    },
+    {
+      "rule": "line_over_79",
+      "line": 235
+    },
+    {
+      "rule": "line_over_79",
+      "line": 259
+    },
+    {
+      "rule": "line_over_79",
+      "line": 260
+    },
+    {
+      "rule": "line_over_79",
+      "line": 261
+    },
+    {
+      "rule": "line_over_79",
+      "line": 282
+    },
+    {
+      "rule": "line_over_79",
+      "line": 284
+    },
+    {
+      "rule": "line_over_79",
+      "line": 289
+    },
+    {
+      "rule": "line_over_79",
+      "line": 291
+    },
+    {
+      "rule": "line_over_79",
+      "line": 311
+    },
+    {
+      "rule": "line_over_79",
+      "line": 312
+    },
+    {
+      "rule": "line_over_79",
+      "line": 313
+    },
+    {
+      "rule": "line_over_79",
+      "line": 368
+    }
+  ],
+  "tools/qualification/review_wp04_publication.py": [],
+  "tools/qualification/supplement_wp04.py": [
+    {
+      "rule": "line_over_79",
+      "line": 48
+    }
+  ],
+  "tools/qualification/tool_probe.py": [],
+  "tests/qualification/test_catalog_update.py": [],
+  "tests/qualification/test_tool_probe.py": [],
+  "tests/qualification/test_wp04_census.py": []
+}

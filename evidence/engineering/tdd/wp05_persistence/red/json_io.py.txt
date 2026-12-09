@@ -1,0 +1,13 @@
+"""Contratos de persistencia JSON UTF-8."""
+
+from pathlib import Path
+
+
+def read_json(path: Path):
+    """Recupera un valor JSON."""
+    return None
+
+
+def write_json(path: Path, value, *, overwrite: bool = False) -> None:
+    """Persiste un valor JSON sin sustituirlo por defecto."""
+    pass

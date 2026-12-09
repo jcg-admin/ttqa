@@ -1,0 +1,19 @@
+{
+  "candidate_sha256": "97c67f351830a9b3c027ab37a9b349a82dab72d60e5f54c7837caba6cc872167",
+  "candidate_files": 3117,
+  "candidate_manifest_entries": 3116,
+  "independent_tree_unchanged": true,
+  "pytest": {
+    "passed": 406,
+    "warnings": 1,
+    "subtests_passed": 6,
+    "seconds": 37.51,
+    "exit": 0
+  },
+  "replay": {
+    "audit_equal": true,
+    "qualification_equal": true,
+    "alerts": 78,
+    "exit": 0
+  }
+}

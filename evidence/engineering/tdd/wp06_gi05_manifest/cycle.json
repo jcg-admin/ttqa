@@ -1,0 +1,106 @@
+{
+  "requirement_id": "WP06-L01-GI05-MAP",
+  "red_reason": "Current release verifier rejects the valid historical map schema and cannot distinguish checksum and coverage failures in that schema. Three RED failures, four controls already passed.",
+  "environment": "Python 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; pytest 9.0.2; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Initial RED preserved separately: two expectations over-specified diagnostics for already-rejected unsafe and duplicate members. Revised RED before implementation uses invariant diagnostics and has three behavioral failures. GREEN and REFACTOR seven passing tests. Historical archive remains unchanged. Refactor separated type validation and formatted diagnostics.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "30299611fd439b9c8d5c0ed83191948a04b0c957450142b9638d388ab998a567",
+        "bytes": 498
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "f8dc5e28fb4d4f7e9a86d5ea7a186f830a45b31d940f55fba7ddc98b040f86da",
+        "bytes": 3211
+      },
+      "log": {
+        "path": "red/run.log",
+        "sha256": "ad36b154a90729aa9de1997b3c2ce4e8ff58a414f7d7c7062cdb5f6aa87cd56a",
+        "bytes": 7954
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "5c99c2f22294e9a6016ee4a3a9fb34333558552514e787a06497bf3eb8ad077a",
+        "bytes": 158
+      },
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/research/test_gi05_archive.py"
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "5d7411fab6796471907c79223eeaef4642d379ac944dce206f4d24e62737103a",
+        "bytes": 1859
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "f8dc5e28fb4d4f7e9a86d5ea7a186f830a45b31d940f55fba7ddc98b040f86da",
+        "bytes": 3211
+      },
+      "log": {
+        "path": "green/run.log",
+        "sha256": "15be9e29acfb9af509f76be546e214ba2e874086568562b11118d8a499c56aad",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "3b3ef803c89c08612c7a81b99fbdf97b6cd04dd7dc9e67ad3bdaa800983b8ee6",
+        "bytes": 158
+      },
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/research/test_gi05_archive.py"
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "9bfac18622f935bdcbe30ee5a1bcfd15297302aada865254ab158b2dad50d103",
+        "bytes": 1955
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "f8dc5e28fb4d4f7e9a86d5ea7a186f830a45b31d940f55fba7ddc98b040f86da",
+        "bytes": 3211
+      },
+      "log": {
+        "path": "refactor/run.log",
+        "sha256": "ca12bf5ea55b044bc10bb2aa85a86e00af21c4d9016b261b92fd477b542d30a9",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "ffef8d924317035bb30b7fbe0db17754170d1c12b74f4311a0130fdccee9a2ac",
+        "bytes": 158
+      },
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/research/test_gi05_archive.py"
+    }
+  ],
+  "initial_red": {
+    "exit_code": 1,
+    "source": {
+      "path": "red_initial/source.py.txt",
+      "sha256": "30299611fd439b9c8d5c0ed83191948a04b0c957450142b9638d388ab998a567",
+      "bytes": 498
+    },
+    "test": {
+      "path": "red_initial/test.py.txt",
+      "sha256": "56d529ee6563611bdcc7229aba50d00e3602bd61e2bc0fde4d2c0b84be0f519e",
+      "bytes": 3231
+    },
+    "log": {
+      "path": "red_initial/run.log",
+      "sha256": "d90c44e173168aa819eeccec5e0b8f8483aeda2f9bbe5087627cb01a54bb9643",
+      "bytes": 13188
+    },
+    "inputs": {
+      "path": "red_initial/inputs.sha256",
+      "sha256": "1acf5c79466029f5f50491f2e03635242aaf73132526f0157503186cefa44273",
+      "bytes": 158
+    }
+  }
+}

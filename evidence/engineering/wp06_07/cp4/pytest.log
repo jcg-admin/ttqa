@@ -1,0 +1,12 @@
+........................................................................ [ 23%]
+..................................................................... [ 45%]
+..................................................................... [ 67%]
+........................................................................ [ 90%]
+.............................                                            [100%]
+=============================== warnings summary ===============================
+tests/inspection/test_code_inventory.py::InventoryTests::test_unsafe_member_and_duplicate_are_reported
+  /usr/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'same.py'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+311 passed, 1 warning, 6 subtests passed in 24.24s

@@ -1,0 +1,1 @@
+{'audit_equal': True, 'qualification_equal': True, 'counts': {'recognized': 2897, 'policy_excluded': 547, 'review': 78}, 'files': 10, 'review_unique': 41, 'checks': {'expanded': {'matched': 28, 'total': 28}, 'rla_base': {'matched': 27, 'total': 28}, 'npm_2_0_0': {'matched': 27, 'total': 28}}}

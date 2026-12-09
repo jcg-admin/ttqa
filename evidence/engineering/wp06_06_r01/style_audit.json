@@ -1,0 +1,12 @@
+{
+  "tools/research/pocketsphinx_model.py": [],
+  "tools/research/qualify_pocketsphinx.py": [],
+  "tools/research/replay_pocketsphinx_mapping.py": [
+    {
+      "rule": "line_over_79",
+      "line": 1
+    }
+  ],
+  "tests/research/test_pocketsphinx_model.py": [],
+  "tools/maintenance/finalize_wp06_06_r01.py": []
+}

@@ -1,0 +1,13 @@
+{
+  "task_id": "archive-reorganization",
+  "source": {
+    "path": "history/changes.json",
+    "sha256": "83f87bd8af34b8c536e75e5584cff31fc84fae0bb4c13354451f36ecd856172f"
+  },
+  "result": {
+    "path": "evidence/reorganization/verification.json",
+    "sha256": "2c25212ed5fb466cea06c308e65d5c55aaa2c96bb1537c5cf9a938a4828c6e8d"
+  },
+  "provenance": "reorganización 0.3.3; resultados históricos no modificados",
+  "recovery": "recovery.json"
+}

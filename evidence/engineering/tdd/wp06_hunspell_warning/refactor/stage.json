@@ -1,0 +1,25 @@
+{
+  "stage": "refactor",
+  "exit_code": 0,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_native_response.py",
+  "source": {
+    "path": "refactor/source.py.txt",
+    "sha256": "746921eb666a209c4f4bd996a373692905627d326ca4b0dcd0887b8ca2f630ba",
+    "bytes": 4775
+  },
+  "test": {
+    "path": "refactor/test.py.txt",
+    "sha256": "875e42a9efdc7f581f11ccfa8cad109b12323a465e37475700b9cfdb8e773e4e",
+    "bytes": 2129
+  },
+  "log": {
+    "path": "refactor/run.log",
+    "sha256": "91e7809b3e27d7be1de9408076076bc6e6dd5b4dae4cd48d190cef0d8ffa906b",
+    "bytes": 98
+  },
+  "inputs": {
+    "path": "refactor/inputs.sha256",
+    "sha256": "3d13c2b85a98df1a99e034ce98c09b1998d1656bd69118c9011bd5451dda05e9",
+    "bytes": 158
+  }
+}

@@ -1,0 +1,32 @@
+...................................................F.................... [ 74%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+____________________________ test_hunspell_encoding ____________________________
+
+    def test_hunspell_encoding():
+        """Comprueba NFC de consulta sin cambiar la representación original."""
+>       function = recovered_function('tools/hunspell_native.py', '_encode')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/normalization/test_normalization_characterization.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'tools/hunspell_native.py', name = '_encode'
+
+    def recovered_function(path, name):
+        """Recupera una declaración aislada de su punto de entrada."""
+        tree = ast.parse((ROOT / path).read_text())
+>       node = next(item for item in ast.walk(tree)
+                    if isinstance(item, ast.FunctionDef) and item.name == name)
+E       StopIteration
+
+tests/normalization/test_normalization_characterization.py:17: StopIteration
+=============================== warnings summary ===============================
+tests/inspection/test_code_inventory.py::InventoryTests::test_unsafe_member_and_duplicate_are_reported
+  /usr/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'same.py'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/normalization/test_normalization_characterization.py::test_hunspell_encoding - StopIteration
+1 failed, 96 passed, 1 warning in 1.41s

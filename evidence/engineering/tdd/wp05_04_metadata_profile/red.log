@@ -1,0 +1,168 @@
+F.FFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+________________ HistoricalMetadataTests.test_named_destination ________________
+
+self = <test_pdf_metadata_profile.HistoricalMetadataTests testMethod=test_named_destination>
+
+    def test_named_destination(self):
+        """Contrasta el destino resuelto con el registro de nombres."""
+        actual = extract_inventory(FIXTURES / 'named.pdf')
+>       self.assertEqual(actual['named_destinations']['test-target']
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         ['page'], 1)
+E       KeyError: 'named_destinations'
+
+tests/extraction/test_pdf_metadata_profile.py:47: KeyError
+______________ HistoricalMetadataTests.test_no_named_destination _______________
+
+self = <test_pdf_metadata_profile.HistoricalMetadataTests testMethod=test_no_named_destination>
+
+    def test_no_named_destination(self):
+        """No presenta un destino externo como un nombre resuelto."""
+        actual = extract_inventory(FIXTURES / 'mixed.pdf')
+        for row in actual['link_details']:
+>           self.assertIsNone(row['named_destination_matches'])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'named_destination_matches'
+
+tests/extraction/test_pdf_metadata_profile.py:60: KeyError
+___________________ HistoricalMetadataTests.test_pdf_labels ____________________
+
+self = <test_pdf_metadata_profile.HistoricalMetadataTests testMethod=test_pdf_labels>
+
+    def test_pdf_labels(self):
+        """No confunde la etiqueta interna con la página física."""
+        actual = extract_inventory(FIXTURES / 'named.pdf')
+        self.assertEqual(actual['page_geometry'][0]['page'], 1)
+>       self.assertEqual(actual['page_geometry'][0]['pdf_label'], 'A-1')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'pdf_label'
+
+tests/extraction/test_pdf_metadata_profile.py:40: KeyError
+________________ HistoricalMetadataTests.test_whitespace_block _________________
+
+self = <test_pdf_metadata_profile.HistoricalMetadataTests testMethod=test_whitespace_block>
+
+    def test_whitespace_block(self):
+        """Retiene los bloques excluidos por estar vacíos o en blanco."""
+        actual = extract_inventory(FIXTURES / 'named.pdf')
+>       empty, = actual['empty_text_blocks']
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'empty_text_blocks'
+
+tests/extraction/test_pdf_metadata_profile.py:28: KeyError
+_________________ HistoricalProfileTests.test_corrupt_snapshot _________________
+
+self = <test_pdf_metadata_profile.HistoricalProfileTests testMethod=test_corrupt_snapshot>
+
+    def test_corrupt_snapshot(self):
+        """Rechaza una instantánea construida con una identidad incorrecta."""
+        source = DocumentSnapshot(DocumentIdentity('0' * 64, 3), b'abc')
+        with self.assertRaisesRegex(ValueError, 'Snapshot identity mismatch'):
+>           extract_alternative(source, 'pypdf')
+
+tests/extraction/test_pdf_metadata_profile.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qualification/compare_pdf_engines.py:28: in extract_alternative
+    document = PdfReader(io.BytesIO(snapshot.content))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/pypdf/_reader.py:136: in __init__
+    self._initialize_stream(stream)
+/opt/pyvenv/lib/python3.13/site-packages/pypdf/_reader.py:158: in _initialize_stream
+    self.read(stream)
+/opt/pyvenv/lib/python3.13/site-packages/pypdf/_reader.py:597: in read
+    self._find_eof_marker(stream)
+/opt/pyvenv/lib/python3.13/site-packages/pypdf/_reader.py:703: in _find_eof_marker
+    line = read_previous_line(stream)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def read_previous_line(stream: StreamType) -> bytes:
+        """
+        Given a byte stream with current position X, return the previous line.
+    
+        All characters between the first CR/LF byte found before X
+        (or, the start of the file, if no such byte is found) and position X
+        After this call, the stream will be positioned one byte after the
+        first non-CRLF character found beyond the first CR/LF byte before X,
+        or, if no such byte is found, at the beginning of the stream.
+    
+        Args:
+            stream: StreamType:
+    
+        Returns:
+            The data which was read.
+    
+        """
+        line_content = []
+        found_crlf = False
+        if stream.tell() == 0:
+>           raise PdfStreamError(STREAM_TRUNCATED_PREMATURELY)
+E           pypdf.errors.PdfStreamError: Stream has ended unexpectedly
+
+/opt/pyvenv/lib/python3.13/site-packages/pypdf/_utils.py:319: PdfStreamError
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:460 invalid pdf header: b'abc'
+WARNING  pypdf._reader:_utils.py:460 EOF marker not found
+WARNING  pypdf._reader:_utils.py:460 EOF marker not found
+_________________ HistoricalProfileTests.test_explicit_profile _________________
+
+self = <test_pdf_metadata_profile.HistoricalProfileTests testMethod=test_explicit_profile>
+
+    def test_explicit_profile(self):
+        """El perfil histórico ignora blancos y guiones blandos."""
+>       row, = compare_pages(['m² soft\u00adhyphen'],
+                             ['m2 softhyphen'], profile=PROFILE)
+E       TypeError: compare_pages() got an unexpected keyword argument 'profile'
+
+tests/extraction/test_pdf_metadata_profile.py:77: TypeError
+____________ HistoricalProfileTests.test_poppler_layout_diagnostics ____________
+
+self = <test_pdf_metadata_profile.HistoricalProfileTests testMethod=test_poppler_layout_diagnostics>
+
+    def test_poppler_layout_diagnostics(self):
+        """Conserva advertencias y opciones del motor de comparación."""
+        snapshot = read_document(FIXTURES / 'other.pdf')
+        diagnostics = {}
+        completed = subprocess.CompletedProcess(
+            [], 0, b'one\f', b'Syntax Warning: fixture\n')
+        with patch('tools.qualification.compare_pdf_engines.subprocess.run',
+                   return_value=completed) as run:
+>           pages = extract_alternative(snapshot, 'poppler_layout',
+                                        diagnostics=diagnostics)
+E           TypeError: extract_alternative() got an unexpected keyword argument 'diagnostics'
+
+tests/extraction/test_pdf_metadata_profile.py:109: TypeError
+__________________ HistoricalProfileTests.test_profile_order ___________________
+
+self = <test_pdf_metadata_profile.HistoricalProfileTests testMethod=test_profile_order>
+
+    def test_profile_order(self):
+        """Conserva multiplicidad y diferencias direccionales por página."""
+>       a, b = compare_pages(['A B B', 'A A'], ['B B A', 'A B'],
+                             profile=PROFILE)
+E       TypeError: compare_pages() got an unexpected keyword argument 'profile'
+
+tests/extraction/test_pdf_metadata_profile.py:89: TypeError
+_________________ HistoricalProfileTests.test_unknown_profile __________________
+
+self = <test_pdf_metadata_profile.HistoricalProfileTests testMethod=test_unknown_profile>
+
+    def test_unknown_profile(self):
+        """Rechaza perfiles que no están autorizados por el contrato."""
+        with self.assertRaisesRegex(ValueError, 'Unknown text profile'):
+>           compare_pages(['one'], ['one'], profile='unknown')
+E           TypeError: compare_pages() got an unexpected keyword argument 'profile'
+
+tests/extraction/test_pdf_metadata_profile.py:99: TypeError
+=========================== short test summary info ============================
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalMetadataTests::test_named_destination - KeyError: 'named_destinations'
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalMetadataTests::test_no_named_destination - KeyError: 'named_destination_matches'
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalMetadataTests::test_pdf_labels - KeyError: 'pdf_label'
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalMetadataTests::test_whitespace_block - KeyError: 'empty_text_blocks'
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalProfileTests::test_corrupt_snapshot - pypdf.errors.PdfStreamError: Stream has ended unexpectedly
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalProfileTests::test_explicit_profile - TypeError: compare_pages() got an unexpected keyword argument 'profile'
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalProfileTests::test_poppler_layout_diagnostics - TypeError: extract_alternative() got an unexpected keyword argument 'diagnostics'
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalProfileTests::test_profile_order - TypeError: compare_pages() got an unexpected keyword argument 'profile'
+FAILED tests/extraction/test_pdf_metadata_profile.py::HistoricalProfileTests::test_unknown_profile - TypeError: compare_pages() got an unexpected keyword argument 'profile'
+9 failed, 1 passed in 0.27s

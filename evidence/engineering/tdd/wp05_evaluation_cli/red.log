@@ -1,0 +1,49 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ EvaluationConsumer.test_export ________________________
+
+self = <test_evaluation_consumer.EvaluationConsumer testMethod=test_export>
+
+    def test_export(self):
+        """Publica un ZIP que no contiene el resultado del evaluador."""
+        result = self.invoke('export', ROOT, CONTRACT / 'manifest.json',
+                             CONTRACT / 'input_manifest.json', self.output,
+                             '--anchor', file_digest(CONTRACT / 'manifest.json'))
+        self.assertEqual(result.returncode, 0, result.stderr)
+>       self.assertTrue(self.output.is_file())
+E       AssertionError: False is not true
+
+tests/evaluation/test_evaluation_consumer.py:40: AssertionError
+____________________ EvaluationConsumer.test_invalid_anchor ____________________
+
+self = <test_evaluation_consumer.EvaluationConsumer testMethod=test_invalid_anchor>
+
+    def test_invalid_anchor(self):
+        """Devuelve error sin producir salida ante identidad incompatible."""
+        result = self.invoke('receive', 'p24', P24, RESULT, self.output,
+                             '--anchor', '0' * 64, '--schema-anchor',
+                             file_digest(P24 / 'intake/result_schema.json'))
+>       self.assertNotEqual(result.returncode, 0)
+E       AssertionError: 0 == 0
+
+tests/evaluation/test_evaluation_consumer.py:58: AssertionError
+_______________________ EvaluationConsumer.test_receipt ________________________
+
+self = <test_evaluation_consumer.EvaluationConsumer testMethod=test_receipt>
+
+    def test_receipt(self):
+        """Registra recepción pendiente y conserva bytes exactos."""
+        result = self.invoke('receive', 'p24', P24, RESULT, self.output,
+                             '--anchor', file_digest(P24 / 'intake/registry.json'),
+                             '--schema-anchor',
+                             file_digest(P24 / 'intake/result_schema.json'))
+        self.assertEqual(result.returncode, 0, result.stderr)
+>       self.assertTrue(self.output.is_dir())
+E       AssertionError: False is not true
+
+tests/evaluation/test_evaluation_consumer.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_evaluation_consumer.py::EvaluationConsumer::test_export - AssertionError: False is not true
+FAILED tests/evaluation/test_evaluation_consumer.py::EvaluationConsumer::test_invalid_anchor - AssertionError: 0 == 0
+FAILED tests/evaluation/test_evaluation_consumer.py::EvaluationConsumer::test_receipt - AssertionError: False is not true
+3 failed in 2.26s

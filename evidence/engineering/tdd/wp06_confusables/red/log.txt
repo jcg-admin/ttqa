@@ -1,0 +1,31 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_confusable_alert_preserves_original ___________________
+
+    def test_confusable_alert_preserves_original():
+        """Localiza un término visualmente confusable en el original."""
+        checker = Mock()
+        checker.spell.return_value = True
+        compare = Mock(side_effect=lambda a, b: 2 if a == 'pаypal' else 0)
+        text = '😀 paypal pаypal café'
+        original = audit_text(text, ['paypal'], checker)
+>       result = audit_text(text, ['paypal'], checker, confusable=compare)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: audit_text() got an unexpected keyword argument 'confusable'
+
+tests/linguistics/test_confusable_audit.py:14: TypeError
+_______________________ test_confusable_policy_isolation _______________________
+
+    def test_confusable_policy_isolation():
+        """No comparte referencias entre proyectos."""
+        checker = Mock()
+        compare = Mock(return_value=2)
+>       first = audit_text('pаypal', ['paypal'], checker, confusable=compare)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: audit_text() got an unexpected keyword argument 'confusable'
+
+tests/linguistics/test_confusable_audit.py:25: TypeError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_confusable_audit.py::test_confusable_alert_preserves_original - TypeError: audit_text() got an unexpected keyword argument 'confusable'
+FAILED tests/linguistics/test_confusable_audit.py::test_confusable_policy_isolation - TypeError: audit_text() got an unexpected keyword argument 'confusable'
+2 failed in 0.08s

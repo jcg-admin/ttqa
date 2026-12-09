@@ -1,0 +1,20 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_environment_does_not_fall_back ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1021c63100>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-9/test_environment_does_not_fall0')
+
+    def test_environment_does_not_fall_back(monkeypatch, tmp_path):
+        missing = tmp_path / 'configured-model'
+        monkeypatch.setenv('TTQA_POCKETSPHINX_MODEL', str(missing))
+>       with pytest.raises(ValueError, match='configured-model'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'configured-model'
+E         Actual message: 'Missing model directory: /usr/share/pocketsphinx/model/en-us'
+
+tests/research/test_pocketsphinx_model.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/research/test_pocketsphinx_model.py::test_environment_does_not_fall_back
+1 failed, 1 passed, 8 deselected in 0.05s

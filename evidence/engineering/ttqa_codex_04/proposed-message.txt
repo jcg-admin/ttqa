@@ -1,0 +1,5 @@
+Consolidate verified TTQA migration
+
+Use the recovered checkpoint as the development basis and preserve
+restricted artifacts in local custody. Record native verification,
+portable model configuration, and repeatable commit checks.

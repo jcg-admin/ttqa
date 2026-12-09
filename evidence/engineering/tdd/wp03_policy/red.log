@@ -1,0 +1,79 @@
+test_cycle (test_engineering_policy.EngineeringPolicyTests.test_cycle)
+Valida los tres registros y rechaza evidencia alterada. ... FAIL
+test_length_and_docstrings (test_engineering_policy.EngineeringPolicyTests.test_length_and_docstrings)
+Detecta líneas y documentación ausente. ... FAIL
+test_missing_stage (test_engineering_policy.EngineeringPolicyTests.test_missing_stage)
+No acepta un ciclo sin todas las etapas requeridas. ... FAIL
+test_soft_limit (test_engineering_policy.EngineeringPolicyTests.test_soft_limit)
+Registra el objetivo de 79 sin equipararlo a un error duro. ... ERROR
+test_syntax (test_engineering_policy.EngineeringPolicyTests.test_syntax)
+Distingue un error sintáctico de un hallazgo de estilo. ... FAIL
+test_tabs_and_trailing_space (test_engineering_policy.EngineeringPolicyTests.test_tabs_and_trailing_space)
+Identifica tabulaciones de sangría y espacio final. ... FAIL
+test_valid_source (test_engineering_policy.EngineeringPolicyTests.test_valid_source)
+Acepta una declaración documentada y sintácticamente válida. ... ok
+
+======================================================================
+ERROR: test_soft_limit (test_engineering_policy.EngineeringPolicyTests.test_soft_limit)
+Registra el objetivo de 79 sin equipararlo a un error duro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp03_checkpoint/tests/inspection/test_engineering_policy.py", line 32, in test_soft_limit
+    self.assertEqual(inspect_source(source)[0]['rule'], 'line_over_79')
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_cycle (test_engineering_policy.EngineeringPolicyTests.test_cycle)
+Valida los tres registros y rechaza evidencia alterada.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp03_checkpoint/tests/inspection/test_engineering_policy.py", line 60, in test_cycle
+    self.assertIn('invalid_exit_code', validate_cycle(root, cycle))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_exit_code' not found in []
+
+======================================================================
+FAIL: test_length_and_docstrings (test_engineering_policy.EngineeringPolicyTests.test_length_and_docstrings)
+Detecta líneas y documentación ausente.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp03_checkpoint/tests/inspection/test_engineering_policy.py", line 27, in test_length_and_docstrings
+    self.assertTrue({'line_over_99', 'missing_docstring'} <= rules)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_missing_stage (test_engineering_policy.EngineeringPolicyTests.test_missing_stage)
+No acepta un ciclo sin todas las etapas requeridas.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp03_checkpoint/tests/inspection/test_engineering_policy.py", line 69, in test_missing_stage
+    self.assertIn('invalid_stage_order', validate_cycle(Path('.'), {}))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_stage_order' not found in []
+
+======================================================================
+FAIL: test_syntax (test_engineering_policy.EngineeringPolicyTests.test_syntax)
+Distingue un error sintáctico de un hallazgo de estilo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp03_checkpoint/tests/inspection/test_engineering_policy.py", line 21, in test_syntax
+    self.assertIn('syntax_error', {x['rule'] for x in inspect_source('def')})
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'syntax_error' not found in set()
+
+======================================================================
+FAIL: test_tabs_and_trailing_space (test_engineering_policy.EngineeringPolicyTests.test_tabs_and_trailing_space)
+Identifica tabulaciones de sangría y espacio final.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp03_checkpoint/tests/inspection/test_engineering_policy.py", line 38, in test_tabs_and_trailing_space
+    self.assertTrue({'indent_tab', 'trailing_space'} <= rules)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+FAILED (failures=5, errors=1)

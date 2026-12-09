@@ -1,0 +1,343 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+______________ test_cut_does_not_cross_structural_boundary[\x0c] _______________
+
+separator = '\x0c'
+
+    @pytest.mark.parametrize('separator', ['\f', '\u2028', '\u2029', '\v'])
+    def test_cut_does_not_cross_structural_boundary(separator):
+        """No transforma separadores estructurales en un corte tipográfico."""
+        from src.linguistics.functional_review import reconstruct_preview
+    
+        source = block('self-' + separator + '\ncontained')
+        report = review_block(source, 'en', [], None)
+>       assert report['line_breaks'] == []
+E       AssertionError: assert [{'decision':...': None, ...}] == []
+E         
+E         Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {
+E         +         'decision': 'unresolved',
+E         +         'end': 16,
+E         +         'joined': 'selfcontained',
+E         +         'joined_recognized': None,
+E         +         'original': 'self-\x0c'
+E         +         '\n'
+E         +         'contained',
+E         +         'pattern_support': None,
+E         +         'retained': 'self-contained',
+E         +         'separator': {
+E         +             'end': 7,
+E         +             'original': '-\x0c'
+E         +             '\n',
+E         +             'start': 4,
+E         +         },
+E         +         'start': 0,
+E         +     },
+E         + ]
+
+tests/linguistics/test_functional_review.py:172: AssertionError
+_____________ test_cut_does_not_cross_structural_boundary[\u2028] ______________
+
+separator = '\u2028'
+
+    @pytest.mark.parametrize('separator', ['\f', '\u2028', '\u2029', '\v'])
+    def test_cut_does_not_cross_structural_boundary(separator):
+        """No transforma separadores estructurales en un corte tipográfico."""
+        from src.linguistics.functional_review import reconstruct_preview
+    
+        source = block('self-' + separator + '\ncontained')
+        report = review_block(source, 'en', [], None)
+>       assert report['line_breaks'] == []
+E       AssertionError: assert [{'decision':...': None, ...}] == []
+E         
+E         Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {
+E         +         'decision': 'unresolved',
+E         +         'end': 16,
+E         +         'joined': 'selfcontained',
+E         +         'joined_recognized': None,
+E         +         'original': 'self-\u2028'
+E         +         '\n'
+E         +         'contained',
+E         +         'pattern_support': None,
+E         +         'retained': 'self-contained',
+E         +         'separator': {
+E         +             'end': 7,
+E         +             'original': '-\u2028'
+E         +             '\n',
+E         +             'start': 4,
+E         +         },
+E         +         'start': 0,
+E         +     },
+E         + ]
+
+tests/linguistics/test_functional_review.py:172: AssertionError
+_____________ test_cut_does_not_cross_structural_boundary[\u2029] ______________
+
+separator = '\u2029'
+
+    @pytest.mark.parametrize('separator', ['\f', '\u2028', '\u2029', '\v'])
+    def test_cut_does_not_cross_structural_boundary(separator):
+        """No transforma separadores estructurales en un corte tipográfico."""
+        from src.linguistics.functional_review import reconstruct_preview
+    
+        source = block('self-' + separator + '\ncontained')
+        report = review_block(source, 'en', [], None)
+>       assert report['line_breaks'] == []
+E       AssertionError: assert [{'decision':...': None, ...}] == []
+E         
+E         Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {
+E         +         'decision': 'unresolved',
+E         +         'end': 16,
+E         +         'joined': 'selfcontained',
+E         +         'joined_recognized': None,
+E         +         'original': 'self-\u2029'
+E         +         '\n'
+E         +         'contained',
+E         +         'pattern_support': None,
+E         +         'retained': 'self-contained',
+E         +         'separator': {
+E         +             'end': 7,
+E         +             'original': '-\u2029'
+E         +             '\n',
+E         +             'start': 4,
+E         +         },
+E         +         'start': 0,
+E         +     },
+E         + ]
+
+tests/linguistics/test_functional_review.py:172: AssertionError
+______________ test_cut_does_not_cross_structural_boundary[\x0b] _______________
+
+separator = '\x0b'
+
+    @pytest.mark.parametrize('separator', ['\f', '\u2028', '\u2029', '\v'])
+    def test_cut_does_not_cross_structural_boundary(separator):
+        """No transforma separadores estructurales en un corte tipográfico."""
+        from src.linguistics.functional_review import reconstruct_preview
+    
+        source = block('self-' + separator + '\ncontained')
+        report = review_block(source, 'en', [], None)
+>       assert report['line_breaks'] == []
+E       AssertionError: assert [{'decision':...': None, ...}] == []
+E         
+E         Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {
+E         +         'decision': 'unresolved',
+E         +         'end': 16,
+E         +         'joined': 'selfcontained',
+E         +         'joined_recognized': None,
+E         +         'original': 'self-\x0b'
+E         +         '\n'
+E         +         'contained',
+E         +         'pattern_support': None,
+E         +         'retained': 'self-contained',
+E         +         'separator': {
+E         +             'end': 7,
+E         +             'original': '-\x0b'
+E         +             '\n',
+E         +             'start': 4,
+E         +         },
+E         +         'start': 0,
+E         +     },
+E         + ]
+
+tests/linguistics/test_functional_review.py:172: AssertionError
+____________ test_local_receipt_rejects_contradictory_locator[page] ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_local_receipt_rejects_con0')
+field = 'page'
+
+    @pytest.mark.parametrize('field', ['page', 'block_number', 'pt03_pointer'])
+    def test_local_receipt_rejects_contradictory_locator(tmp_path, field):
+        """Contrasta metadatos redundantes con candidato y contexto anclados."""
+        folder, result, review = prepare(tmp_path)
+        value = read_json(review)
+        block = value['linguistic_review']['blocks'][0]
+        loc = block['input_locator']
+        if field == 'page':
+            block[field] = loc['physical_page'] + 1
+        else:
+            loc['source_locator'][field] = (
+                loc['source_block'] + 1 if field == 'block_number'
+                else '/content/99999')
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/evaluation/test_linguistic_receipt.py:105: Failed
+________ test_local_receipt_rejects_contradictory_locator[block_number] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_local_receipt_rejects_con1')
+field = 'block_number'
+
+    @pytest.mark.parametrize('field', ['page', 'block_number', 'pt03_pointer'])
+    def test_local_receipt_rejects_contradictory_locator(tmp_path, field):
+        """Contrasta metadatos redundantes con candidato y contexto anclados."""
+        folder, result, review = prepare(tmp_path)
+        value = read_json(review)
+        block = value['linguistic_review']['blocks'][0]
+        loc = block['input_locator']
+        if field == 'page':
+            block[field] = loc['physical_page'] + 1
+        else:
+            loc['source_locator'][field] = (
+                loc['source_block'] + 1 if field == 'block_number'
+                else '/content/99999')
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/evaluation/test_linguistic_receipt.py:105: Failed
+________ test_local_receipt_rejects_contradictory_locator[pt03_pointer] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_local_receipt_rejects_con2')
+field = 'pt03_pointer'
+
+    @pytest.mark.parametrize('field', ['page', 'block_number', 'pt03_pointer'])
+    def test_local_receipt_rejects_contradictory_locator(tmp_path, field):
+        """Contrasta metadatos redundantes con candidato y contexto anclados."""
+        folder, result, review = prepare(tmp_path)
+        value = read_json(review)
+        block = value['linguistic_review']['blocks'][0]
+        loc = block['input_locator']
+        if field == 'page':
+            block[field] = loc['physical_page'] + 1
+        else:
+            loc['source_locator'][field] = (
+                loc['source_block'] + 1 if field == 'block_number'
+                else '/content/99999')
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/evaluation/test_linguistic_receipt.py:105: Failed
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_functional_review.py::test_cut_does_not_cross_structural_boundary[\x0c] - AssertionError: assert [{'decision':...': None, ...}] == []
+  
+  Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+  
+  Full diff:
+  - []
+  + [
+  +     {
+  +         'decision': 'unresolved',
+  +         'end': 16,
+  +         'joined': 'selfcontained',
+  +         'joined_recognized': None,
+  +         'original': 'self-\x0c'
+  +         '\n'
+  +         'contained',
+  +         'pattern_support': None,
+  +         'retained': 'self-contained',
+  +         'separator': {
+  +             'end': 7,
+  +             'original': '-\x0c'
+  +             '\n',
+  +             'start': 4,
+  +         },
+  +         'start': 0,
+  +     },
+  + ]
+FAILED tests/linguistics/test_functional_review.py::test_cut_does_not_cross_structural_boundary[\u2028] - AssertionError: assert [{'decision':...': None, ...}] == []
+  
+  Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+  
+  Full diff:
+  - []
+  + [
+  +     {
+  +         'decision': 'unresolved',
+  +         'end': 16,
+  +         'joined': 'selfcontained',
+  +         'joined_recognized': None,
+  +         'original': 'self-\u2028'
+  +         '\n'
+  +         'contained',
+  +         'pattern_support': None,
+  +         'retained': 'self-contained',
+  +         'separator': {
+  +             'end': 7,
+  +             'original': '-\u2028'
+  +             '\n',
+  +             'start': 4,
+  +         },
+  +         'start': 0,
+  +     },
+  + ]
+FAILED tests/linguistics/test_functional_review.py::test_cut_does_not_cross_structural_boundary[\u2029] - AssertionError: assert [{'decision':...': None, ...}] == []
+  
+  Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+  
+  Full diff:
+  - []
+  + [
+  +     {
+  +         'decision': 'unresolved',
+  +         'end': 16,
+  +         'joined': 'selfcontained',
+  +         'joined_recognized': None,
+  +         'original': 'self-\u2029'
+  +         '\n'
+  +         'contained',
+  +         'pattern_support': None,
+  +         'retained': 'self-contained',
+  +         'separator': {
+  +             'end': 7,
+  +             'original': '-\u2029'
+  +             '\n',
+  +             'start': 4,
+  +         },
+  +         'start': 0,
+  +     },
+  + ]
+FAILED tests/linguistics/test_functional_review.py::test_cut_does_not_cross_structural_boundary[\x0b] - AssertionError: assert [{'decision':...': None, ...}] == []
+  
+  Left contains one more item: {'decision': 'unresolved', 'end': 16, 'joined': 'selfcontained', 'joined_recognized': None, ...}
+  
+  Full diff:
+  - []
+  + [
+  +     {
+  +         'decision': 'unresolved',
+  +         'end': 16,
+  +         'joined': 'selfcontained',
+  +         'joined_recognized': None,
+  +         'original': 'self-\x0b'
+  +         '\n'
+  +         'contained',
+  +         'pattern_support': None,
+  +         'retained': 'self-contained',
+  +         'separator': {
+  +             'end': 7,
+  +             'original': '-\x0b'
+  +             '\n',
+  +             'start': 4,
+  +         },
+  +         'start': 0,
+  +     },
+  + ]
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_contradictory_locator[page] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_contradictory_locator[block_number] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_contradictory_locator[pt03_pointer] - Failed: DID NOT RAISE <class 'ValueError'>
+7 failed, 15 deselected in 1.52s

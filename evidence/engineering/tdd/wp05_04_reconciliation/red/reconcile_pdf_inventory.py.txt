@@ -1,0 +1,11 @@
+"""Reconcilia las poblaciones físicas de diferentes revisiones históricas."""
+
+
+def reconcile_blocks(inventory: dict, historical_rows: list[dict]) -> dict:
+    """Compara la población completa por página y ordinal de extracción."""
+    raise NotImplementedError('Block reconciliation not implemented')
+
+
+def reconcile_profile(rows: list[dict], historical_rows: list[dict]) -> dict:
+    """Compara diferencias de caracteres y secuencia por página física."""
+    raise NotImplementedError('Profile reconciliation not implemented')

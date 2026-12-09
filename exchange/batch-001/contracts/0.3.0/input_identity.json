@@ -1,0 +1,11 @@
+{
+  "input_sha256": "b32b180773f5cb5cfbf194a62c8a8676c0d47c5d13005b5268abf2220f6a03ac",
+  "schema_version": "0.3.0",
+  "unit_ids": [
+    "P12-SEC12",
+    "P24-DEF",
+    "P452-ANALYST",
+    "P452-BA"
+  ],
+  "source_sha256": "7869776a48c8b53a0a2d51e17036d6f7dc55a5a92ac924e4195904b4a82ee00b"
+}

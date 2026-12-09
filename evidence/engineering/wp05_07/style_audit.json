@@ -1,0 +1,50 @@
+[
+  {
+    "path": "scripts/recover_checkpoint.py",
+    "findings": []
+  },
+  {
+    "path": "src/continuity/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/continuity/checkpoint.py",
+    "findings": []
+  },
+  {
+    "path": "src/continuity/legacy.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_contracts.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_hardening.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_lineage.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_persistence.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_process.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_legacy_pt16.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_07.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_07.py",
+    "findings": []
+  }
+]

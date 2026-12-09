@@ -1,0 +1,128 @@
+FFFFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_all_clauses _______________________________
+
+    def test_all_clauses():
+        """No pierde cláusulas posteriores ni agrega el final vacío."""
+        fn = translator([(2, b' a'), (1, b' b'), (None, b'')])
+>       assert collect_phonemes('a,b', fn, 2) == ['a', 'b']
+E       AssertionError: assert ['a'] == ['a', 'b']
+E         
+E         Right contains one more item: 'b'
+E         
+E         Full diff:
+E           [
+E               'a',
+E         -     'b',
+E           ]
+
+tests/research/test_espeak_phonetics.py:28: AssertionError
+___________________________ test_invalid_progress[0] ___________________________
+
+advance = 0
+
+    @pytest.mark.parametrize('advance', [0, -1, 99])
+    def test_invalid_progress(advance):
+        """Rechaza punteros que no avanzan dentro del búfer."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_espeak_phonetics.py:34: Failed
+__________________________ test_invalid_progress[-1] ___________________________
+
+advance = -1
+
+    @pytest.mark.parametrize('advance', [0, -1, 99])
+    def test_invalid_progress(advance):
+        """Rechaza punteros que no avanzan dentro del búfer."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_espeak_phonetics.py:34: Failed
+__________________________ test_invalid_progress[99] ___________________________
+
+advance = 99
+
+    @pytest.mark.parametrize('advance', [0, -1, 99])
+    def test_invalid_progress(advance):
+        """Rechaza punteros que no avanzan dentro del búfer."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_espeak_phonetics.py:34: Failed
+_______________________________ test_null_result _______________________________
+
+    def test_null_result():
+        """Rechaza una respuesta nula."""
+        with pytest.raises(ValueError):
+>           collect_phonemes('a', translator([(None, None)]), 2)
+
+tests/research/test_espeak_phonetics.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = 'a'
+translate = <function translator.<locals>.translate at 0x7f15a81ae020>, mode = 2
+
+    def collect_phonemes(text, translate, mode):
+        """Recupera la primera cláusula, como en el control histórico."""
+        buffer = c.create_string_buffer(text.encode('utf-8'))
+        pointer = c.c_void_p(c.addressof(buffer))
+>       return [translate(c.byref(pointer), 1, mode).decode().strip()]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'decode'
+
+tools/research/espeak_phonetics.py:10: AttributeError
+________________________________ test_nul_input ________________________________
+
+    def test_nul_input():
+        """No permite truncar silenciosamente la entrada."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_espeak_phonetics.py:46: Failed
+__________________________________ test_empty __________________________________
+
+    def test_empty():
+        """No llama al motor para un texto vacío."""
+>       assert collect_phonemes('', translator([]), 2) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/research/test_espeak_phonetics.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/research/espeak_phonetics.py:10: in collect_phonemes
+    return [translate(c.byref(pointer), 1, mode).decode().strip()]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pointer = <cparam 'P' (0x7f15a820e520)>, textmode = 1, mode = 2
+
+    def translate(pointer, textmode, mode):
+        """Aplica un desplazamiento relativo o finaliza el texto."""
+        assert textmode == 1 and mode == 2
+        state = c.cast(pointer, c.POINTER(c.c_void_p))
+>       advance, result = next(responses)
+                          ^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/research/test_espeak_phonetics.py:18: StopIteration
+=========================== short test summary info ============================
+FAILED tests/research/test_espeak_phonetics.py::test_all_clauses - AssertionError: assert ['a'] == ['a', 'b']
+  
+  Right contains one more item: 'b'
+  
+  Full diff:
+    [
+        'a',
+  -     'b',
+    ]
+FAILED tests/research/test_espeak_phonetics.py::test_invalid_progress[0] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_espeak_phonetics.py::test_invalid_progress[-1] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_espeak_phonetics.py::test_invalid_progress[99] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_espeak_phonetics.py::test_null_result - AttributeError: 'NoneType' object has no attribute 'decode'
+FAILED tests/research/test_espeak_phonetics.py::test_nul_input - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_espeak_phonetics.py::test_empty - StopIteration
+7 failed, 1 passed in 0.15s

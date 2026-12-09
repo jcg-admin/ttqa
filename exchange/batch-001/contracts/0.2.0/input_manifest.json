@@ -1,0 +1,12 @@
+{
+  "P12-SEC12-candidate.json": "production/batch-001/candidates/P12-SEC12-r2.json",
+  "P12-SEC12-context.json": "production/batch-001/P12-SEC12.json",
+  "P24-DEF-candidate.json": "production/batch-001/candidates/P24-DEF-r2.json",
+  "P24-DEF-context.json": "production/batch-001/P24-DEF.json",
+  "P452-ANALYST-candidate.json": "production/batch-001/candidates/P452-ANALYST-r2.json",
+  "P452-ANALYST-context.json": "production/batch-001/P452-ANALYST.json",
+  "P452-BA-candidate.json": "production/batch-001/candidates/P452-BA-r2.json",
+  "P452-BA-context.json": "production/batch-001/P452-BA.json",
+  "assignment.md": "exchange/batch-001/contracts/0.2.0/assignment.md",
+  "terminology_overlay.json": "production/terminology_overlay.json"
+}

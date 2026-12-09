@@ -1,0 +1,32 @@
+[
+  {
+    "path": "scripts/inventory_pdf.py",
+    "sha256": "41d7077799d4d08b6df116dfcd9f7c4a1dca1fa33c01c989839eb482167ced12",
+    "findings": []
+  },
+  {
+    "path": "scripts/recover_context.py",
+    "sha256": "e700a1cff72b386a32bd336f4ddcb58afe8aca0169bb6f86cbf1f912092c59ad",
+    "findings": []
+  },
+  {
+    "path": "scripts/linguistic_review.py",
+    "sha256": "b0afbf10675e3c8c7fcd34d284faab5d570d218b7c0f55a9c034abfa58965f7d",
+    "findings": []
+  },
+  {
+    "path": "src/linguistics/functional_review.py",
+    "sha256": "e1c39eb253e3dfeff23b6114a303d41bdbdecec51ff11dd1b4b9018e74b94499",
+    "findings": []
+  },
+  {
+    "path": "src/linguistics/hunspell.py",
+    "sha256": "03b7391dd81118808944bbbdcf30168ac7e76d52f131c80e717aabaff53b5fb9",
+    "findings": []
+  },
+  {
+    "path": "tests/linguistics/test_flow_integration.py",
+    "sha256": "976bed6279670176c40c0bae4c65ffa1c73f38cdc41ca4b769ec8766a58735d5",
+    "findings": []
+  }
+]

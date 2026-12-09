@@ -1,0 +1,37 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ MigratedEvaluation.test_export_pinned _____________________
+
+self = <test_migrated_evaluation.MigratedEvaluation testMethod=test_export_pinned>
+
+    def test_export_pinned(self):
+        """Rechaza una identidad externa incorrecta antes de escribir."""
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / 'out.zip'
+            with self.assertRaises(ValueError):
+>               export_exchange(ROOT, '0.3.0', output,
+                                expected_sha256='0' * 64)
+E               TypeError: export_exchange() got an unexpected keyword argument 'expected_sha256'
+
+tests/evaluation/test_migrated_evaluation.py:24: TypeError
+____________________ MigratedEvaluation.test_receive_anchor ____________________
+
+self = <test_migrated_evaluation.MigratedEvaluation testMethod=test_receive_anchor>
+
+    def test_receive_anchor(self):
+        """La recepción requiere un ancla externa explícita."""
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)
+            output = target / 'out.zip'
+            export_exchange(ROOT, '0.3.0', output)
+            with ZipFile(output) as archive:
+                archive.extractall(target / 'batch')
+            with self.assertRaises(ValueError):
+>               validate(target / 'batch', {}, expected_sha256='0' * 64)
+E               TypeError: validate() got an unexpected keyword argument 'expected_sha256'
+
+tests/evaluation/test_migrated_evaluation.py:37: TypeError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_migrated_evaluation.py::MigratedEvaluation::test_export_pinned - TypeError: export_exchange() got an unexpected keyword argument 'expected_sha256'
+FAILED tests/evaluation/test_migrated_evaluation.py::MigratedEvaluation::test_receive_anchor - TypeError: validate() got an unexpected keyword argument 'expected_sha256'
+2 failed in 0.92s

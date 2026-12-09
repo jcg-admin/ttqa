@@ -1,0 +1,33 @@
+"""Auditoría ortográfica sin modificación del texto."""
+
+import re
+import unicodedata
+
+from src.linguistics.tokenization import tokenize
+
+
+def audit_text(text, terms, checker):
+    """Aplica exclusiones literales completas y consulta palabras NFC."""
+    terms = sorted(set(terms), key=lambda term: (-len(term), term))
+    spans = []
+    if terms:
+        pattern = re.compile(r'(?<!\w)(?:' + '|'.join(map(re.escape, terms))
+                             + r')(?!\w)')
+        for match in pattern.finditer(text):
+            if any(unicodedata.category(text[i]).startswith('M')
+                   for i in (match.start() - 1, match.end())
+                   if 0 <= i < len(text)):
+                continue
+            spans.append(match)
+    exclusions = [{'text': m.group(), 'start': m.start(), 'end': m.end(),
+                   'status': 'experimental_policy_exclusion'} for m in spans]
+    records = []
+    for token in tokenize(text):
+        excluded = any(m.start() <= token.start and token.end <= m.end()
+                       for m in spans)
+        status = ('policy_excluded' if excluded else
+                  'recognized' if checker.spell(token.normalized) else
+                  'review')
+        records.append({'word': token.word, 'start': token.start,
+                        'end': token.end, 'status': status})
+    return {'tokens': records, 'exclusions': exclusions}

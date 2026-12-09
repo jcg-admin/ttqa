@@ -1,0 +1,3 @@
+80b1860ca8392a737d2e98d50b4dd1461e7e43261150b6e42a02505eb0bac2fe  green/checkpoint.py.txt
+0eab098251e800b5397bcc6542eb4fcccda10fc25bde67a93a5a2f12fdc76cfa  green/recover_checkpoint.py.txt
+19bc12a5341d0981fe40e45b98311208a9aeb2979b241c83f5d0966167a833a0  green/test_checkpoint_persistence.py.txt

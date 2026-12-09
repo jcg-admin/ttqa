@@ -1,0 +1,55 @@
+test_archival_copy_is_not_a_second_active_implementation (test_census_reporting.ReportingTests.test_archival_copy_is_not_a_second_active_implementation)
+Vincula una copia idéntica a su ruta directa sin retirar la fuente. ... ok
+test_dependency_classifications (test_census_reporting.ReportingTests.test_dependency_classifications)
+Distingue biblioteca estándar, módulos locales y dependencias externas. ... ok
+test_disposition_verifies_parent_identity (test_census_reporting.ReportingTests.test_disposition_verifies_parent_identity)
+Comprueba estados conservados, sustituidos y pérdidas de archivos. ... ok
+test_evidence_must_exist_and_be_identified (test_census_reporting.ReportingTests.test_evidence_must_exist_and_be_identified)
+No inventa referencias a resultados ausentes del expediente. ... ok
+test_no_promotion_from_static_inventory (test_census_reporting.ReportingTests.test_no_promotion_from_static_inventory)
+Solo propone promoción, nunca declara código ya reutilizable. ... ok
+test_write_json_refuses_overwrite (test_census_reporting.ReportingTests.test_write_json_refuses_overwrite)
+Una ejecución nueva no modifica evidencia preexistente. ... ok
+test_c_declarations_not_system_headers (test_code_inventory.CTests.test_c_declarations_not_system_headers)
+Recupera declaraciones propias y excluye cabeceras externas. ... ok
+test_c_invalid_syntax_is_not_success (test_code_inventory.CTests.test_c_invalid_syntax_is_not_success)
+Conserva el diagnóstico de análisis de una fuente inválida. ... ok
+test_additional_distribution_sources (test_code_inventory.InventoryTests.test_additional_distribution_sources)
+Incluye fuentes PHP y configuraciones halladas en RLA-ES. ... ok
+test_archive_depth_limit_and_invalid_archive (test_code_inventory.InventoryTests.test_archive_depth_limit_and_invalid_archive)
+No confunde archivos no inspeccionados con un censo completo. ... ok
+test_exact_duplicates_distinguish_occurrences (test_code_inventory.InventoryTests.test_exact_duplicates_distinguish_occurrences)
+Agrupa por bytes y conserva los localizadores distintos. ... ok
+test_manifest_rejects_tampering_and_extra_file (test_code_inventory.InventoryTests.test_manifest_rejects_tampering_and_extra_file)
+Comprueba huellas y cobertura antes de analizar fuentes. ... ok
+test_origin_classification (test_code_inventory.InventoryTests.test_origin_classification)
+Distingue TTQA, antecedentes y distribuciones de terceros. ... ok
+test_recursive_members_and_languages (test_code_inventory.InventoryTests.test_recursive_members_and_languages)
+Incluye fuentes anidadas, cabeceras, scripts y configuración. ... ok
+test_unsafe_member_and_duplicate_are_reported (test_code_inventory.InventoryTests.test_unsafe_member_and_duplicate_are_reported)
+Rechaza rutas inseguras y miembros ZIP ambiguos. ... /usr/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'same.py'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+ok
+test_classes_methods_properties_and_signatures (test_code_inventory.PythonTests.test_classes_methods_properties_and_signatures)
+Distingue métodos, funciones locales y propiedades. ... ok
+test_consumer_candidates_are_not_execution_claims (test_code_inventory.PythonTests.test_consumer_candidates_are_not_execution_claims)
+Recupera una llamada local y una importación entre módulos. ... ok
+test_imports_coupling_and_calls (test_code_inventory.PythonTests.test_imports_coupling_and_calls)
+Conserva dependencias, localizadores y llamadas candidatas. ... ok
+test_structural_duplicates_are_candidates (test_code_inventory.PythonTests.test_structural_duplicates_are_candidates)
+Agrupa cuerpos iguales sin declarar equivalencia semántica. ... ok
+test_syntax_error_preserved (test_code_inventory.PythonTests.test_syntax_error_preserved)
+Una fuente inválida queda inventariada con diagnóstico. ... ok
+test_report_covers_all_sources_and_symbols (test_inventory_runner.RunnerTests.test_report_covers_all_sources_and_symbols)
+Relaciona entradas, funciones, consumidores y disposición. ... ok
+test_archive_manifest_covers_every_regular_file (test_wp02_publication.PublicationTests.test_archive_manifest_covers_every_regular_file)
+Relee la publicación, verifica la cobertura y evita sobrescribirla. ... ok
+test_archive_refuses_symlink (test_wp02_publication.PublicationTests.test_archive_refuses_symlink)
+No publica una ruta que resuelve un archivo externo al árbol. ... ok
+test_preserve_before_replace (test_wp02_publication.PublicationTests.test_preserve_before_replace)
+Conserva los bytes anteriores antes de actualizar una autoridad. ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.091s
+
+OK

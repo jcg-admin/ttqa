@@ -1,0 +1,11 @@
+{
+  "python": {
+    "tools/cloud/commit_message.py": [],
+    "tools/research/pocketsphinx_model.py": [],
+    "tests/research/test_pocketsphinx_model.py": [],
+    "tests/inspection/test_commit_message.py": []
+  },
+  "scope": "Migration Python changes",
+  "shell": "Syntax and local execution",
+  "docs": "Changed Spanish authorities checked for scope and historical continuity"
+}

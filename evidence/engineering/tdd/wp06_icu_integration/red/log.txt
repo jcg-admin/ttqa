@@ -1,0 +1,41 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________________ test_native_file_audit ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_native_file_audit0')
+
+    def test_native_file_audit(tmp_path):
+        """Integra el comparador real con la auditoría de archivos."""
+        text = '😀 paypal pаypal café Ελληνικά e\u0301'
+        raw = json.dumps({'target': text}, ensure_ascii=False).encode()
+        (tmp_path / 'doc.json').write_bytes(raw)
+        policy = {'policy': 'first', 'terms': ['paypal'], 'files': [
+            {'path': 'doc.json', 'sha256': hashlib.sha256(raw).hexdigest()}]}
+        checker = Mock()
+        checker.spell.return_value = True
+        checker.suggest.return_value = []
+        baseline = orthography.audit_files(tmp_path, policy, checker)
+>       result = orthography.audit_files(tmp_path, policy, checker,
+                                         icu_identity=IDENTITY)
+E       TypeError: audit_files() got an unexpected keyword argument 'icu_identity'
+
+tests/linguistics/test_icu_integration.py:27: TypeError
+_________________________ test_invalid_native_identity _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_invalid_native_identity0')
+
+    def test_invalid_native_identity(tmp_path):
+        """No produce resultados vacíos al faltar una dependencia."""
+        bad = {key: dict(value) for key, value in IDENTITY.items()}
+        bad['libicui18n']['path'] = str(tmp_path / 'missing.so')
+        with pytest.raises((FileNotFoundError, RuntimeError)):
+>           orthography.audit_files(tmp_path, {'files': [], 'terms': [],
+                                              'policy': 'test'}, Mock(),
+                                    icu_identity=bad)
+E           TypeError: audit_files() got an unexpected keyword argument 'icu_identity'
+
+tests/linguistics/test_icu_integration.py:47: TypeError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_icu_integration.py::test_native_file_audit - TypeError: audit_files() got an unexpected keyword argument 'icu_identity'
+FAILED tests/linguistics/test_icu_integration.py::test_invalid_native_identity - TypeError: audit_files() got an unexpected keyword argument 'icu_identity'
+2 failed in 0.09s

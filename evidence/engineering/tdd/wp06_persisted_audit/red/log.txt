@@ -1,0 +1,41 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________ test_two_projects_persist ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_two_projects_persist0')
+
+    def test_two_projects_persist(tmp_path):
+        """Persiste resultados aislados y no sobrescribe ejecuciones."""
+        first, second = tmp_path / 'first', tmp_path / 'second'
+        text = '😀 paypal pаypal Me\u0301xico'
+        a, dictionary = configuration(first, 'a', text, ['paypal'])
+        b, _ = configuration(second, 'b', text + ' casa', [])
+        identity = read_json(NATIVE)['libraries']
+        for root, policy in [(first, a), (second, b)]:
+>           orthography.audit_files(root, policy, None,
+                                    icu_identity=identity,
+                                    dictionary_identity=dictionary,
+                                    output=root / 'audit.json')
+E           TypeError: audit_files() got an unexpected keyword argument 'dictionary_identity'
+
+tests/linguistics/test_persisted_audit.py:37: TypeError
+_________________________ test_bad_dictionary_rejected _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_bad_dictionary_rejected0')
+
+    def test_bad_dictionary_rejected(tmp_path):
+        """Rechaza diccionarios distintos sin persistir un informe vacío."""
+        root = tmp_path / 'project'
+        policy, dictionary = configuration(root, 'p', 'casa', [])
+        dictionary['dic']['sha256'] = '0' * 64
+        with pytest.raises(ValueError, match='Dictionary identity mismatch'):
+>           orthography.audit_files(root, policy, None,
+                                    dictionary_identity=dictionary,
+                                    output=root / 'audit.json')
+E           TypeError: audit_files() got an unexpected keyword argument 'dictionary_identity'
+
+tests/linguistics/test_persisted_audit.py:64: TypeError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_persisted_audit.py::test_two_projects_persist - TypeError: audit_files() got an unexpected keyword argument 'dictionary_identity'
+FAILED tests/linguistics/test_persisted_audit.py::test_bad_dictionary_rejected - TypeError: audit_files() got an unexpected keyword argument 'dictionary_identity'
+2 failed in 0.08s

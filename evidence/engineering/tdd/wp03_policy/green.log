@@ -1,0 +1,19 @@
+test_cycle (test_engineering_policy.EngineeringPolicyTests.test_cycle)
+Valida los tres registros y rechaza evidencia alterada. ... ok
+test_length_and_docstrings (test_engineering_policy.EngineeringPolicyTests.test_length_and_docstrings)
+Detecta líneas y documentación ausente. ... ok
+test_missing_stage (test_engineering_policy.EngineeringPolicyTests.test_missing_stage)
+No acepta un ciclo sin todas las etapas requeridas. ... ok
+test_soft_limit (test_engineering_policy.EngineeringPolicyTests.test_soft_limit)
+Registra el objetivo de 79 sin equipararlo a un error duro. ... ok
+test_syntax (test_engineering_policy.EngineeringPolicyTests.test_syntax)
+Distingue un error sintáctico de un hallazgo de estilo. ... ok
+test_tabs_and_trailing_space (test_engineering_policy.EngineeringPolicyTests.test_tabs_and_trailing_space)
+Identifica tabulaciones de sangría y espacio final. ... ok
+test_valid_source (test_engineering_policy.EngineeringPolicyTests.test_valid_source)
+Acepta una declaración documentada y sintácticamente válida. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK

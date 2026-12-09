@@ -1,0 +1,25 @@
+{
+  "stage": "red",
+  "exit_code": 1,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/research/test_ipa_arpabet.py",
+  "source": {
+    "path": "red/source.py.txt",
+    "sha256": "1711465201d83b17be3df74039ca2416c229c0876ae93bdc59570b80e1c83987",
+    "bytes": 1480
+  },
+  "test": {
+    "path": "red/test.py.txt",
+    "sha256": "b7ee254437ccbbd933fe41d5539763a678bc3b1fccf28e85bf22825e9bc1bc6e",
+    "bytes": 840
+  },
+  "log": {
+    "path": "red/log.txt",
+    "sha256": "84d894c193410b768c6bc6a9a021fe44547016ef62a443b81b7a241658993e39",
+    "bytes": 3962
+  },
+  "inputs": {
+    "path": "red/inputs.sha256",
+    "sha256": "3dc8645689baaa8003386c44e0a1ed7cbf0424cea4a0a9e7c2b3882d51571326",
+    "bytes": 158
+  }
+}

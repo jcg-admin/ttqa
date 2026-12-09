@@ -1,0 +1,9 @@
+{
+  "target_release": "0.3.4",
+  "checkpoint_label": "0.3.3-wp01",
+  "completed_scope": "WP01 baseline recovery and integrity verification",
+  "next_package": "WP02",
+  "previous_implementation": "not_recovered",
+  "baseline_evidence": "evidence/engineering/baseline",
+  "publication_policy": "publish each package before next package"
+}

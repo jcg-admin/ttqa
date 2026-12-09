@@ -1,0 +1,540 @@
+{
+  "revision": "0.2.0",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 384,
+      "sha256": "cc7f46b9f25c35df054856519aff3035dc4b34b7abe5576234274be7c7823f1f"
+    },
+    {
+      "path": "build020.py",
+      "bytes": 18865,
+      "sha256": "d23828be77cd250f50cbb166c54c7cb2b4be22dbcfa0ec8c5a7716fe66ab515f"
+    },
+    {
+      "path": "checkpoint.json",
+      "bytes": 937,
+      "sha256": "cf8dc5c258a3e6bab04941cbef412feb67ad630fbba08b0fb8dc6a9f6fc6d51c"
+    },
+    {
+      "path": "docs/utilities/CHANGELOG.md",
+      "bytes": 524,
+      "sha256": "ca41761934f22332bfc7647581f6237e08e6661515cd863ff2682345c704301a"
+    },
+    {
+      "path": "docs/utilities/README.md",
+      "bytes": 8563,
+      "sha256": "e80206128de77dc48ad4a1d4a3ee757b0d98774a6695aa393a172481810d73a9"
+    },
+    {
+      "path": "docs/utilities/catalog.gi05-0.11.7.json",
+      "bytes": 12859,
+      "sha256": "2e431722572d44dc574f8a39554a91e359eaa2c321bf8adb1d3fbc9bedc412f6"
+    },
+    {
+      "path": "docs/utilities/catalog.json",
+      "bytes": 39112,
+      "sha256": "7cb341258651a98648e47c5046e8030dbcd7bccd7260180cd391c9e9e13a85d9"
+    },
+    {
+      "path": "docs/utilities/commands/dpkg-query.md",
+      "bytes": 2733,
+      "sha256": "ddf989cfde86cb29ebac92b7857c507e9fe746e323a8b29c35443fcfe8edfdcc"
+    },
+    {
+      "path": "docs/utilities/commands/espeak.md",
+      "bytes": 3245,
+      "sha256": "a06fdf90f1deecca619d3336d49b0dcebc3adb89924401f2fc4229e67eaee700"
+    },
+    {
+      "path": "docs/utilities/commands/fc-list.md",
+      "bytes": 1704,
+      "sha256": "3e427aedcf62e44e9f77e6a9d20419e932580e82e7ac24e1e33b468ead4a3b43"
+    },
+    {
+      "path": "docs/utilities/commands/gcc.md",
+      "bytes": 2239,
+      "sha256": "49343b9c8c45dbfd870d1752771f3924b93c2f9848e9301cb7780501313aea26"
+    },
+    {
+      "path": "docs/utilities/commands/ldconfig.md",
+      "bytes": 2729,
+      "sha256": "73f2d609fb34c3ef05e96e6986a6178a00d067ecfde7a5da7f80b2b4c6ed5903"
+    },
+    {
+      "path": "docs/utilities/commands/pdftoppm.md",
+      "bytes": 1740,
+      "sha256": "743c5f8edf394744418b05c4ca24a879ab0baf508ae1a176c39607e577cf1e7d"
+    },
+    {
+      "path": "docs/utilities/commands/pdftotext.md",
+      "bytes": 1739,
+      "sha256": "1b3ff5bbd833d2a2524591fa4920032e3fc5510f157a1d5d7b91e776414817ab"
+    },
+    {
+      "path": "docs/utilities/commands/pip.md",
+      "bytes": 2769,
+      "sha256": "b94c2472b37d6d76883ebd229c2f46573f6b1f9c20c2975f967a0974e75f848e"
+    },
+    {
+      "path": "docs/utilities/commands/pkg-config.md",
+      "bytes": 2862,
+      "sha256": "49098fff9f89c4e167c01115254e48fd1f57ebc2402659091f6ad8a2cb4e1eb7"
+    },
+    {
+      "path": "docs/utilities/commands/sha256sum.md",
+      "bytes": 2548,
+      "sha256": "6ab37870792f203d46d661aaaa28adfe1f3151a1c6b96c43eee8be5a0fe7a4a5"
+    },
+    {
+      "path": "docs/utilities/commands/uconv.md",
+      "bytes": 2742,
+      "sha256": "60cc452ee6c860e4cad59e3a3e6b8f2e59a66d102c18c7a1e0725468418fcf43"
+    },
+    {
+      "path": "docs/utilities/commands/uv.md",
+      "bytes": 2773,
+      "sha256": "7833a3f3b9cdfb39f5a18fa8218f1f9477ee2810d26e05a98a3b0b635990337f"
+    },
+    {
+      "path": "docs/utilities/commands/venv.md",
+      "bytes": 2836,
+      "sha256": "5736a972afa002d11e5b5d1de7251a17bef47a21fbcda6464524c7317572fb5e"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/cmudict-data.md",
+      "bytes": 2867,
+      "sha256": "5444c056853ece18ac9ddbb2cac9fe0554ab1ba834f4ca230f316989656e490a"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/espeak-data.md",
+      "bytes": 2926,
+      "sha256": "aa2f9a338f563f0509e5d19c4644f8287f7feb237db3968a5409fe7f5beffd3c"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/faker-providers.md",
+      "bytes": 2863,
+      "sha256": "506a8339aa1ce793038053fdeebd2b8a794a9e8811c67dc4b6578cbdad3f3604"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/hunspell-en-us.md",
+      "bytes": 2757,
+      "sha256": "f742ce509d7c93a87816765fc110e68a682b2f1ad8d3b36771807c8c27a1ccb6"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/hunspell-es-mx.md",
+      "bytes": 2038,
+      "sha256": "e55d0915b69753494755f93d7998cc6c0026f03d328647fc2a2459155c35154c"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/pocketsphinx.md",
+      "bytes": 3994,
+      "sha256": "f5ee5dc324c64e91fe70e81d0bc6f9b7aa89a25198c530f68a0f8ab218a005fb"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/pyphen-dictionaries.md",
+      "bytes": 2769,
+      "sha256": "e36644f0d8d0a202dae161521e0f3209170e71534209bc82917583ad815c2fba"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/textblob-en-lexicon.md",
+      "bytes": 2895,
+      "sha256": "ca88567434d2ca09a10b0eec361c84b60a8950ae0a7915887876b6562a918511"
+    },
+    {
+      "path": "docs/utilities/linguistic-resources/textblob-en-spelling.md",
+      "bytes": 2873,
+      "sha256": "0e94ea4c35c373394a4a768a623fd56437606141ebb0255d83b572ed34629be5"
+    },
+    {
+      "path": "docs/utilities/native/libespeak.md",
+      "bytes": 3752,
+      "sha256": "8f5cc2868178a5197e92d306aa8334d34fd2eb0e12c8eef2aa57dca35226659a"
+    },
+    {
+      "path": "docs/utilities/native/libhunspell.md",
+      "bytes": 4266,
+      "sha256": "0201cfbeeb39e492ddc644c6d922331bea3af0be1d1e2124c724b42f36751919"
+    },
+    {
+      "path": "docs/utilities/native/libicudata.md",
+      "bytes": 2757,
+      "sha256": "f3e60e1435634ad5aca006ee0a7bbf1064716baff3cc6f1c1f8ea0ea2e925b62"
+    },
+    {
+      "path": "docs/utilities/native/libicui18n.md",
+      "bytes": 4693,
+      "sha256": "ad05bc0f6508b4d3dd0814391da4d61be757eb51720b604d1e71ef9e8a178c21"
+    },
+    {
+      "path": "docs/utilities/native/libicuuc.md",
+      "bytes": 3990,
+      "sha256": "bbf728aca0194e40dbb173cd583ab37f7bffea38672a91681b9a1d730cc3d1c6"
+    },
+    {
+      "path": "docs/utilities/native/libpocketsphinx.md",
+      "bytes": 2741,
+      "sha256": "c54360a7d3855b2ea792c6354ce41ce1a1585049dd8f0d3f04f73847a8998de3"
+    },
+    {
+      "path": "docs/utilities/native/libsphinxbase.md",
+      "bytes": 2610,
+      "sha256": "e1b634791730f25fab99e07f35ecc3ce16b6d6db5e436895974006644ebe4197"
+    },
+    {
+      "path": "docs/utilities/python/cmudict.md",
+      "bytes": 2982,
+      "sha256": "7c08c0d08022f2a95a5c047250a1efc08f66ac2a08d2510371c06bf57e7c9459"
+    },
+    {
+      "path": "docs/utilities/python/ctypes.md",
+      "bytes": 3362,
+      "sha256": "9b5a3cf0bbd716b284ad4d283ac460abaa9ef5a8d1e9145463d3eaa59716b903"
+    },
+    {
+      "path": "docs/utilities/python/faker.md",
+      "bytes": 2979,
+      "sha256": "456615453897127791592c5b410ba3a6b720820c09215850dd807c157243430d"
+    },
+    {
+      "path": "docs/utilities/python/fonttools.md",
+      "bytes": 1954,
+      "sha256": "a8c72e627bc59bfb8c3fbedc7ab6726284c65908b3c41a61bc0656bac906f282"
+    },
+    {
+      "path": "docs/utilities/python/hashlib.md",
+      "bytes": 2873,
+      "sha256": "43e5f4071fb105d811a763e5d2f2b9cf4aa5902d0c1f9337880902412d7997ca"
+    },
+    {
+      "path": "docs/utilities/python/importlib-metadata.md",
+      "bytes": 2844,
+      "sha256": "31c753d8107189ef2072e3fe17522ec9fcb4fb3e1c578bf0f7aa1df5360494fd"
+    },
+    {
+      "path": "docs/utilities/python/jsonschema.md",
+      "bytes": 2111,
+      "sha256": "4971578cf9a074864ac9265c3659002a6a0223e350f80c0aa326ca0da1b3dd3c"
+    },
+    {
+      "path": "docs/utilities/python/language-tool-python.md",
+      "bytes": 1864,
+      "sha256": "b571a0040b27f79c4b40674c92c237f3489a7ba2a6d550b53e89764f3acd5f61"
+    },
+    {
+      "path": "docs/utilities/python/lxml.md",
+      "bytes": 1912,
+      "sha256": "aa0e8d97c97c9e8e1b733f0e7c7013a4e327d35f9a1f2de732c164c3a9f57949"
+    },
+    {
+      "path": "docs/utilities/python/numpy.md",
+      "bytes": 2910,
+      "sha256": "10892ccb9dce7ee0a2b66d015c0800e93dbc323f1d0526dd4ac41d9da866ef26"
+    },
+    {
+      "path": "docs/utilities/python/pdfplumber.md",
+      "bytes": 2013,
+      "sha256": "37ccd5476b8e427149024f5efdbd7ace9ff3c4034508315f35960542d79f0af6"
+    },
+    {
+      "path": "docs/utilities/python/pillow.md",
+      "bytes": 1935,
+      "sha256": "662d9463a0816a668d51d498d01c67e3c7409336e76a7f02e05da3c1bb3564ac"
+    },
+    {
+      "path": "docs/utilities/python/pymupdf.md",
+      "bytes": 2076,
+      "sha256": "89248757c4329080f30a63c55ef1b9ca796ff5a55e9f0fb99a32fb5d7be8d039"
+    },
+    {
+      "path": "docs/utilities/python/pypdf.md",
+      "bytes": 1947,
+      "sha256": "c52ca592585eceb39ddb95cfa9a5fb6b0c233a0a5fd9298158cb9bbb63fe7a3b"
+    },
+    {
+      "path": "docs/utilities/python/pypdfium2.md",
+      "bytes": 1946,
+      "sha256": "d5134e43137626f356c801f2b2be6cacb2846768db1e9ac8a2e8cff9a8691904"
+    },
+    {
+      "path": "docs/utilities/python/pyphen.md",
+      "bytes": 3368,
+      "sha256": "660b31b6a97c3b0e289454af8d1861855069df9dc85ce53f142248498c223b09"
+    },
+    {
+      "path": "docs/utilities/python/pytest.md",
+      "bytes": 2011,
+      "sha256": "d38fd4d191e5734e3bfa1bc27ec8cc45c593fc42a13193637fabbcfe86c1cd28"
+    },
+    {
+      "path": "docs/utilities/python/rapidfuzz.md",
+      "bytes": 4260,
+      "sha256": "c6a58bab0c8334bd95e7926c0af52dd7bd427649bac09776acc7443fafea0145"
+    },
+    {
+      "path": "docs/utilities/python/reportlab.md",
+      "bytes": 2008,
+      "sha256": "0ce19790c3ca1362f82beeae620dd129ba6f61be3b842f56cae42fc50f72d662"
+    },
+    {
+      "path": "docs/utilities/python/scikit-learn.md",
+      "bytes": 2958,
+      "sha256": "7e47b1e73633721325fa0841e4a87ea1a74ee7911d9049b24b98933ddce34540"
+    },
+    {
+      "path": "docs/utilities/python/scipy.md",
+      "bytes": 2881,
+      "sha256": "214b586fff2681514164554a406c8aa9620543a0d0ce8708d628fd1854f8e629"
+    },
+    {
+      "path": "docs/utilities/python/spacy.md",
+      "bytes": 1954,
+      "sha256": "9ad64905c4838d42b9715fd1692440247304023065cf337f690d67156b959700"
+    },
+    {
+      "path": "docs/utilities/python/sqlite3.md",
+      "bytes": 1815,
+      "sha256": "806a804fbf62e6d6dfaf0d29c6e52b00043fbd2e443337dc28bf18c2e1f972ab"
+    },
+    {
+      "path": "docs/utilities/python/subprocess.md",
+      "bytes": 3083,
+      "sha256": "9fcc85fe67337a3cb457b212450e4fb69afa6a1399d1678191d8c49eea0857d5"
+    },
+    {
+      "path": "docs/utilities/python/textblob.md",
+      "bytes": 3039,
+      "sha256": "56b27b5fc772c49e358cbaf08c8ae7aea9fb2df49c954754e804f3ba2fdcfd82"
+    },
+    {
+      "path": "docs/utilities/python/unicodedata.md",
+      "bytes": 2672,
+      "sha256": "7221d76789dbcc433a43e4c88420baca56a2c20f0425f2ec80aec013b02a72ab"
+    },
+    {
+      "path": "docs/utilities/python/wave.md",
+      "bytes": 2564,
+      "sha256": "5291f156f2d96dd44ce22270091e80874021360deea1d0238b5046c90412a827"
+    },
+    {
+      "path": "evidence/activity_status.json",
+      "bytes": 1123,
+      "sha256": "13a54af4b0e709265af0f8dfeab5d8dcd260d8406dbc184255e86ff27c4bff22"
+    },
+    {
+      "path": "evidence/controls.json",
+      "bytes": 2410,
+      "sha256": "5842d612b088de3e72d34f99d18853f88c92eb24db58b2293280218b7519a1cc"
+    },
+    {
+      "path": "evidence/orthography.json",
+      "bytes": 509,
+      "sha256": "889ee4a78af773009b21696fdff91ccad278cb0ee003d068e86359e8699a24fd"
+    },
+    {
+      "path": "evidence/p24_adjudication.json",
+      "bytes": 3966,
+      "sha256": "b4cb4c69eeb51ce8b8ef9af603e4c9b1fae5822cc35f260ab321564a5e5fe804"
+    },
+    {
+      "path": "evidence/parent_verification.json",
+      "bytes": 141,
+      "sha256": "6597bbffbe1e300cf864ffb2c12654de008c7f771629c83f7dac27d53f1708b8"
+    },
+    {
+      "path": "exchange/P12-SEC12-candidate.json",
+      "bytes": 2430,
+      "sha256": "d925afa38d396cafb32f627156206b1edbbc20df6b789ac8dd7961572d95e0f3"
+    },
+    {
+      "path": "exchange/P12-SEC12-context.json",
+      "bytes": 9758,
+      "sha256": "987979c8979d9e6d6298ef724b6c2267b32c23bf25f744c7d63521b425420113"
+    },
+    {
+      "path": "exchange/P24-DEF-candidate.json",
+      "bytes": 940,
+      "sha256": "8a7eecae24ed6ad58905c7686019eee2d068c4c0613482b4870747b3c08ed49b"
+    },
+    {
+      "path": "exchange/P24-DEF-context.json",
+      "bytes": 6867,
+      "sha256": "e3ff0a98c74e63520034c552de9389632c48b02cb3dc4deaa922c5105aa8bcee"
+    },
+    {
+      "path": "exchange/P452-ANALYST-candidate.json",
+      "bytes": 1105,
+      "sha256": "a1f1c8e30ca87a12ef5765d64417ba7d8b4b9ecf8e52b94f751bdb9df87ed0ac"
+    },
+    {
+      "path": "exchange/P452-ANALYST-context.json",
+      "bytes": 5039,
+      "sha256": "ec0f3e6edad0842927c26cb22fe161cfca4770559420fbb10c45d901a80909a5"
+    },
+    {
+      "path": "exchange/P452-BA-candidate.json",
+      "bytes": 742,
+      "sha256": "2a22c16193c7da367985aedbdb62744d6a8ad7c668ba41dcb4287a126c379410"
+    },
+    {
+      "path": "exchange/P452-BA-context.json",
+      "bytes": 6203,
+      "sha256": "73a956b47d9310e9ea0c4601983ef82e4c03222b30581c27e45f8cbfff0e9e82"
+    },
+    {
+      "path": "exchange/assignment.md",
+      "bytes": 607,
+      "sha256": "5d28cbf368cc9dd57a8a235b3526517ad1c3703a9a4735abffebce82e00ea376"
+    },
+    {
+      "path": "exchange/manifest.json",
+      "bytes": 1586,
+      "sha256": "a538d8bfb9aa28d400e1b6d361c5e54255201c7bb947b062b7b1dd852c0c38c8"
+    },
+    {
+      "path": "exchange/terminology_overlay.json",
+      "bytes": 7013,
+      "sha256": "7d2d30d07261aa76d263be31e08582136d50676e92d1a73bfab8eedfc8fce1ca"
+    },
+    {
+      "path": "history/ttqa-tool-qualification-0.1.0.zip",
+      "bytes": 22163498,
+      "sha256": "478c223dad58cb7aaa22d8f6e44ba01323feb7cdc4409d53a949301d2643ecf5"
+    },
+    {
+      "path": "production/batch-001/P12-SEC12.json",
+      "bytes": 9758,
+      "sha256": "987979c8979d9e6d6298ef724b6c2267b32c23bf25f744c7d63521b425420113"
+    },
+    {
+      "path": "production/batch-001/P24-DEF.json",
+      "bytes": 6867,
+      "sha256": "e3ff0a98c74e63520034c552de9389632c48b02cb3dc4deaa922c5105aa8bcee"
+    },
+    {
+      "path": "production/batch-001/P452-ANALYST.json",
+      "bytes": 5039,
+      "sha256": "ec0f3e6edad0842927c26cb22fe161cfca4770559420fbb10c45d901a80909a5"
+    },
+    {
+      "path": "production/batch-001/P452-BA.json",
+      "bytes": 6203,
+      "sha256": "73a956b47d9310e9ea0c4601983ef82e4c03222b30581c27e45f8cbfff0e9e82"
+    },
+    {
+      "path": "production/batch-001/batch_plan.json",
+      "bytes": 2328,
+      "sha256": "57a5212f959ac8db41f6682654ae38f7ec0b81d6764a26fd9627ccdf838b1158"
+    },
+    {
+      "path": "production/batch-001/candidates/P12-SEC12-r1.json",
+      "bytes": 2436,
+      "sha256": "d9e9525f52d482325050184ee066a67f4f8a5f6af1c2ff924ee6fbe09db70cd0"
+    },
+    {
+      "path": "production/batch-001/candidates/P12-SEC12-r2.json",
+      "bytes": 2430,
+      "sha256": "d925afa38d396cafb32f627156206b1edbbc20df6b789ac8dd7961572d95e0f3"
+    },
+    {
+      "path": "production/batch-001/candidates/P24-DEF-r1.json",
+      "bytes": 952,
+      "sha256": "6651adac84eb1d2add0c2d31b3379a0db84e06102a319f48930fb7df386f90c2"
+    },
+    {
+      "path": "production/batch-001/candidates/P24-DEF-r2.json",
+      "bytes": 940,
+      "sha256": "8a7eecae24ed6ad58905c7686019eee2d068c4c0613482b4870747b3c08ed49b"
+    },
+    {
+      "path": "production/batch-001/candidates/P452-ANALYST-r1.json",
+      "bytes": 1103,
+      "sha256": "a8e4bb7cb65037a401a18f3090a474c536ac5ee7f0f888b862f14ec68dc3dffe"
+    },
+    {
+      "path": "production/batch-001/candidates/P452-ANALYST-r2.json",
+      "bytes": 1105,
+      "sha256": "a1f1c8e30ca87a12ef5765d64417ba7d8b4b9ecf8e52b94f751bdb9df87ed0ac"
+    },
+    {
+      "path": "production/batch-001/candidates/P452-BA-r1.json",
+      "bytes": 742,
+      "sha256": "6836e7178e91f96a1aaa3b2928c53cc7fcc88a6c770bf0a3980247b2d5ab02d8"
+    },
+    {
+      "path": "production/batch-001/candidates/P452-BA-r2.json",
+      "bytes": 742,
+      "sha256": "2a22c16193c7da367985aedbdb62744d6a8ad7c668ba41dcb4287a126c379410"
+    },
+    {
+      "path": "production/batch-001/evaluations/P12-SEC12.json",
+      "bytes": 5768,
+      "sha256": "9265e42290bacc8bc858192c48926fbfde1960206a858907020aa5e8f1fd248a"
+    },
+    {
+      "path": "production/batch-001/evaluations/P24-DEF.json",
+      "bytes": 2409,
+      "sha256": "66b6c4be8e01d118fb423780d5cd365cccf1e615dd684dc748b74d38ee4cd1ce"
+    },
+    {
+      "path": "production/batch-001/evaluations/P452-ANALYST.json",
+      "bytes": 1904,
+      "sha256": "605a44cdb8a4de110e62a8b03b3cb3be445ebaceae5a490e397435d11bb3c140"
+    },
+    {
+      "path": "production/batch-001/evaluations/P452-BA.json",
+      "bytes": 1669,
+      "sha256": "b8f1c9adb4183b56a499ba04efd6bfac54685b38626d651d67b45776f19beaff"
+    },
+    {
+      "path": "production/batch-001/historical_p24.json",
+      "bytes": 2742,
+      "sha256": "f126f4a84f93717379f9fb04e7b58d128691fc49e7d1b99de9e9f0d7d09fa699"
+    },
+    {
+      "path": "production/batch-002/P111-TABLE.json",
+      "bytes": 14219,
+      "sha256": "df993186a0dcc0e80540b0a168c043e33be35f0a3eb9f5237bda2a43942ca273"
+    },
+    {
+      "path": "production/batch-002/P24-FIGURE.json",
+      "bytes": 19818,
+      "sha256": "43fff27d1590dffd8626df563910f2d5a36cfb495b571adb0efdb3b9ca8031c4"
+    },
+    {
+      "path": "production/batch-002/P480-APPENDIX-B.json",
+      "bytes": 73317,
+      "sha256": "4f90b8e72a0de9ada8d7eb80d01abd90fec3b93589fe5a07c257e4f2c1425dee"
+    },
+    {
+      "path": "production/batch-002/P481-APPENDIX-B.json",
+      "bytes": 82048,
+      "sha256": "a4a077ddef2f91cfc4371cd9744eea6b640ef5b3f7c423f83cdd5f3e07dc48c4"
+    },
+    {
+      "path": "production/batch-002/P503-ANALYZE.json",
+      "bytes": 4477,
+      "sha256": "b21b89cfe00a92d494b0395e6a172260a20d909c0452bf1202b2505255860515"
+    },
+    {
+      "path": "production/batch-002/batch_plan.json",
+      "bytes": 3911,
+      "sha256": "b23dd24aaefdfb0ace9ce648d9aaabd8644e8fdc576709d638cc95640736bd3f"
+    },
+    {
+      "path": "production/memory/accepted.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "production/memory/provisional.json",
+      "bytes": 5882,
+      "sha256": "460378006c57d79f31c61eda544b6d732b1fc60d9ef001dacde490a6187eebd2"
+    },
+    {
+      "path": "production/terminology_overlay.json",
+      "bytes": 7013,
+      "sha256": "7d2d30d07261aa76d263be31e08582136d50676e92d1a73bfab8eedfc8fce1ca"
+    }
+  ]
+}

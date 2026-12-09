@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "derived": true,
+  "entries": [
+    {
+      "id": "RSK-0001",
+      "record_type": "risk",
+      "title": "Pérdida de disponibilidad del directorio de ejecución",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "project_management",
+        "continuity"
+      ],
+      "relations": [
+        {
+          "type": "related_to",
+          "target": "LL-0001",
+          "version": "0.1.0"
+        },
+        {
+          "type": "related_to",
+          "target": "LL-0008",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "RSK-0001.md",
+      "sha256": "0e878e78952a358c5ae92606e1954e6d9577fd8fed0a5fdf7a41843a522a4604"
+    },
+    {
+      "id": "RSK-0002",
+      "record_type": "risk",
+      "title": "Investigación de herramientas sin contribución funcional demostrada",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "project_management",
+        "continuity"
+      ],
+      "relations": [
+        {
+          "type": "related_to",
+          "target": "LL-0004",
+          "version": "0.1.0"
+        },
+        {
+          "type": "related_to",
+          "target": "LL-0006",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "RSK-0002.md",
+      "sha256": "db9d49ec43860136f95fb20270077c3ba2e59f0aad364b89798c285aedc4b7a9"
+    }
+  ]
+}

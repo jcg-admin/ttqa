@@ -1,0 +1,19 @@
+# GM-06 — Propuesta de transición y cierre de WP06
+
+Versión 0.1.0. No autoriza cierre ni transferencia. Autoridades: plan base §13.4, `docs/engineering/linguistic_capabilities_plan.md`, `wp06_execution_plan.md`, instrucción WP06-07 §24 preservada y matriz `evidence/engineering/wp06_07/thesaurus/activity_matrix.json`. La matriz de 26 IDs operativos es una reconstrucción desde contexto y su propia nota niega conciliación definitiva; no equivale a los 15 A + 11 L originales.
+
+## Secuencia propuesta
+
+1. Conciliar cada población de IDs con sus autoridades, criterios, evidencia y disposición. Recuperar fuente original de la lista operativa de 26 si existe; de lo contrario informar brecha CC02 y solicitar decisión específica, sin inventar equivalencias.
+2. Resolver brechas obligatorias B01–B05: consumidores y casos funcionales, separadores variables conservando localizadores, morfología (incluidas ausencias de generación útil), A12 reconstrucción y A13 tesauro con comparación funcional cuando corresponda; excluir solo con disposición compatible y autorizada. No forzar sinónimos, eliminación de guiones ni integración acústica.
+3. Ejecutar pruebas de integración, aislamiento focalizado, igualdad completa de las 78 alertas históricas, regresión acumulada real (351 es proyección anterior), conciliación E10, dependencias R01, licencias y catálogo. Demostrar que fuentes/PT05/candidatos/PC03/memoria permanecen intactos.
+4. Evaluar CC01–CC23 conjuntamente; resolver brechas obligatorias antes de publicar WP06-07 final y verificar desde extracción independiente. No considerar este expediente de gestión cierre.
+5. Ejecutar L11 de consolidación WP06 solo después del cierre válido de WP06-07: fichas, evidencia, estado, manifiesto, recuperación y publicación final. Después continuar conforme al plan autorizado.
+
+## Transferencias a evaluar en CR-0001 (no aprobadas)
+
+WP07: clasificación y ejecución general de pruebas históricas/E10 que no bloqueen contratos de WP06, incluidos 387 hallazgos históricos únicamente si corresponde a su autoridad. WP08: migración de datos BABOK y aislamiento de conocimiento de proyecto; WP09: organización de recursos y documentación sin diferir licencias necesarias de WP06; WP10: coordinación y contexto de agentes; WP11: demostración multiproyecto y promoción definitiva. Estas responsabilidades ya previstas no eliminan CC10 ni CC11. Los intentos P111/P503 sin identidad conciliada deben conservarse y recuperarse si existe fuente; no aprobarlos por reorganización. Si una transferencia modifica un CC o alcance obligatorio, requiere autorización específica del usuario y evidencia alternativa antes de cerrar.
+
+## Control
+
+Las matrices anexas separan WP06-A, WP06-L, WP06-07 operativo y CC. `verified` y `verified_limited` se conservan como estados reportados, no se convierten silenciosamente a `completed`. Todo resultado reportado mantiene el alcance de su evidencia. WP06-07 y WP06 siguen abiertos.

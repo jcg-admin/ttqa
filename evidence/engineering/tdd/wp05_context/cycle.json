@@ -1,0 +1,131 @@
+{
+  "requirement_id": "wp05_context",
+  "red_reason": "Missing initial context and terminology contracts",
+  "environment": "Python 3.13.5",
+  "review": "Recovered RED/GREEN; final shared regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/recovery.py.txt",
+        "bytes": 610,
+        "sha256": "282c6292b23e1e789a58911710b0613a7b4cded7e10e12215089d156810b99b9"
+      },
+      "test": {
+        "path": "red/test_context_contracts.py.txt",
+        "bytes": 4774,
+        "sha256": "3f0c4c029b3b5ffe6532ca2487266334d65864e9fd1de6652d92bcd4b0330487"
+      },
+      "inputs": [
+        {
+          "path": "red/recovery.py.txt",
+          "bytes": 610,
+          "sha256": "282c6292b23e1e789a58911710b0613a7b4cded7e10e12215089d156810b99b9"
+        },
+        {
+          "path": "red/structures.py.txt",
+          "bytes": 389,
+          "sha256": "401bba0bde524fea954185ec063a97b83297a37f3688536f70312869d5f1323b"
+        },
+        {
+          "path": "red/terminology.py.txt",
+          "bytes": 276,
+          "sha256": "aa40b4f4d555bb09d2c51080444c7902ae2178c7ffbb6eea376340f7bf701595"
+        },
+        {
+          "path": "red/test_context_contracts.py.txt",
+          "bytes": 4774,
+          "sha256": "3f0c4c029b3b5ffe6532ca2487266334d65864e9fd1de6652d92bcd4b0330487"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 7953,
+        "sha256": "eaefd56a96c82a21d4655810da8c49a5316670e2e3457d1d299df7b1650cd9c8"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/recovery.py.txt",
+        "bytes": 5482,
+        "sha256": "54b438fc5b7b2019c6184031d43de1f818ebb606ae0ac1a68922ef7981c2b03b"
+      },
+      "test": {
+        "path": "green/test_context_contracts.py.txt",
+        "bytes": 4774,
+        "sha256": "3f0c4c029b3b5ffe6532ca2487266334d65864e9fd1de6652d92bcd4b0330487"
+      },
+      "inputs": [
+        {
+          "path": "green/recovery.py.txt",
+          "bytes": 5482,
+          "sha256": "54b438fc5b7b2019c6184031d43de1f818ebb606ae0ac1a68922ef7981c2b03b"
+        },
+        {
+          "path": "green/structures.py.txt",
+          "bytes": 1253,
+          "sha256": "e09a159abdf48090004daa10dae8f8fa04cf1261558f1abe30a4f1c1102760ef"
+        },
+        {
+          "path": "green/terminology.py.txt",
+          "bytes": 1099,
+          "sha256": "42e1beffbea949ea67be4c1cf4974c96d33f369343ed50235b079c04a6c4f588"
+        },
+        {
+          "path": "green/test_context_contracts.py.txt",
+          "bytes": 4774,
+          "sha256": "3f0c4c029b3b5ffe6532ca2487266334d65864e9fd1de6652d92bcd4b0330487"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "e25f3d37a67feb44eeeeaf37e25bb32a2c6c3e5b3c5ed835dc98af3290058180"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/recovery.py.txt",
+        "bytes": 8706,
+        "sha256": "6bd7afebff3b0d359f4cc1e2c41408036429b4ab333c3f1222947bef5f157337"
+      },
+      "test": {
+        "path": "refactor/test_context_contracts.py.txt",
+        "bytes": 4774,
+        "sha256": "3f0c4c029b3b5ffe6532ca2487266334d65864e9fd1de6652d92bcd4b0330487"
+      },
+      "inputs": [
+        {
+          "path": "refactor/recovery.py.txt",
+          "bytes": 8706,
+          "sha256": "6bd7afebff3b0d359f4cc1e2c41408036429b4ab333c3f1222947bef5f157337"
+        },
+        {
+          "path": "refactor/retrieval.py.txt",
+          "bytes": 1561,
+          "sha256": "1cdafbb3f2158b807075bb933572560df715d712bbed55bcb84f9bb78b5335ae"
+        },
+        {
+          "path": "refactor/structures.py.txt",
+          "bytes": 1253,
+          "sha256": "e09a159abdf48090004daa10dae8f8fa04cf1261558f1abe30a4f1c1102760ef"
+        },
+        {
+          "path": "refactor/test_context_contracts.py.txt",
+          "bytes": 4774,
+          "sha256": "3f0c4c029b3b5ffe6532ca2487266334d65864e9fd1de6652d92bcd4b0330487"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor.log",
+        "bytes": 692,
+        "sha256": "41e2a44eed8f4c68679fc55dbc08edf4d355d3634c17da97db4dea756475bc6d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scripts/inventory_pdf.py": [],
+  "scripts/recover_context.py": [],
+  "scripts/linguistic_review.py": [],
+  "src/linguistics/functional_review.py": [],
+  "src/linguistics/hunspell.py": [],
+  "tests/linguistics/test_flow_integration.py": [],
+  "src/evaluation/intake.py": [],
+  "scripts/evaluation_exchange.py": [],
+  "tests/evaluation/test_linguistic_receipt.py": []
+}

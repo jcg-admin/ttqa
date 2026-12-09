@@ -1,0 +1,6 @@
+"""Auditoría ortográfica sin modificación del texto."""
+
+
+def audit_text(text, terms, checker):
+    """Devuelve los registros de palabras y exclusiones."""
+    return {'tokens': [], 'exclusions': []}

@@ -1,0 +1,9 @@
+{
+  "status": "in_progress",
+  "parent_sha256": "b6788466340d6b5b1486b1cf1107856d98d73de199038935bca11a0f3cb5669c",
+  "unit": "optional_confusable_alert_contract",
+  "tests": 2,
+  "related_regression": 59,
+  "tdd": "evidence/engineering/tdd/wp06_confusables/cycle.json",
+  "next": "Native ICU and audit_files integration"
+}

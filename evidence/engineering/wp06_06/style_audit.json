@@ -1,0 +1,7 @@
+{
+  "tools/research/ipa_arpabet.py": [],
+  "tools/research/qualify_pocketsphinx.py": [],
+  "tools/research/replay_pocketsphinx_mapping.py": [],
+  "tests/research/test_ipa_arpabet.py": [],
+  "tools/maintenance/finalize_wp06_06.py": []
+}

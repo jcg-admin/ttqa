@@ -1,0 +1,137 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+________________________ EvaluationContracts.test_batch ________________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_batch>
+
+    def test_batch(self):
+        """Valida cuatro unidades sin promover traducciones."""
+        result = validate_batch(self.folder, json.dumps(self.batch).encode(),
+                                self.anchor, synthetic=True)
+>       self.assertEqual(result['units'], 4)
+                         ^^^^^^^^^^^^^^^
+E       KeyError: 'units'
+
+tests/evaluation/test_evaluation_contracts.py:95: KeyError
+________________ EvaluationContracts.test_batch_duplicate_json _________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_batch_duplicate_json>
+
+    def test_batch_duplicate_json(self):
+        """Rechaza claves ambiguas antes de interpretar resultados."""
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:100: AssertionError
+_________________ EvaluationContracts.test_batch_wrong_source __________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_batch_wrong_source>
+
+    def test_batch_wrong_source(self):
+        """Rechaza identidades de otra fuente."""
+        value = copy.deepcopy(self.batch)
+        value['units'][0]['source_sha256'] = '0' * 64
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:108: AssertionError
+_______________________ EvaluationContracts.test_export ________________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_export>
+
+    def test_export(self):
+        """Exporta exactamente los miembros históricos."""
+        output = self.folder.parent / 'export.zip'
+        count = export_contract(ROOT, CONTRACT / 'manifest.json',
+                                self.mapping, output, self.anchor)
+>       self.assertEqual(count, 13)
+E       AssertionError: 0 != 13
+
+tests/evaluation/test_evaluation_contracts.py:76: AssertionError
+____________________ EvaluationContracts.test_export_unsafe ____________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_export_unsafe>
+
+    def test_export_unsafe(self):
+        """Rechaza una ruta externa antes de producir salida."""
+        mapping = dict(self.mapping)
+        mapping['assignment.md'] = '../outside'
+        output = self.folder.parent / 'unsafe.zip'
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:86: AssertionError
+______________________ EvaluationContracts.test_identity _______________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_identity>
+
+    def test_identity(self):
+        """Vincula el manifiesto a una huella externa."""
+>       self.assertEqual(exchange_identity(self.folder, self.anchor)
+                         ['manifest_sha256'], self.anchor)
+E       KeyError: 'manifest_sha256'
+
+tests/evaluation/test_evaluation_contracts.py:63: KeyError
+_________________________ EvaluationContracts.test_p24 _________________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_p24>
+
+    def test_p24(self):
+        """Reproduce la recepción histórica sin certificar su semántica."""
+        result = validate_p24(P24, self.p24_result, self.p24_anchor,
+                              mode='separate_ai_evaluation')
+>       self.assertEqual(result['case_count'], 17)
+                         ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'case_count'
+
+tests/evaluation/test_evaluation_contracts.py:116: KeyError
+__________________ EvaluationContracts.test_p24_wrong_anchor ___________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_p24_wrong_anchor>
+
+    def test_p24_wrong_anchor(self):
+        """Rechaza un registro no autorizado."""
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:123: AssertionError
+_________________ EvaluationContracts.test_p24_wrong_revision __________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_p24_wrong_revision>
+
+    def test_p24_wrong_revision(self):
+        """Rechaza una revisión incompatible."""
+        value = json.loads(self.p24_result)
+        value['identity']['pt03_revision'] = 'other'
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:131: AssertionError
+____________________ EvaluationContracts.test_wrong_anchor _____________________
+
+self = <test_evaluation_contracts.EvaluationContracts testMethod=test_wrong_anchor>
+
+    def test_wrong_anchor(self):
+        """Rechaza un manifiesto de otro expediente."""
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_evaluation_contracts.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_batch - KeyError: 'units'
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_batch_duplicate_json - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_batch_wrong_source - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_export - AssertionError: 0 != 13
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_export_unsafe - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_identity - KeyError: 'manifest_sha256'
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_p24 - KeyError: 'case_count'
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_p24_wrong_anchor - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_p24_wrong_revision - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_evaluation_contracts.py::EvaluationContracts::test_wrong_anchor - AssertionError: ValueError not raised
+10 failed in 0.11s

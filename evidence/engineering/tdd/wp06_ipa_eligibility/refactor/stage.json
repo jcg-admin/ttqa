@@ -1,0 +1,25 @@
+{
+  "stage": "refactor",
+  "exit_code": 0,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/research/test_ipa_arpabet.py",
+  "source": {
+    "path": "refactor/source.py.txt",
+    "sha256": "6622dde6089517c1f2ea70ba763feae99c5494af5d612b7af41b339c4fd51a8e",
+    "bytes": 1550
+  },
+  "test": {
+    "path": "refactor/test.py.txt",
+    "sha256": "b7ee254437ccbbd933fe41d5539763a678bc3b1fccf28e85bf22825e9bc1bc6e",
+    "bytes": 840
+  },
+  "log": {
+    "path": "refactor/log.txt",
+    "sha256": "45abebc3866c7aaabc61d13e6cb2a483a865d3aaa6de60480622f0f782e9cac2",
+    "bytes": 98
+  },
+  "inputs": {
+    "path": "refactor/inputs.sha256",
+    "sha256": "40128c4b7d56d40bfab784a4be89c7e9a7cec51a0703471fba551081a11d6af5",
+    "bytes": 158
+  }
+}

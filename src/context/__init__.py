@@ -1,0 +1,1 @@
+"""Mecanismos reutilizables de context."""

@@ -1,0 +1,126 @@
+{
+  "revision": "0.3.0",
+  "state": "operational_for_trial_not_final_approval",
+  "formal_names": "retain English",
+  "ordinary_usage": "translate es-MX",
+  "core_concept_labels": [
+    "Change",
+    "Need",
+    "Solution",
+    "Stakeholder",
+    "Value",
+    "Context"
+  ],
+  "plural_labels": [
+    "Changes",
+    "Needs",
+    "Solutions",
+    "Stakeholders",
+    "Contexts",
+    "Value"
+  ],
+  "rule": "Los rótulos y nombres formales se conservan; en prosa se distingue el concepto formal del uso común. No se modifica PT05 histórico.",
+  "examples": {
+    "change strategy": "estrategia de cambio",
+    "Business Analysis": "Business Analysis",
+    "stakeholder": "stakeholder",
+    "Strategy Analysis": "Strategy Analysis"
+  },
+  "authority_counts": {
+    "knowledge_area": 6,
+    "task": 30,
+    "technique": 50,
+    "perspective": 5
+  },
+  "core_concepts": [
+    {
+      "concept": "Change",
+      "plural_label": "Changes",
+      "ordinary_es_mx": "cambio",
+      "formal_treatment": "retain English label when designating BACCM concept",
+      "source_pages": [
+        22,
+        23,
+        24,
+        111
+      ]
+    },
+    {
+      "concept": "Need",
+      "plural_label": "Needs",
+      "ordinary_es_mx": "necesidad",
+      "formal_treatment": "retain English label when designating BACCM concept",
+      "source_pages": [
+        22,
+        23,
+        24,
+        111
+      ]
+    },
+    {
+      "concept": "Solution",
+      "plural_label": "Solutions",
+      "ordinary_es_mx": "solución",
+      "formal_treatment": "retain English label when designating BACCM concept",
+      "source_pages": [
+        22,
+        23,
+        24,
+        111
+      ]
+    },
+    {
+      "concept": "Stakeholder",
+      "plural_label": "Stakeholders",
+      "ordinary_es_mx": "stakeholder",
+      "formal_treatment": "retain English label when designating BACCM concept",
+      "source_pages": [
+        22,
+        23,
+        24,
+        111
+      ]
+    },
+    {
+      "concept": "Value",
+      "plural_label": "Value",
+      "ordinary_es_mx": "valor",
+      "formal_treatment": "retain English label when designating BACCM concept",
+      "source_pages": [
+        22,
+        23,
+        24,
+        111
+      ]
+    },
+    {
+      "concept": "Context",
+      "plural_label": "Contexts",
+      "ordinary_es_mx": "contexto",
+      "formal_treatment": "retain English label when designating BACCM concept",
+      "source_pages": [
+        22,
+        23,
+        24,
+        111
+      ]
+    }
+  ],
+  "precedence": [
+    "Marca, sigla e identificador: preservar exactamente.",
+    "Nombre formal registrado de área, tarea, técnica o perspectiva: conservar en inglés, incluso en índices y referencias.",
+    "Rótulos de conceptos BACCM: conservar inglés.",
+    "Uso común de una palabra polisémica: traducir al español de México si no cambia su significado.",
+    "Las denominaciones de secciones genéricas (Propósito, Descripción, Entradas, etc.) se traducen de forma consistente.",
+    "Casos ambiguos: registrar decisión contextual antes de aceptar la unidad."
+  ],
+  "historical_pt05": "unchanged",
+  "ambiguities": [
+    {
+      "term": "enterprise",
+      "source_block": "P455-B014",
+      "contrast": "organization (P458-B022)",
+      "rule": "En prosa, no reducir enterprise a una entidad comercial. Conservar el nombre formal en definiciones del glosario; reevaluar usos donde empresa pueda restringir el alcance."
+    }
+  ]
+}

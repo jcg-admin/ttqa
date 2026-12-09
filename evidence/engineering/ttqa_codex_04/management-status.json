@@ -1,0 +1,68 @@
+{
+  "instruction": "TTQA-CODEX-04",
+  "active_tree": "/workspace/ttqa",
+  "reference": "checkpoint-0014",
+  "parent_archive_sha256": "0adae945bac5998954821c3a1ae9bf88ca793ebcb8eaf17f132a40c78d6d0294",
+  "dispositions": {
+    "candidato_local_revision_humana_pendiente": 484,
+    "solo_local_sin_divulgacion": 2638
+  },
+  "changed_cp14_paths": [
+    {
+      "path": ".agents/README.md",
+      "cp14_sha256": "ec563ef34e39047d49c3d4512294d50111ac02cad4689b11c10178cce5561b1c",
+      "active_sha256": "7da76da249d694859d01e3200cd6006626e00297ec5303fdafefcdbb6dfb1d16"
+    },
+    {
+      "path": ".agents/context/common.md",
+      "cp14_sha256": "93d8fa565c1f3803121bbe3ccd1aec3fa48fba97c374eb2a13f9de20c23dacf8",
+      "active_sha256": "580e9f99c6fb46f8871508d11fdc66cc19fc170bb4c3cded73f913fbbbc78521"
+    },
+    {
+      "path": "docs/instruction_130_crosswalk.md",
+      "cp14_sha256": "47e9a5149f0916ca5a5577be3ca10ebd32149949aa9d430969c27f4b44fae6db",
+      "active_sha256": "68c6e0d9f327ab3f0eac06e105a3208ca2f2bcf8aa4e5c85518178dd1ce5f3b1"
+    },
+    {
+      "path": "docs/project_management/models/continuous_execution.md",
+      "cp14_sha256": "da046731709d33644ab6b445fca99b4ad08049ae61d1cb23de65c7269804a978",
+      "active_sha256": "8a40e5bcc6de9f745e015906b982280e8ef4911c84ac5588e61fc0b5773a2d2c"
+    },
+    {
+      "path": "docs/project_management/plans/wp06_closure_controls.csv",
+      "cp14_sha256": "82ad8aba2fb7fca6a45ccee97725a0b59ff4220cb9f1b94fc74d7a2633cc8349",
+      "active_sha256": "6219c1b98f49205873614cf6d812ab8395beda01f1ab36d99b0f3a3700afb499"
+    },
+    {
+      "path": "tests/research/test_pocketsphinx_model.py",
+      "cp14_sha256": "b0d109c349bbf3f0edefdfca7492f12a0000ae554663f0a14e9c06b055e48ae3",
+      "active_sha256": "b7bbdb349091f4c4e8aceb8ec91543ccec85bb5e4ef059332f87ef11582b5005"
+    },
+    {
+      "path": "tools/research/pocketsphinx_model.py",
+      "cp14_sha256": "402761cbbf429a5afdc68f24b7b07aa982e5cab162ee6b040a3b76886a914708",
+      "active_sha256": "09ebef0c8e8e1c69a66654d4ef58366178504c25ecdca4257a80c5e94898ee84"
+    }
+  ],
+  "pytest": {
+    "existing_passed": 406,
+    "new_passed": 13,
+    "subtests_passed": 6,
+    "warning": 1,
+    "exit": 0
+  },
+  "structured_historical_alerts": 78,
+  "pc03_open": 9,
+  "accepted_memory": 0,
+  "cc12": "satisfied_scoped",
+  "wp06_07": "in_progress",
+  "wp07": "not_started",
+  "decisions_pending": [
+    "D01–D05",
+    "CR-0001",
+    "plan 1.1.0",
+    "autoridad sustitutiva"
+  ],
+  "publication": "not_authorized",
+  "commit": "proposed_only"
+}

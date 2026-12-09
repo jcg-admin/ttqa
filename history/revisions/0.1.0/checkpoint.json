@@ -1,0 +1,26 @@
+{
+  "revision": "0.1.0",
+  "parent_ttqa": "1.4.0",
+  "source_sha256": "7869776a48c8b53a0a2d51e17036d6f7dc55a5a92ac924e4195904b4a82ee00b",
+  "state": "qualification_partial_with_production_batch_prepared",
+  "pc03": {
+    "P12-SEC12": "open",
+    "P24-DEF": "open",
+    "P452-BA": "open",
+    "P452-ANALYST": "open",
+    "P111-TABLE": "open",
+    "P503-ANALYZE": "open",
+    "P24-FIGURE": "open",
+    "P480-APPENDIX-B": "open",
+    "P481-APPENDIX-B": "open"
+  },
+  "next_actions": [
+    "Locate and qualify es-MX dictionary or documented substitute without treating general es as regional validation.",
+    "Review directional evidence and reconcile P24-DEF term policy; compare existing candidate against current A19.",
+    "Execute A19–A27 on batch-001; preserve each candidate, result, correction and acceptance decision.",
+    "Qualify other five pilot units and expand full document unit census before scaling production."
+  ],
+  "batch": "production/batch-001/batch_plan.json",
+  "evidence": "evidence/qualification_summary.json",
+  "manifest": "manifest.json"
+}

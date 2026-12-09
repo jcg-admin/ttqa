@@ -1,0 +1,51 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_script_observations_are_optional_and_local ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_script_observations_are_o0')
+
+    def test_script_observations_are_optional_and_local(tmp_path):
+        """Distingue mezclas de escritura sin decidir si son errores."""
+        text = '😀 casa abЖcd Ελληνικά μm e\u0301'
+        raw = json.dumps({'target': text}, ensure_ascii=False).encode()
+        (tmp_path / 'candidate.json').write_bytes(raw)
+        policy = {'policy': 'project-a', 'terms': [], 'files': [
+            {'path': 'candidate.json', 'sha256': digest(raw)}],
+            'unicode_script_checks': True}
+        checker = Mock()
+        checker.spell.return_value = True
+        identity = read_json(NATIVE)['libraries']
+        result = audit_files(tmp_path, policy, checker, icu_identity=identity,
+                             output=tmp_path / 'audit-a.json')
+        assert result == read_json(tmp_path / 'audit-a.json')
+        field = result['files'][0]['fields'][0]
+        assert field['unicode_alerts'] == []
+        expected = []
+        for word, scripts in [('abЖcd', ['Cyrillic', 'Latin']),
+                              ('μm', ['Greek', 'Latin'])]:
+            start = text.index(word)
+            expected.append({'word': word, 'start': start,
+                             'end': start + len(word), 'scripts': scripts,
+                             'kind': 'mixed_primary_scripts'})
+>       assert field['script_alerts'] == expected
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'script_alerts'
+
+tests/linguistics/test_script_observations.py:40: KeyError
+___________________ test_script_checks_require_qualified_icu ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_script_checks_require_qua0')
+
+    def test_script_checks_require_qualified_icu(tmp_path):
+        """No oculta la ausencia de la dependencia solicitada."""
+        policy = {'policy': 'test', 'files': [], 'terms': [],
+                  'unicode_script_checks': True}
+>       with pytest.raises(ValueError, match='Script checks require ICU'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/linguistics/test_script_observations.py:53: Failed
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_script_observations.py::test_script_observations_are_optional_and_local - KeyError: 'script_alerts'
+FAILED tests/linguistics/test_script_observations.py::test_script_checks_require_qualified_icu - Failed: DID NOT RAISE <class 'ValueError'>
+2 failed in 0.11s

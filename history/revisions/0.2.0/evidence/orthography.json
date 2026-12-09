@@ -1,0 +1,17 @@
+{
+  "dictionary_paths": [
+    "/usr/share/hunspell/en_US.aff",
+    "/usr/share/hunspell/en_US.dic"
+  ],
+  "es_MX_pair_found": false,
+  "babel_locale": "es_MX",
+  "pyphen_fallback": "es",
+  "hyphenation": {
+    "documentación": "do-cu-men-ta-ción",
+    "solución": "so-lu-ción",
+    "México": "Mé-xi-co",
+    "recomendación": "re-co-men-da-ción"
+  },
+  "status": "regional_spellcheck_not_qualified",
+  "reason": "Babel y Pyphen no son correctores ortográficos; no se descargó diccionario externo."
+}

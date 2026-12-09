@@ -1,0 +1,30 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_spell_warning_is_recognized _______________________
+
+handle = (<src.linguistics.hunspell.Hunspell object at 0x7f963e2a5220>, <MagicMock id='140283264018352'>)
+
+    def test_spell_warning_is_recognized(handle):
+        """Conserva el código de reconocimiento con advertencia."""
+        native, library = handle
+        library.Hunspell_spell.return_value = 2
+>       assert native.spell('casa') is True
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/linguistics/test_native_response.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <src.linguistics.hunspell.Hunspell object at 0x7f963e2a5220>
+word = 'casa'
+
+    def spell(self, word):
+        """Comprueba reconocimiento léxico, no corrección contextual."""
+        code = self.lib.Hunspell_spell(self.handle, self._encode(word))
+        if code not in (0, 1):
+>           raise RuntimeError(f"spell: unexpected code {code}")
+E           RuntimeError: spell: unexpected code 2
+
+src/linguistics/hunspell.py:84: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_native_response.py::test_spell_warning_is_recognized - RuntimeError: spell: unexpected code 2
+1 failed, 4 passed in 0.13s

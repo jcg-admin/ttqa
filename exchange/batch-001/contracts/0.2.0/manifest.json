@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "P12-SEC12-candidate.json",
+      "sha256": "d925afa38d396cafb32f627156206b1edbbc20df6b789ac8dd7961572d95e0f3",
+      "bytes": 2430
+    },
+    {
+      "path": "P12-SEC12-context.json",
+      "sha256": "987979c8979d9e6d6298ef724b6c2267b32c23bf25f744c7d63521b425420113",
+      "bytes": 9758
+    },
+    {
+      "path": "P24-DEF-candidate.json",
+      "sha256": "8a7eecae24ed6ad58905c7686019eee2d068c4c0613482b4870747b3c08ed49b",
+      "bytes": 940
+    },
+    {
+      "path": "P24-DEF-context.json",
+      "sha256": "e3ff0a98c74e63520034c552de9389632c48b02cb3dc4deaa922c5105aa8bcee",
+      "bytes": 6867
+    },
+    {
+      "path": "P452-ANALYST-candidate.json",
+      "sha256": "a1f1c8e30ca87a12ef5765d64417ba7d8b4b9ecf8e52b94f751bdb9df87ed0ac",
+      "bytes": 1105
+    },
+    {
+      "path": "P452-ANALYST-context.json",
+      "sha256": "ec0f3e6edad0842927c26cb22fe161cfca4770559420fbb10c45d901a80909a5",
+      "bytes": 5039
+    },
+    {
+      "path": "P452-BA-candidate.json",
+      "sha256": "2a22c16193c7da367985aedbdb62744d6a8ad7c668ba41dcb4287a126c379410",
+      "bytes": 742
+    },
+    {
+      "path": "P452-BA-context.json",
+      "sha256": "73a956b47d9310e9ea0c4601983ef82e4c03222b30581c27e45f8cbfff0e9e82",
+      "bytes": 6203
+    },
+    {
+      "path": "assignment.md",
+      "sha256": "5d28cbf368cc9dd57a8a235b3526517ad1c3703a9a4735abffebce82e00ea376",
+      "bytes": 607
+    },
+    {
+      "path": "terminology_overlay.json",
+      "sha256": "7d2d30d07261aa76d263be31e08582136d50676e92d1a73bfab8eedfc8fce1ca",
+      "bytes": 7013
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+"""Consolida la población observada de utilidades de WP04."""
+
+
+def merge_catalog(previous, records, controls):
+    """Conserva la población y agrega el estado de la ejecución."""
+    return previous

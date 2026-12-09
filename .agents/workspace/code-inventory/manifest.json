@@ -1,0 +1,28 @@
+{
+  "task_id": "code-inventory",
+  "status": "completed_limited",
+  "input_sha256": "ca0a909194948e2855f65b6b56e61ee69658cf1238172d84b3bdfc748fde1540",
+  "references": [
+    {
+      "path": "evidence/engineering/code_inventory/summary.json",
+      "bytes": 3973,
+      "sha256": "1bd16ac0756ab18f2ab285f677ad5d545e486c6937eaf2b4837d28da8380529d"
+    },
+    {
+      "path": "evidence/engineering/code_inventory/disposition.json",
+      "bytes": 84862,
+      "sha256": "416dea506c2a8ab820e822e2a8d743906db0b79ecb99a70f07d4489b13f388c9"
+    },
+    {
+      "path": "evidence/engineering/code_inventory/symbol_disposition.json",
+      "bytes": 235502,
+      "sha256": "1cfb61189d839e85c6e260c78576aa7ef22ce407d18ca240c318ed1eb8cbc81e"
+    },
+    {
+      "path": "evidence/engineering/tdd/manifest.json",
+      "bytes": 9788,
+      "sha256": "f48753b6b90540e95c9f6202cbb99d6e73659172e9b6dde41594bab9b0219e2d"
+    }
+  ],
+  "recovery": "recovery.json"
+}

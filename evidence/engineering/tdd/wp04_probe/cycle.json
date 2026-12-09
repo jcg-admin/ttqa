@@ -1,0 +1,67 @@
+{
+  "requirement_id": "wp04_probe",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0] | Linux-6.18.64-x86_64-with-glibc2.41",
+  "red_reason": "Missing behavior in initial stubs",
+  "review": "same_session_mechanical_and_log_review",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red_source.py.txt",
+        "sha256": "372ffaa7860b48a8d3aef5ce5dde770f9987e86798f6e3bf628585fc9213f978",
+        "bytes": 585
+      },
+      "test": {
+        "path": "red_test.py.txt",
+        "sha256": "ff835e29df84bc3d9829c714f0e224eca06a61b465822db1a2f660269712d509",
+        "bytes": 3562
+      },
+      "log": {
+        "path": "red.log",
+        "sha256": "bc44b0d2738f6c57ad542a6a923d3db2ab74dbdf2b54051fbafec79c1ae72e14",
+        "bytes": 5167
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green_source.py.txt",
+        "sha256": "7314b6335a5ca6dbba8a456688b5e0c3b3b0c80ae4449f78e3348ce0d1f7d14a",
+        "bytes": 2403
+      },
+      "test": {
+        "path": "green_test.py.txt",
+        "sha256": "ff835e29df84bc3d9829c714f0e224eca06a61b465822db1a2f660269712d509",
+        "bytes": 3562
+      },
+      "log": {
+        "path": "green.log",
+        "sha256": "ce476fb1da10a201091e58c8a6b24e7fdfe720ff5aa54273f3f5f0b6445e3592",
+        "bytes": 1109
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor_source.py.txt",
+        "sha256": "7314b6335a5ca6dbba8a456688b5e0c3b3b0c80ae4449f78e3348ce0d1f7d14a",
+        "bytes": 2403
+      },
+      "test": {
+        "path": "refactor_test.py.txt",
+        "sha256": "ff835e29df84bc3d9829c714f0e224eca06a61b465822db1a2f660269712d509",
+        "bytes": 3562
+      },
+      "log": {
+        "path": "refactor.log",
+        "sha256": "caa6c78a3bfb70e8ffd6eaa035367067847efe50e03469b660ce1cfd03cc260c",
+        "bytes": 2256
+      }
+    }
+  ],
+  "refactor_disposition": "Final snapshot and regression; no extra refactor required. Census source includes separately tested replay correction.",
+  "limitations": "Local pre-execution hashes, no independent timestamp. RED includes missing-result errors in initial stubs."
+}

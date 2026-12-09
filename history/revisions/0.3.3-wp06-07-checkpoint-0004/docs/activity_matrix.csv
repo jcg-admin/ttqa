@@ -1,0 +1,37 @@
+activity_id,canonical_activity,mechanisms,execution_class,qualification_scope,wp06_07_checkpoint_0004
+A01,Identificar la necesidad de traducción,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A02,Identificar y preservar el material original,SHA-256,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A03,Establecer especificaciones de traducción,IA + JSON Schema,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A04,Determinar la modalidad y viabilidad inicial,IA + censo,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A05,Caracterizar el documento,PyMuPDF + pypdf,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A06,Elaborar el inventario documental,PyMuPDF + Python,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A07,Recuperar la estructura lógica,PyMuPDF + ICU + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,BreakIterator: caracterización provisional
+A08,Clasificar elementos documentales,Python + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A09,Preparar la representación de trabajo,Unicode + PyMuPDF,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Normalización conservada; Unicode 15.1/16.0
+A10,Verificar la preparación documental,SHA-256 + controles,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A11,Investigar el dominio y sus conceptos,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A12,Establecer recursos terminológicos iniciales,PT05 + RapidFuzz + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A13,Identificar dependencias y relaciones,A19 + Python,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A14,Definir unidades de trabajo,PT03 + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A15,Organizar el contexto,TF-IDF + A19,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A16,Planificar la producción,checkpoint + IA,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A17,Cualificar mecanismos de ejecución,pruebas + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A18,Realizar y evaluar un piloto,piloto + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A19,Preparar el contexto de cada unidad,A19 + TF-IDF,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A20,Producir o recuperar la traducción,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A21,Verificar invariantes y cobertura,Python + ICU,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Script y confusables opcionales; localizadores
+A22,Evaluar fidelidad semántica,IA bilingüe,ai_required,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A23,Evaluar terminología y calidad lingüística,Hunspell + RapidFuzz + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Hunspell; 78 alertas históricas idénticas; ICU Script/SpoofChecker
+A24,Diagnosticar los defectos,IA + controles,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A25,Realizar correcciones,IA,ai_required,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A26,Verificar las correcciones,IA + regresiones,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,311 pruebas; seis subpruebas; salida 0
+A27,Consolidar la unidad revisada,SHA-256 + criterios,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A28,Ensamblar unidades traducidas,Python,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A29,Reconciliar el contenido,IA + recuperación,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,StringSearch caracterizado; separadores variables pendientes
+A30,Reconstruir el documento,PyMuPDF + ReportLab + Pyphen,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,RLA-ES separación silábica pendiente; BreakIterator provisional
+A31,Validar la integridad documental,PyMuPDF + renderizado,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A32,Evaluar la calidad global,IA + pruebas,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A33,Determinar la aceptación,criterios + evidencia,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A34,Entregar el documento,PDF + manifiesto,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint
+A35,Consolidar y preservar el trabajo,ZIP + SHA-256,deterministic_controls_possible,Controls only; full activity acceptance depends on criteria and document evidence,Publicación incremental; sin cierre metodológico
+A36,Evaluar y mejorar el proceso,métricas + IA,hybrid,Controls only; full activity acceptance depends on criteria and document evidence,Sin cambio de aceptación en este checkpoint

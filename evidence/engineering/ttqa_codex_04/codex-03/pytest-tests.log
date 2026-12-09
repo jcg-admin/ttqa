@@ -1,0 +1,371 @@
+........................................................................ [ 17%]
+..................................................................... [ 34%]
+..................ss.................................................... [ 52%]
+..................................................................... [ 69%]
+........................................................................ [ 87%]
+........................................FF.FFFF.....                     [100%]
+=================================== FAILURES ===================================
+_________________________________ test_default _________________________________
+
+    def test_default():
+        """Resuelve el recurso instalado, no la copia histórica."""
+>       assert resolve_model(ROOT) == INSTALLED.resolve()
+               ^^^^^^^^^^^^^^^^^^^
+
+tests/research/test_pocketsphinx_model.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/workspace/scratch/ttqa-0014-kj5csf0g'), model = None
+
+    def resolve_model(root: Path, model: Path | None = None) -> Path:
+        """Valida los once recursos contra la identidad histórica anclada."""
+        inventory = root / INVENTORY
+        if not inventory.is_file():
+            raise ValueError(f'Missing model inventory: {inventory}')
+        data = inventory.read_bytes()
+        if digest(data) != INVENTORY_SHA:
+            raise ValueError('Model inventory identity mismatch')
+        base = (DEFAULT_MODEL if model is None else Path(model)).resolve()
+        if not base.is_dir():
+>           raise ValueError(f'Missing model directory: {base}')
+E           ValueError: Missing model directory: /usr/share/pocketsphinx/model/en-us
+
+tools/research/pocketsphinx_model.py:23: ValueError
+________________________________ test_explicit _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_explicit0')
+
+    def test_explicit(tmp_path):
+        """Permite seleccionar una instalación equivalente."""
+        model = tmp_path / 'model'
+>       shutil.copytree(INSTALLED, model)
+
+tests/research/test_pocketsphinx_model.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/usr/share/pocketsphinx/model/en-us')
+dst = PosixPath('/tmp/pytest-of-agent/pytest-0/test_explicit0/model')
+symlinks = False, ignore = None
+copy_function = <function copy2 at 0x7f19fc6acb80>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/pocketsphinx/model/en-us'
+
+/usr/lib/python3.13/shutil.py:591: FileNotFoundError
+_______________________ test_missing_member[en-us/mdef] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_missing_member_en_us_mdef0')
+name = 'en-us/mdef'
+
+    @pytest.mark.parametrize('name', ['en-us/mdef', 'en-us-phone.lm.bin'])
+    def test_missing_member(tmp_path, name):
+        """Verifica incluso los recursos no utilizados por el decodificador."""
+        model = tmp_path / 'model'
+>       shutil.copytree(INSTALLED, model)
+
+tests/research/test_pocketsphinx_model.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/usr/share/pocketsphinx/model/en-us')
+dst = PosixPath('/tmp/pytest-of-agent/pytest-0/test_missing_member_en_us_mdef0/model')
+symlinks = False, ignore = None
+copy_function = <function copy2 at 0x7f19fc6acb80>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/pocketsphinx/model/en-us'
+
+/usr/lib/python3.13/shutil.py:591: FileNotFoundError
+___________________ test_missing_member[en-us-phone.lm.bin] ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_missing_member_en_us_phon0')
+name = 'en-us-phone.lm.bin'
+
+    @pytest.mark.parametrize('name', ['en-us/mdef', 'en-us-phone.lm.bin'])
+    def test_missing_member(tmp_path, name):
+        """Verifica incluso los recursos no utilizados por el decodificador."""
+        model = tmp_path / 'model'
+>       shutil.copytree(INSTALLED, model)
+
+tests/research/test_pocketsphinx_model.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/usr/share/pocketsphinx/model/en-us')
+dst = PosixPath('/tmp/pytest-of-agent/pytest-0/test_missing_member_en_us_phon0/model')
+symlinks = False, ignore = None
+copy_function = <function copy2 at 0x7f19fc6acb80>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/pocketsphinx/model/en-us'
+
+/usr/lib/python3.13/shutil.py:591: FileNotFoundError
+__________________________ test_same_size_corruption ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_same_size_corruption0')
+
+    def test_same_size_corruption(tmp_path):
+        """Rechaza contenido modificado de igual tamaño."""
+        model = tmp_path / 'model'
+>       shutil.copytree(INSTALLED, model)
+
+tests/research/test_pocketsphinx_model.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/usr/share/pocketsphinx/model/en-us')
+dst = PosixPath('/tmp/pytest-of-agent/pytest-0/test_same_size_corruption0/model')
+symlinks = False, ignore = None
+copy_function = <function copy2 at 0x7f19fc6acb80>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/pocketsphinx/model/en-us'
+
+/usr/lib/python3.13/shutil.py:591: FileNotFoundError
+_________________________________ test_symlink _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_symlink0')
+
+    def test_symlink(tmp_path):
+        """Rechaza un miembro que apunta fuera del recurso."""
+        model = tmp_path / 'model'
+>       shutil.copytree(INSTALLED, model)
+
+tests/research/test_pocketsphinx_model.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/usr/share/pocketsphinx/model/en-us')
+dst = PosixPath('/tmp/pytest-of-agent/pytest-0/test_symlink0/model')
+symlinks = False, ignore = None
+copy_function = <function copy2 at 0x7f19fc6acb80>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed to by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/pocketsphinx/model/en-us'
+
+/usr/lib/python3.13/shutil.py:591: FileNotFoundError
+=============================== warnings summary ===============================
+tests/inspection/test_code_inventory.py::InventoryTests::test_unsafe_member_and_duplicate_are_reported
+  /usr/lib/python3.13/zipfile/__init__.py:1655: UserWarning: Duplicate name: 'same.py'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/research/test_pocketsphinx_model.py::test_default - ValueError: ...
+FAILED tests/research/test_pocketsphinx_model.py::test_explicit - FileNotFoun...
+FAILED tests/research/test_pocketsphinx_model.py::test_missing_member[en-us/mdef]
+FAILED tests/research/test_pocketsphinx_model.py::test_missing_member[en-us-phone.lm.bin]
+FAILED tests/research/test_pocketsphinx_model.py::test_same_size_corruption
+FAILED tests/research/test_pocketsphinx_model.py::test_symlink - FileNotFound...
+6 failed, 398 passed, 2 skipped, 1 warning, 6 subtests passed in 22.23s

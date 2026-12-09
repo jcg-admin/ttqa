@@ -1,0 +1,10 @@
+"""Punto de entrada para recuperar y continuar un checkpoint autorizado."""
+
+
+def main():
+    """Ejecuta una transición de continuidad."""
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

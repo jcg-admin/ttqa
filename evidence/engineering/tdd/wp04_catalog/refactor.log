@@ -1,0 +1,35 @@
+test_absence_not_qualification (test_catalog_update.CatalogUpdateTests.test_absence_not_qualification)
+Una herramienta no localizada conserva ese estado. ... ok
+test_duplicate_rejected (test_catalog_update.CatalogUpdateTests.test_duplicate_rejected)
+Rechaza identidades repetidas en la población observada. ... ok
+test_missing_historical_record_rejected (test_catalog_update.CatalogUpdateTests.test_missing_historical_record_rejected)
+Ninguna ficha anterior puede desaparecer silenciosamente. ... ok
+test_retains_history_and_uses_supplement (test_catalog_update.CatalogUpdateTests.test_retains_history_and_uses_supplement)
+El control nuevo no sustituye la evidencia previa. ... ok
+test_classification (test_tool_probe.ToolProbeTests.test_classification)
+Localización no equivale a cualificación. ... ok
+test_command_exit (test_tool_probe.ToolProbeTests.test_command_exit)
+Conserva el código de salida y los flujos. ... ok
+test_dictionary_count (test_tool_probe.ToolProbeTests.test_dictionary_count)
+Conserva cabecera y conteo sin interpretar formas flexionadas. ... ok
+test_dictionary_mismatch (test_tool_probe.ToolProbeTests.test_dictionary_mismatch)
+Un conteo discrepante conserva su diagnóstico. ... ok
+test_identity (test_tool_probe.ToolProbeTests.test_identity)
+Identifica bytes sin alterar el archivo. ... ok
+test_missing_command (test_tool_probe.ToolProbeTests.test_missing_command)
+Distingue herramienta no localizada de una ejecución. ... ok
+test_missing_file (test_tool_probe.ToolProbeTests.test_missing_file)
+Una ausencia no se convierte en identidad válida. ... ok
+test_timeout (test_tool_probe.ToolProbeTests.test_timeout)
+Un límite de tiempo no se declara éxito. ... ok
+test_catalog_ids_unique_on_replay (test_wp04_census.CensusTests.test_catalog_ids_unique_on_replay)
+Repetir el censo no duplica los candidatos ya registrados. ... ok
+test_fonttools_alias (test_wp04_census.CensusTests.test_fonttools_alias)
+El nombre de distribución no se confunde con el módulo. ... ok
+test_missing_optional_resource (test_wp04_census.CensusTests.test_missing_optional_resource)
+Un recurso opcional ausente no interrumpe el censo completo. ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.886s
+
+OK

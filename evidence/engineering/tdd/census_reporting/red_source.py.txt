@@ -1,0 +1,23 @@
+"""Interfaces iniciales de clasificación y conservación: RED."""
+
+
+def disposition(entry, by_path):
+    """Describe la disposición de una ocurrencia."""
+    return {'action': 'pending', 'classification': 'pending',
+            'maturity': 'pending', 'evidence_refs': [],
+            'missing_evidence': [], 'canonical_candidates': []}
+
+
+def dependency_rows(reports):
+    """Recupera dependencias candidatas."""
+    return []
+
+
+def verify_disposition(root, original, replacements):
+    """Comprueba la preservación de una población original."""
+    return []
+
+
+def write_json(path, value):
+    """Persiste el informe sin sobrescribirlo."""
+    return None

@@ -1,0 +1,146 @@
+{
+  "requirement_id": "wp05_04_extraction",
+  "red_reason": "Expected missing behavior, see RED log.",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "review": "Recorded stages; integrated final regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/compare_pdf_engines.py.txt",
+        "bytes": 583,
+        "sha256": "9b11ca0f9232233ecc5ad664884ac9eb2d82f5e479d653cab6c430cf630fdc77"
+      },
+      "test": {
+        "path": "red/test_pdf_engines.py.txt",
+        "bytes": 2029,
+        "sha256": "82d38752e8864265c7e13858f4a63a0319982d3a1242f56065b92cb5aa40963d"
+      },
+      "inputs": [
+        {
+          "path": "red/compare_pdf_engines.py.txt",
+          "bytes": 583,
+          "sha256": "9b11ca0f9232233ecc5ad664884ac9eb2d82f5e479d653cab6c430cf630fdc77"
+        },
+        {
+          "path": "red/identity.py.txt",
+          "bytes": 685,
+          "sha256": "6e580bd5c1a01fd51ad7d76039bc52ea9961e437cc881549d73f694365985490"
+        },
+        {
+          "path": "red/pdf.py.txt",
+          "bytes": 783,
+          "sha256": "def6a6a45aca9dc15b1e2c94fed3862c6321cb5cc2e37676fec781254bc87f6b"
+        },
+        {
+          "path": "red/test_pdf_engines.py.txt",
+          "bytes": 2029,
+          "sha256": "82d38752e8864265c7e13858f4a63a0319982d3a1242f56065b92cb5aa40963d"
+        },
+        {
+          "path": "red/test_pdf_inventory.py.txt",
+          "bytes": 7535,
+          "sha256": "90473bee72433151c02d413d6f1b738b2e8eb002b7f95d7bf96f2b0eaaf5db15"
+        }
+      ],
+      "log": {
+        "path": "red.log",
+        "bytes": 20488,
+        "sha256": "0a7ed0ee730d89b9abcba3eec8dc6974705bc9d975d63fde8ef0e5599df90305"
+      },
+      "exit_code": 1
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/compare_pdf_engines.py.txt",
+        "bytes": 2518,
+        "sha256": "0c3b07e422a5348abc7d6a0215f8c7bce85fbff5389179f116d4184f5eaf17b2"
+      },
+      "test": {
+        "path": "green/test_pdf_engines.py.txt",
+        "bytes": 2029,
+        "sha256": "82d38752e8864265c7e13858f4a63a0319982d3a1242f56065b92cb5aa40963d"
+      },
+      "inputs": [
+        {
+          "path": "green/compare_pdf_engines.py.txt",
+          "bytes": 2518,
+          "sha256": "0c3b07e422a5348abc7d6a0215f8c7bce85fbff5389179f116d4184f5eaf17b2"
+        },
+        {
+          "path": "green/identity.py.txt",
+          "bytes": 1264,
+          "sha256": "39945034dcbaa87ad5fa3fac886e47c0611ae3d77ae9b5e36259b4e251a7f281"
+        },
+        {
+          "path": "green/pdf.py.txt",
+          "bytes": 8811,
+          "sha256": "853b9f11c6e808221a00628fc83d65fc83c3351e0f15624cd1dfcd6163007190"
+        },
+        {
+          "path": "green/test_pdf_engines.py.txt",
+          "bytes": 2029,
+          "sha256": "82d38752e8864265c7e13858f4a63a0319982d3a1242f56065b92cb5aa40963d"
+        },
+        {
+          "path": "green/test_pdf_inventory.py.txt",
+          "bytes": 7535,
+          "sha256": "90473bee72433151c02d413d6f1b738b2e8eb002b7f95d7bf96f2b0eaaf5db15"
+        }
+      ],
+      "log": {
+        "path": "green.log",
+        "bytes": 115,
+        "sha256": "9b3e182119864f08d8e03d48c687452c2935cfb559c0e86da0534d7deefbd8f4"
+      },
+      "exit_code": 0
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/compare_pdf_engines.py.txt",
+        "bytes": 3892,
+        "sha256": "3c326dfb5032b92a1d9c2d80ac7bd00263d2dfa138a01d4d845b9972cb9e4d34"
+      },
+      "test": {
+        "path": "refactor/test_pdf_engines.py.txt",
+        "bytes": 2029,
+        "sha256": "82d38752e8864265c7e13858f4a63a0319982d3a1242f56065b92cb5aa40963d"
+      },
+      "inputs": [
+        {
+          "path": "refactor/compare_pdf_engines.py.txt",
+          "bytes": 3892,
+          "sha256": "3c326dfb5032b92a1d9c2d80ac7bd00263d2dfa138a01d4d845b9972cb9e4d34"
+        },
+        {
+          "path": "refactor/identity.py.txt",
+          "bytes": 1264,
+          "sha256": "39945034dcbaa87ad5fa3fac886e47c0611ae3d77ae9b5e36259b4e251a7f281"
+        },
+        {
+          "path": "refactor/pdf.py.txt",
+          "bytes": 10261,
+          "sha256": "96e5e70894a0b052861173f696af6414511e0efdf5e734257b57290fbf2f1377"
+        },
+        {
+          "path": "refactor/test_pdf_engines.py.txt",
+          "bytes": 2029,
+          "sha256": "82d38752e8864265c7e13858f4a63a0319982d3a1242f56065b92cb5aa40963d"
+        },
+        {
+          "path": "refactor/test_pdf_inventory.py.txt",
+          "bytes": 7535,
+          "sha256": "90473bee72433151c02d413d6f1b738b2e8eb002b7f95d7bf96f2b0eaaf5db15"
+        }
+      ],
+      "log": {
+        "path": "refactor.log",
+        "bytes": 612,
+        "sha256": "c4cd785d156570461831fbd4923215d146dbe12a188b4fca5fc2e3bbf81ce6c1"
+      },
+      "exit_code": 0
+    }
+  ]
+}

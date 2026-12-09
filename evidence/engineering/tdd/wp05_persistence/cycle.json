@@ -1,0 +1,208 @@
+{
+  "requirement_id": "WP05-01-PERSISTENCE",
+  "red_reason": "13 assertion failures from missing stub behavior",
+  "environment": "Python 3.13.5 Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "13 RED failures; 13 GREEN passes; 62 regression passes. No collection failure in RED.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red/manifest.py.txt",
+        "bytes": 474,
+        "sha256": "d3545c856b9a382439c31ed4bf01ac6220cafa2a2d489373e097decd005b787e"
+      },
+      "test": {
+        "path": "red/test_persistence.py.txt",
+        "bytes": 6955,
+        "sha256": "d5fb60d181fadb766667bb6938141a3b5d357ead3464fd603ba2a9abdc54ee8f"
+      },
+      "log": {
+        "path": "red.log",
+        "bytes": 12289,
+        "sha256": "b02bb32adc154a1e886f444252b39c7cc968d7ad4aab68af4cb9b3275d02c9c4"
+      },
+      "inputs": [
+        {
+          "path": "red/__init__.py.txt",
+          "bytes": 46,
+          "sha256": "96ac93fcfd724bc90d7fa40ab3d4aec56d804512b4f64c4769b06612459fd7fa"
+        },
+        {
+          "path": "red/integrity.py.txt",
+          "bytes": 314,
+          "sha256": "4d6c985ee63a77ef542a60fa0e1a04e1d1fe6aafb8365440fe66c952c3371d57"
+        },
+        {
+          "path": "red/json_io.py.txt",
+          "bytes": 293,
+          "sha256": "c6c27d80269ccb52d9a70d3148c03f185741ac2e52d428b34e06b5abc5abf79a"
+        },
+        {
+          "path": "red/manifest.py.txt",
+          "bytes": 474,
+          "sha256": "d3545c856b9a382439c31ed4bf01ac6220cafa2a2d489373e097decd005b787e"
+        },
+        {
+          "path": "red/test_persistence.py.txt",
+          "bytes": 6955,
+          "sha256": "d5fb60d181fadb766667bb6938141a3b5d357ead3464fd603ba2a9abdc54ee8f"
+        }
+      ],
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/persistence/test_persistence.py"
+      ]
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green/manifest.py.txt",
+        "bytes": 4929,
+        "sha256": "7b38efbfa8cf960f7e238250d0f5fa6e322a79ffe1d523efd45f36c0af03bba0"
+      },
+      "test": {
+        "path": "green/test_persistence.py.txt",
+        "bytes": 6955,
+        "sha256": "d5fb60d181fadb766667bb6938141a3b5d357ead3464fd603ba2a9abdc54ee8f"
+      },
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "49fe519117eb3a1a0dbce40d1dab9c45780991249ad6d7555781869efa04df51"
+      },
+      "inputs": [
+        {
+          "path": "green/__init__.py.txt",
+          "bytes": 46,
+          "sha256": "96ac93fcfd724bc90d7fa40ab3d4aec56d804512b4f64c4769b06612459fd7fa"
+        },
+        {
+          "path": "green/integrity.py.txt",
+          "bytes": 692,
+          "sha256": "3304d1326d2ff37fda0223fc467bd656a6a4a685a4a760a1e038ab3fe4805f87"
+        },
+        {
+          "path": "green/json_io.py.txt",
+          "bytes": 1279,
+          "sha256": "f8a7ccc955814dfc6ebd7242586c3b348731d430f65004b55f603b6dfdedd007"
+        },
+        {
+          "path": "green/manifest.py.txt",
+          "bytes": 4929,
+          "sha256": "7b38efbfa8cf960f7e238250d0f5fa6e322a79ffe1d523efd45f36c0af03bba0"
+        },
+        {
+          "path": "green/test_persistence.py.txt",
+          "bytes": 6955,
+          "sha256": "d5fb60d181fadb766667bb6938141a3b5d357ead3464fd603ba2a9abdc54ee8f"
+        }
+      ],
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/persistence/test_persistence.py"
+      ]
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor_final/src_persistence_manifest.py.txt",
+        "bytes": 4929,
+        "sha256": "7b38efbfa8cf960f7e238250d0f5fa6e322a79ffe1d523efd45f36c0af03bba0"
+      },
+      "test": {
+        "path": "refactor_final/tests_persistence_test_persistence.py.txt",
+        "bytes": 6955,
+        "sha256": "d5fb60d181fadb766667bb6938141a3b5d357ead3464fd603ba2a9abdc54ee8f"
+      },
+      "log": {
+        "path": "refactor_final.log",
+        "bytes": 517,
+        "sha256": "25d2719d464404a933fa559dfa9b87d72724052f0a68e03e740bf564abfae9c3"
+      },
+      "inputs": [
+        {
+          "path": "refactor_final/src___init__.py.txt",
+          "bytes": 68,
+          "sha256": "f2df4f503452e7b30b85af8091085996dd70469dc9db1b71eece2512ac364d44"
+        },
+        {
+          "path": "refactor_final/src_persistence___init__.py.txt",
+          "bytes": 46,
+          "sha256": "96ac93fcfd724bc90d7fa40ab3d4aec56d804512b4f64c4769b06612459fd7fa"
+        },
+        {
+          "path": "refactor_final/src_persistence_integrity.py.txt",
+          "bytes": 692,
+          "sha256": "3304d1326d2ff37fda0223fc467bd656a6a4a685a4a760a1e038ab3fe4805f87"
+        },
+        {
+          "path": "refactor_final/src_persistence_json_io.py.txt",
+          "bytes": 1263,
+          "sha256": "0aa29123b09abd0afa6f4776659fed0593e191a1e65a90bfd8f44b2a6c9f38b2"
+        },
+        {
+          "path": "refactor_final/src_persistence_manifest.py.txt",
+          "bytes": 4929,
+          "sha256": "7b38efbfa8cf960f7e238250d0f5fa6e322a79ffe1d523efd45f36c0af03bba0"
+        },
+        {
+          "path": "refactor_final/tests_persistence_test_persistence.py.txt",
+          "bytes": 6955,
+          "sha256": "d5fb60d181fadb766667bb6938141a3b5d357ead3464fd603ba2a9abdc54ee8f"
+        },
+        {
+          "path": "refactor_final/tools_inspection_code_inventory.py.txt",
+          "bytes": 24965,
+          "sha256": "d11e1eb033d2bb62d989388dea9624756c6524498bf21f967ee7e6069ccdf0a4"
+        },
+        {
+          "path": "refactor_final/tools_inspection_publication.py.txt",
+          "bytes": 2574,
+          "sha256": "c9f0456b7c694ec76c7c1481cf92cc8068d059727df619281ad32865890541f4"
+        },
+        {
+          "path": "refactor_final/tools_qualification_review_wp04_publication.py.txt",
+          "bytes": 4299,
+          "sha256": "ec00401524d325cdb665deabcc3d4059c32d669abc8e0bb3d2e71b1ffacac46f"
+        },
+        {
+          "path": "refactor_final/tools_verify.py.txt",
+          "bytes": 613,
+          "sha256": "6f86422c28c474aeabaf0aec00c4e1e82a0738414f7d25cfa496749cf9f17801"
+        }
+      ],
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/inspection",
+        "tests/qualification",
+        "tests/persistence"
+      ]
+    }
+  ],
+  "limitations": [
+    "Snapshots and hashes precede each executed stage locally; there is no independent time attestation.",
+    "The unchanged root package marker is included in final snapshot.",
+    "Finalizer is orchestration, not a separately qualified library."
+  ]
+}

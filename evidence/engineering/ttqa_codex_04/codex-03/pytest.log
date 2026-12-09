@@ -1,0 +1,156 @@
+
+==================================== ERRORS ====================================
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation/red/test_evaluation_contracts.py _
+import file mismatch:
+imported module 'test_evaluation_contracts' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation/green/test_evaluation_contracts.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation/red/test_evaluation_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_cli/red/test_evaluation_consumer.py _
+import file mismatch:
+imported module 'test_evaluation_consumer' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_cli/green/test_evaluation_consumer.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_cli/red/test_evaluation_consumer.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_hardening/green/test_evaluation_contracts.py _
+import file mismatch:
+imported module 'test_evaluation_contracts' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation/green/test_evaluation_contracts.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_hardening/green/test_evaluation_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_hardening/red/test_evaluation_contracts.py _
+import file mismatch:
+imported module 'test_evaluation_contracts' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation/green/test_evaluation_contracts.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_hardening/red/test_evaluation_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_legacy/red/test_legacy_exchange.py _
+import file mismatch:
+imported module 'test_legacy_exchange' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_legacy/green/test_legacy_exchange.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_legacy/red/test_legacy_exchange.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_migration/red/test_migrated_evaluation.py _
+import file mismatch:
+imported module 'test_migrated_evaluation' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_migration/green/test_migrated_evaluation.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_migration/red/test_migrated_evaluation.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_migration/red_initial/test_migrated_evaluation.py _
+import file mismatch:
+imported module 'test_migrated_evaluation' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_migration/green/test_migrated_evaluation.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_migration/red_initial/test_migrated_evaluation.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_receipt/green/test_evaluation_contracts.py _
+import file mismatch:
+imported module 'test_evaluation_contracts' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation/green/test_evaluation_contracts.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_receipt/green/test_evaluation_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/tdd/wp05_evaluation_receipt/red/test_evaluation_contracts.py _
+import file mismatch:
+imported module 'test_evaluation_contracts' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation/green/test_evaluation_contracts.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_receipt/red/test_evaluation_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting evidence/engineering/wp06_07/ttqa_exec_03/tdd/native_red_test.py _
+import file mismatch:
+imported module 'native_red_test' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/wp06_07/ttqa_exec_02/tdd/native_red_test.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/wp06_07/ttqa_exec_03/tdd/native_red_test.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+____ ERROR collecting history/revisions/0.3.3-wp05-05/tools/test_receive.py ____
+history/revisions/0.3.3-wp05-05/tools/test_receive.py:10: in <module>
+    data=json.loads((FOLDER/'evaluation_input.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_local.py:548: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_local.py:539: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/ttqa-0014-kj5csf0g/history/revisions/0.3.3-wp05-05/exchange_030/evaluation_input.json'
+________ ERROR collecting tests/evaluation/test_evaluation_consumer.py _________
+import file mismatch:
+imported module 'test_evaluation_consumer' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_cli/green/test_evaluation_consumer.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/tests/evaluation/test_evaluation_consumer.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+________ ERROR collecting tests/evaluation/test_evaluation_contracts.py ________
+import file mismatch:
+imported module 'test_evaluation_contracts' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation/green/test_evaluation_contracts.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/tests/evaluation/test_evaluation_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+__________ ERROR collecting tests/evaluation/test_legacy_exchange.py ___________
+import file mismatch:
+imported module 'test_legacy_exchange' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_legacy/green/test_legacy_exchange.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/tests/evaluation/test_legacy_exchange.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________ ERROR collecting tests/evaluation/test_linguistic_receipt.py _________
+import file mismatch:
+imported module 'test_linguistic_receipt' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/history/revisions/wp06_07_cp13/tests/evaluation/test_linguistic_receipt.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/tests/evaluation/test_linguistic_receipt.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+________ ERROR collecting tests/evaluation/test_migrated_evaluation.py _________
+import file mismatch:
+imported module 'test_migrated_evaluation' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/evidence/engineering/tdd/wp05_evaluation_migration/green/test_migrated_evaluation.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/tests/evaluation/test_migrated_evaluation.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________ ERROR collecting tests/linguistics/test_functional_review.py _________
+import file mismatch:
+imported module 'test_functional_review' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/history/revisions/wp06_07_cp13/tests/linguistics/test_functional_review.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/tests/linguistics/test_functional_review.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting tests/normalization/test_normalization_characterization.py __
+import file mismatch:
+imported module 'test_normalization_characterization' has this __file__ attribute:
+  /workspace/scratch/ttqa-0014-kj5csf0g/history/revisions/0.3.3-wp05-02/tests/normalization/test_normalization_characterization.py
+which is not the same as the test file we want to collect:
+  /workspace/scratch/ttqa-0014-kj5csf0g/tests/normalization/test_normalization_characterization.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+=========================== short test summary info ============================
+ERROR evidence/engineering/tdd/wp05_evaluation/red/test_evaluation_contracts.py
+ERROR evidence/engineering/tdd/wp05_evaluation_cli/red/test_evaluation_consumer.py
+ERROR evidence/engineering/tdd/wp05_evaluation_hardening/green/test_evaluation_contracts.py
+ERROR evidence/engineering/tdd/wp05_evaluation_hardening/red/test_evaluation_contracts.py
+ERROR evidence/engineering/tdd/wp05_evaluation_legacy/red/test_legacy_exchange.py
+ERROR evidence/engineering/tdd/wp05_evaluation_migration/red/test_migrated_evaluation.py
+ERROR evidence/engineering/tdd/wp05_evaluation_migration/red_initial/test_migrated_evaluation.py
+ERROR evidence/engineering/tdd/wp05_evaluation_receipt/green/test_evaluation_contracts.py
+ERROR evidence/engineering/tdd/wp05_evaluation_receipt/red/test_evaluation_contracts.py
+ERROR evidence/engineering/wp06_07/ttqa_exec_03/tdd/native_red_test.py
+ERROR history/revisions/0.3.3-wp05-05/tools/test_receive.py - FileNotFoundErr...
+ERROR tests/evaluation/test_evaluation_consumer.py
+ERROR tests/evaluation/test_evaluation_contracts.py
+ERROR tests/evaluation/test_legacy_exchange.py
+ERROR tests/evaluation/test_linguistic_receipt.py
+ERROR tests/evaluation/test_migrated_evaluation.py
+ERROR tests/linguistics/test_functional_review.py
+ERROR tests/normalization/test_normalization_characterization.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 18 errors during collection !!!!!!!!!!!!!!!!!!!
+18 errors in 1.80s

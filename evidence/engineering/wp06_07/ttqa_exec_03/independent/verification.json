@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "05ce591e373d9c4a415b01ef77027569e350a87fc5d667ee364b8d34030306c8",
+  "manifest": {
+    "verified": 3034,
+    "members": 3035,
+    "status": "pass"
+  },
+  "tests": 399,
+  "subtests": 6,
+  "exit": 0,
+  "seconds": 24.9,
+  "replay_exit": 0,
+  "audit_and_qualification_equal": true,
+  "tree_after_tests_unchanged": true
+}

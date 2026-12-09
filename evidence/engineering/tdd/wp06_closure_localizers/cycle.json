@@ -1,0 +1,98 @@
+{
+  "requirement_id": "WP06-07-B04/B05/B06-CC06-CC09",
+  "red_reason": "4 structural separators accepted as typographic cuts; 3 contradictory receipt localizers accepted. Seven failed assertions with code 1.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "RED 7 fallos conductuales; GREEN 7 satisfechos. No refactor adicional necesario. Intento de regresión afectada interrumpido por límite de llamada, conservado; regresión acumulada posterior explícita 406 y reproducción 78. Fuentes y pruebas completas conservadas en cada etapa.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_functional_review.py tests/evaluation/test_linguistic_receipt.py -k \"cut_does_not_cross_structural_boundary or contradictory_locator\"",
+      "source": {
+        "path": "red/functional_review.py.txt",
+        "sha256": "e1c39eb253e3dfeff23b6114a303d41bdbdecec51ff11dd1b4b9018e74b94499",
+        "bytes": 17129
+      },
+      "test": {
+        "path": "red/test_functional_review.py.txt",
+        "sha256": "7c3830620f272add32ef9285491039b4b10792e53c17a4763a7253d4ee645e71",
+        "bytes": 7881
+      },
+      "log": {
+        "path": "red/log.txt",
+        "sha256": "6f45ec9a1f24ed2e331b2ad747ee7f7c1f198c85ccec9274098769154e60a5c7",
+        "bytes": 13694
+      },
+      "additional_source": {
+        "path": "red/intake.py.txt",
+        "sha256": "51130f0c034ea2188b61de3f8df389c082bd3a9db4af1f6b21bef94a896694e9",
+        "bytes": 17384
+      },
+      "additional_test": {
+        "path": "red/test_linguistic_receipt.py.txt",
+        "sha256": "aa3c6af580d636d393a61d11017e5f7b2175096a2f572e48c523b3fdbec85058",
+        "bytes": 4975
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_functional_review.py tests/evaluation/test_linguistic_receipt.py -k \"cut_does_not_cross_structural_boundary or contradictory_locator\"",
+      "source": {
+        "path": "green/functional_review.py.txt",
+        "sha256": "d1edd3528290d7a1c805c8503cc82663d3706e798305f42a5a9a94d5d3210135",
+        "bytes": 17197
+      },
+      "test": {
+        "path": "green/test_functional_review.py.txt",
+        "sha256": "7c3830620f272add32ef9285491039b4b10792e53c17a4763a7253d4ee645e71",
+        "bytes": 7881
+      },
+      "log": {
+        "path": "green/log.txt",
+        "sha256": "062cd523a7f66b4585bfcd3ec536ab378da5a40f43f4b50d8891235802c63364",
+        "bytes": 113
+      },
+      "additional_source": {
+        "path": "green/intake.py.txt",
+        "sha256": "86ba8a8b525e6ee205af98d81baa283ebd796a2bab15bbd369cc44d400c3f220",
+        "bytes": 18595
+      },
+      "additional_test": {
+        "path": "green/test_linguistic_receipt.py.txt",
+        "sha256": "aa3c6af580d636d393a61d11017e5f7b2175096a2f572e48c523b3fdbec85058",
+        "bytes": 4975
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests",
+      "source": {
+        "path": "refactor/functional_review.py.txt",
+        "sha256": "d1edd3528290d7a1c805c8503cc82663d3706e798305f42a5a9a94d5d3210135",
+        "bytes": 17197
+      },
+      "test": {
+        "path": "refactor/test_functional_review.py.txt",
+        "sha256": "7c3830620f272add32ef9285491039b4b10792e53c17a4763a7253d4ee645e71",
+        "bytes": 7881
+      },
+      "log": {
+        "path": "refactor/log.txt",
+        "sha256": "917bb521efa1f0a858620c2cf82d64ee76c9059c6077759bb5df944449b330d0",
+        "bytes": 932
+      },
+      "additional_source": {
+        "path": "refactor/intake.py.txt",
+        "sha256": "86ba8a8b525e6ee205af98d81baa283ebd796a2bab15bbd369cc44d400c3f220",
+        "bytes": 18595
+      },
+      "additional_test": {
+        "path": "refactor/test_linguistic_receipt.py.txt",
+        "sha256": "aa3c6af580d636d393a61d11017e5f7b2175096a2f572e48c523b3fdbec85058",
+        "bytes": 4975
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "path": "scripts/evaluation_exchange.py",
+    "findings": []
+  },
+  {
+    "path": "src/evaluation/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/evaluation/exchange.py",
+    "findings": []
+  },
+  {
+    "path": "src/evaluation/intake.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_evaluation_consumer.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_evaluation_contracts.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_legacy_exchange.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_migrated_evaluation.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_project_isolation.py",
+    "findings": []
+  },
+  {
+    "path": "tools/export_exchange.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_06.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_06.py",
+    "findings": []
+  },
+  {
+    "path": "tools/receive.py",
+    "findings": []
+  },
+  {
+    "path": "tools/test_receive.py",
+    "findings": []
+  }
+]

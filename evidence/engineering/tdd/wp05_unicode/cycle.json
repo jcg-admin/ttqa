@@ -1,0 +1,195 @@
+{
+  "requirement_id": "WP05-02-UNICODE",
+  "red_reason": "13 missing-behavior failures; empty case passed",
+  "environment": "Python 3.13.5 Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "RED 13 failed and 1 passed; GREEN 14 passed; REFACTOR 81 passed. Initial collection failure retained.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red/unicode.py.txt",
+        "bytes": 953,
+        "sha256": "b6de5a88a8ef08b3df4bc3eac91a6fce660a38f84ded81d788f567668b2cb856"
+      },
+      "test": {
+        "path": "red/test_unicode.py.txt",
+        "bytes": 3434,
+        "sha256": "c4af9dae72ad1923adac08fdedf6da881d0a13d5335599727d26983f7a30f6a5"
+      },
+      "inputs": [
+        {
+          "path": "red/__init__.py.txt",
+          "bytes": 66,
+          "sha256": "cd52810560df447876d8a4cc24639b0796e94e099f3213a36a00fef547cb0b86"
+        },
+        {
+          "path": "red/test_unicode.py.txt",
+          "bytes": 3434,
+          "sha256": "c4af9dae72ad1923adac08fdedf6da881d0a13d5335599727d26983f7a30f6a5"
+        },
+        {
+          "path": "red/unicode.py.txt",
+          "bytes": 953,
+          "sha256": "b6de5a88a8ef08b3df4bc3eac91a6fce660a38f84ded81d788f567668b2cb856"
+        }
+      ],
+      "log": {
+        "path": "red.log",
+        "bytes": 8485,
+        "sha256": "9726236cbd0597f06bc34a3136b4b417130fe9bb47df8386ecb8cc69d0f9bfef"
+      },
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/normalization/test_unicode.py"
+      ]
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green/unicode.py.txt",
+        "bytes": 2528,
+        "sha256": "9ec527a61904f752ceded1a6a7f4948abe8c8828e860820ed71be418ae88415c"
+      },
+      "test": {
+        "path": "green/test_unicode.py.txt",
+        "bytes": 3434,
+        "sha256": "c4af9dae72ad1923adac08fdedf6da881d0a13d5335599727d26983f7a30f6a5"
+      },
+      "inputs": [
+        {
+          "path": "green/__init__.py.txt",
+          "bytes": 66,
+          "sha256": "cd52810560df447876d8a4cc24639b0796e94e099f3213a36a00fef547cb0b86"
+        },
+        {
+          "path": "green/test_unicode.py.txt",
+          "bytes": 3434,
+          "sha256": "c4af9dae72ad1923adac08fdedf6da881d0a13d5335599727d26983f7a30f6a5"
+        },
+        {
+          "path": "green/unicode.py.txt",
+          "bytes": 2528,
+          "sha256": "9ec527a61904f752ceded1a6a7f4948abe8c8828e860820ed71be418ae88415c"
+        }
+      ],
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "5a61e4ee64f45a5805babffca8a5919e844227a781cea12f4f08477742675d17"
+      },
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/normalization/test_unicode.py"
+      ]
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor/src_normalization_unicode.py.txt",
+        "bytes": 2751,
+        "sha256": "b24c035a99b3c10369b55b92f29bfe1db7a368a66c61c1ccc1e798c0e58dc6a2"
+      },
+      "test": {
+        "path": "refactor/tests_normalization_test_unicode.py.txt",
+        "bytes": 3434,
+        "sha256": "c4af9dae72ad1923adac08fdedf6da881d0a13d5335599727d26983f7a30f6a5"
+      },
+      "inputs": [
+        {
+          "path": "refactor/src_normalization___init__.py.txt",
+          "bytes": 66,
+          "sha256": "cd52810560df447876d8a4cc24639b0796e94e099f3213a36a00fef547cb0b86"
+        },
+        {
+          "path": "refactor/src_normalization_unicode.py.txt",
+          "bytes": 2751,
+          "sha256": "b24c035a99b3c10369b55b92f29bfe1db7a368a66c61c1ccc1e798c0e58dc6a2"
+        },
+        {
+          "path": "refactor/tests_normalization_test_consumers.py.txt",
+          "bytes": 1894,
+          "sha256": "dee52e19ef2f6ffda26f56764f568e3dc9f4e5e0b09006f068c90e2aff04a1ae"
+        },
+        {
+          "path": "refactor/tests_normalization_test_normalization_characterization.py.txt",
+          "bytes": 1674,
+          "sha256": "000299023968501f683a72e3d152eb8b51c075b53b83e6fce5fe293b2180778b"
+        },
+        {
+          "path": "refactor/tests_normalization_test_unicode.py.txt",
+          "bytes": 3434,
+          "sha256": "c4af9dae72ad1923adac08fdedf6da881d0a13d5335599727d26983f7a30f6a5"
+        },
+        {
+          "path": "refactor/src___init__.py.txt",
+          "bytes": 68,
+          "sha256": "f2df4f503452e7b30b85af8091085996dd70469dc9db1b71eece2512ac364d44"
+        },
+        {
+          "path": "refactor/tools_hunspell_native.py.txt",
+          "bytes": 4210,
+          "sha256": "02949cd13605a37e42dced4496675ee797740858b15465c75d1df665093b84dc"
+        },
+        {
+          "path": "refactor/tools_verify_structures.py.txt",
+          "bytes": 5390,
+          "sha256": "89cb6e35ce3ac1312f816d7a4c3aef0d5767be653e0b2e31570efaea5fa83b43"
+        },
+        {
+          "path": "refactor/tools_qualification_qualify_unicode_wp05.py.txt",
+          "bytes": 7074,
+          "sha256": "f36471217b6d8c14215c22dbf6853ffe3b0a5c45d98eef62f9357b4621a1cdb0"
+        },
+        {
+          "path": "refactor/tools_qualification_replay_wp05_02.py.txt",
+          "bytes": 4884,
+          "sha256": "a1fce6d3bd231ea72b95216a817e27d8d62845255c144a9562dc4d4312bb1c45"
+        },
+        {
+          "path": "refactor/tools_inspection_recover_unicode_sources.py.txt",
+          "bytes": 2043,
+          "sha256": "314da2c5679f6834e25c80743ceb1171068714350973ddc6d1becf69bcc7c2e4"
+        }
+      ],
+      "log": {
+        "path": "refactor.log",
+        "bytes": 597,
+        "sha256": "df72afd847c822da23c16511939ab257adf547bd41815214648c31adef596426"
+      },
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/inspection",
+        "tests/qualification",
+        "tests/persistence",
+        "tests/normalization"
+      ]
+    }
+  ],
+  "limitations": [
+    "Local snapshots and hashes precede the recorded TDD stages; no independent time attestation.",
+    "Historical characterization test snapshot persisted after run.",
+    "Qualification and publication harnesses verified by integrated execution, not separately exhaustive TDD.",
+    "Coarse fallback not exercised in qualified population."
+  ]
+}

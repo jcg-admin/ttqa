@@ -1,0 +1,116 @@
+{
+  "requirement_id": "wp05_context_identity",
+  "red_reason": "Missing checkpoint recovery and strict input validation",
+  "environment": "Python 3.13.5",
+  "review": "Recovered RED/GREEN; final shared regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/recovery.py.txt",
+        "bytes": 5482,
+        "sha256": "54b438fc5b7b2019c6184031d43de1f818ebb606ae0ac1a68922ef7981c2b03b"
+      },
+      "test": {
+        "path": "red/test_context_recovery.py.txt",
+        "bytes": 6499,
+        "sha256": "8482b3352a62104bdb1fb56483ba83693b30f4013491e9203be5e55c524cbd76"
+      },
+      "inputs": [
+        {
+          "path": "red/recovery.py.txt",
+          "bytes": 5482,
+          "sha256": "54b438fc5b7b2019c6184031d43de1f818ebb606ae0ac1a68922ef7981c2b03b"
+        },
+        {
+          "path": "red/retrieval.py.txt",
+          "bytes": 1099,
+          "sha256": "42e1beffbea949ea67be4c1cf4974c96d33f369343ed50235b079c04a6c4f588"
+        },
+        {
+          "path": "red/test_context_recovery.py.txt",
+          "bytes": 6499,
+          "sha256": "8482b3352a62104bdb1fb56483ba83693b30f4013491e9203be5e55c524cbd76"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 16355,
+        "sha256": "76f30b7eca0aa8b14eb2b37929f9e7ecc89526de30b8d3628f5bbefccada4239"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/recovery.py.txt",
+        "bytes": 8148,
+        "sha256": "fcde0f6ac54ec71d365fd6276fb4e7dac6075cc6e5100fced29befa6244a3d2f"
+      },
+      "test": {
+        "path": "green/test_context_recovery.py.txt",
+        "bytes": 6499,
+        "sha256": "8482b3352a62104bdb1fb56483ba83693b30f4013491e9203be5e55c524cbd76"
+      },
+      "inputs": [
+        {
+          "path": "green/recovery.py.txt",
+          "bytes": 8148,
+          "sha256": "fcde0f6ac54ec71d365fd6276fb4e7dac6075cc6e5100fced29befa6244a3d2f"
+        },
+        {
+          "path": "green/retrieval.py.txt",
+          "bytes": 1497,
+          "sha256": "07c662195c7b3d82385d291f114f781d5a158d3adaf6ad7ed6a87107be7b3cc8"
+        },
+        {
+          "path": "green/test_context_recovery.py.txt",
+          "bytes": 6499,
+          "sha256": "8482b3352a62104bdb1fb56483ba83693b30f4013491e9203be5e55c524cbd76"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "94b45b84e9ce2d1693299899fec2c0ac7fa61f18c668b6d5f5e05926ec600bd1"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/recovery.py.txt",
+        "bytes": 8706,
+        "sha256": "6bd7afebff3b0d359f4cc1e2c41408036429b4ab333c3f1222947bef5f157337"
+      },
+      "test": {
+        "path": "refactor/test_context_recovery.py.txt",
+        "bytes": 8414,
+        "sha256": "8391aca3e03c008acdbfb1008178c0a5e53e4ee68632483fb52547226a082966"
+      },
+      "inputs": [
+        {
+          "path": "refactor/recovery.py.txt",
+          "bytes": 8706,
+          "sha256": "6bd7afebff3b0d359f4cc1e2c41408036429b4ab333c3f1222947bef5f157337"
+        },
+        {
+          "path": "refactor/retrieval.py.txt",
+          "bytes": 1561,
+          "sha256": "1cdafbb3f2158b807075bb933572560df715d712bbed55bcb84f9bb78b5335ae"
+        },
+        {
+          "path": "refactor/test_context_recovery.py.txt",
+          "bytes": 8414,
+          "sha256": "8391aca3e03c008acdbfb1008178c0a5e53e4ee68632483fb52547226a082966"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor.log",
+        "bytes": 692,
+        "sha256": "41e2a44eed8f4c68679fc55dbc08edf4d355d3634c17da97db4dea756475bc6d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+"""Resuelve los recursos del modelo fonético."""
+from pathlib import Path
+
+
+def resolve_model(root: Path, model: Path | None = None) -> Path:
+    """Reproduce la resolución histórica mediante la copia local."""
+    return root / 'tools/pocketsphinx/en-us'

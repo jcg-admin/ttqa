@@ -1,0 +1,36 @@
+{
+  "archive": {
+    "verified": 2362,
+    "members": 2363,
+    "status": "pass"
+  },
+  "tree": {
+    "verified": 2362,
+    "members": 2363,
+    "status": "pass"
+  },
+  "sha256": "bac2ae3bdd9a2cfcb470d344e31e82ea186b21395a6851de4bad49f7b5adc27e",
+  "model_files": 11,
+  "tdd_cycles": 32,
+  "replay_comparison": {
+    "fixture-0.pcm": true,
+    "fixture-0.wav": true,
+    "fixture-1.pcm": true,
+    "fixture-1.wav": true,
+    "fixture-2.pcm": true,
+    "fixture-2.wav": true,
+    "fixture-3.pcm": true,
+    "fixture-3.wav": true,
+    "fixture-4.pcm": true,
+    "fixture-4.wav": true,
+    "fixture-5.pcm": true,
+    "fixture-5.wav": true,
+    "native_results.json": true
+  },
+  "mapping_match": true,
+  "parent_files": 2288,
+  "src_files_unchanged": 27,
+  "regression_exit": 0,
+  "regression_summary": "281 passed, 1 warning, 6 subtests passed in 27.42s",
+  "status": "pass"
+}

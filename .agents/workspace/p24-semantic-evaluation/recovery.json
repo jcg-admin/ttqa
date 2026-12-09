@@ -1,0 +1,6 @@
+{
+  "task_id": "p24-semantic-evaluation",
+  "next": "Obtener evaluación separada real; PC03 abierto.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

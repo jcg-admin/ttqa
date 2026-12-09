@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TTQA risk 1.0.0",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^RSK-[0-9]{4}$"
+    },
+    "record_type": {
+      "const": "risk"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "reviewed",
+        "approved",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "product_version",
+        "work_package",
+        "subpackage",
+        "checkpoint"
+      ],
+      "properties": {
+        "product_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "work_package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subpackage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "target"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "related_to",
+              "derived_from",
+              "addresses",
+              "depends_on",
+              "supports",
+              "supersedes",
+              "implements",
+              "verified_by",
+              "applies"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(LL|LA|ISS|RSK|ASM|CR|DEC|ACT|REQ|CAP)-\\d{4}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "locator",
+          "evidence_kind"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_kind": {
+            "enum": [
+              "direct_file",
+              "conversation_report"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "risk_status": {
+      "enum": [
+        "identified",
+        "monitoring",
+        "treated",
+        "closed"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_version",
+    "version",
+    "title",
+    "record_status",
+    "recorded_at",
+    "event_date",
+    "scope",
+    "origin",
+    "tags",
+    "relations",
+    "evidence",
+    "risk_status"
+  ],
+  "additionalProperties": false
+}

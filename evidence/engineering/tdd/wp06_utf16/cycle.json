@@ -1,0 +1,83 @@
+{
+  "requirement_id": "WP06-04-A20",
+  "red_reason": "Identity conversion fails on supplementary scalars and accepts invalid intervals.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Preserve original text; reject partial surrogate boundaries and invalid coordinates.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/normalization/test_utf16.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "5883eb93467f59b2d48e0454e7f4a1a435d5f75d8644dcafc55b0f83cb77665a",
+        "bytes": 2917
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "33af33ed9aa8e0d863b7b2d6b1d7a500b11ae5b04a3f96db00a4cff6f36204c5",
+        "bytes": 868
+      },
+      "log": {
+        "path": "red/log.txt",
+        "sha256": "bcf94d4dca361840723c1c6eec37e902ed5acc349eaa30b2e1077668b685f994",
+        "bytes": 8444
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "b2f629a1e191d887a9acb9058a6c806296d299a4e8f734145ea49e4bc1b94e3d",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/normalization/test_utf16.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "adbe5cb1810923cfec1f35cd85216a2fddf4e36e71424b047de530bd5420e125",
+        "bytes": 3557
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "33af33ed9aa8e0d863b7b2d6b1d7a500b11ae5b04a3f96db00a4cff6f36204c5",
+        "bytes": 868
+      },
+      "log": {
+        "path": "green/log.txt",
+        "sha256": "49fe519117eb3a1a0dbce40d1dab9c45780991249ad6d7555781869efa04df51",
+        "bytes": 99
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "b2f311be3a12209384bca1e6e38a1e27c62e580a610bb7a4898a5a62e5f56d8e",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/normalization/test_utf16.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "14424cc5955df949c32b2e318f7bbf4be70d5fdb463dac8e125a147f9674d75b",
+        "bytes": 3571
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "33af33ed9aa8e0d863b7b2d6b1d7a500b11ae5b04a3f96db00a4cff6f36204c5",
+        "bytes": 868
+      },
+      "log": {
+        "path": "refactor/log.txt",
+        "sha256": "49fe519117eb3a1a0dbce40d1dab9c45780991249ad6d7555781869efa04df51",
+        "bytes": 99
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "4a36eb4351bf82d43d96b7acf85c49c204f7bac89485c25282ca2111c6f12a47",
+        "bytes": 158
+      }
+    }
+  ]
+}

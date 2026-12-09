@@ -1,0 +1,36 @@
+Package: libhunspell-dev
+Source: hunspell (1.7.2+really1.7.2-10)
+Version: 1.7.2+really1.7.2-10+b4
+Installed-Size: 1236
+Maintainer: Debian LibreOffice Maintainers <debian-openoffice@lists.debian.org>
+Architecture: amd64
+Depends: libhunspell-1.7-0 (= 1.7.2+really1.7.2-10+b4)
+Description: spell checker and morphological analyzer (development)
+Multi-Arch: same
+Homepage: https://hunspell.github.io/
+Description-md5: 156fe92a0316d1df6636df1e214ac7d4
+Tag: devel::library, role::devel-lib
+Section: libdevel
+Priority: optional
+Filename: pool/main/h/hunspell/libhunspell-dev_1.7.2+really1.7.2-10+b4_amd64.deb
+Size: 281820
+MD5sum: 1e0c13968446ee50026a0e19c76fd57e
+SHA256: 4572ddca2722f05443ad650d5df9f0340f4fa84ce5661b51f013b8417405c42f
+
+Package: pocketsphinx-en-us
+Source: pocketsphinx
+Version: 0.8+5prealpha+1-15
+Installed-Size: 36991
+Maintainer: Debian Accessibility Team <pkg-a11y-devel@alioth-lists.debian.net>
+Architecture: all
+Description: Speech recognition tool - US English language model
+Multi-Arch: foreign
+Homepage: http://cmusphinx.sourceforge.net/
+Description-md5: 8bdd4d86f0b8292c00854b0b224e6db1
+Section: sound
+Priority: optional
+Filename: pool/main/p/pocketsphinx/pocketsphinx-en-us_0.8+5prealpha+1-15_all.deb
+Size: 24303768
+MD5sum: 137dc8250182f9bee7c01f2cf4f6b4bd
+SHA256: 6bf9ef84f7dd96f497ff29a725e2a15500e9b8f73869f6854293aab7310ee28c
+

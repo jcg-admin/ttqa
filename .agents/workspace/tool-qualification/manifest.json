@@ -1,0 +1,10 @@
+{
+  "task_id": "tool-qualification",
+  "result": {
+    "path": "evidence/engineering/wp04/summary.json",
+    "sha256": "a94fe7049ee5747fc951113f0d1d753cda47a3d99dc6430011073c5d1f0fd290",
+    "bytes": 1639
+  },
+  "recovery": "recovery.json",
+  "provenance": "WP04 local execution; historical evidence retained"
+}

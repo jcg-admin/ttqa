@@ -1,0 +1,25 @@
+{
+  "stage": "red",
+  "exit_code": 1,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_native_response.py",
+  "source": {
+    "path": "red/source.py.txt",
+    "sha256": "b1afd3a19125e2b779c7f0df515a6f85f39a1ec19de773d2c4371b3dcab1df09",
+    "bytes": 4349
+  },
+  "test": {
+    "path": "red/test.py.txt",
+    "sha256": "1fa0390204ae4dc875b153b16be31ad134b1b1b08b792b07dbbe215c801e7920",
+    "bytes": 1903
+  },
+  "log": {
+    "path": "red/run.log",
+    "sha256": "9b5bae92bd7555e9d6594d0ac445f5021831cbebe31a1f7966767b9a56e053ad",
+    "bytes": 5670
+  },
+  "inputs": {
+    "path": "red/inputs.sha256",
+    "sha256": "05a3ae07d4b1778f7e074c2c7fd5cca24ac59ca7f7a20b9119d724a10cb5d6b6",
+    "bytes": 158
+  }
+}

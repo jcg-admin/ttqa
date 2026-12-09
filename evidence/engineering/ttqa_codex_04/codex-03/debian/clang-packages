@@ -1,0 +1,113 @@
+Package: clang-19
+Source: llvm-toolchain-19 (1:19.1.7-3)
+Version: 1:19.1.7-3+b1
+Installed-Size: 375
+Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Architecture: amd64
+Provides: c++-compiler, c-compiler, objc++-compiler, objc-compiler
+Depends: libc6 (>= 2.34), libclang-cpp19 (>= 1:19.1.7), libgcc-s1 (>= 3.0), libllvm19 (= 1:19.1.7-3+b1), libstdc++6 (>= 11), libstdc++-14-dev, libgcc-14-dev, libobjc-14-dev, libclang-common-19-dev (= 1:19.1.7-3+b1), llvm-19-linker-tools (= 1:19.1.7-3+b1), libclang1-19 (= 1:19.1.7-3+b1), libc6-dev, binutils
+Recommends: llvm-19-dev, python3, clang-tools-19
+Suggests: clang-19-doc, wasi-libc
+Description: C, C++ and Objective-C compiler
+Homepage: https://www.llvm.org/
+Description-md5: c364160e44345420df0f2e97b3082b69
+Section: devel
+Priority: optional
+Filename: pool/main/l/llvm-toolchain-19/clang-19_19.1.7-3+b1_amd64.deb
+Size: 116584
+MD5sum: 6d740b5602fc3c82d834fdbba9c0983c
+SHA256: bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4
+
+Package: libclang-common-19-dev
+Source: llvm-toolchain-19 (1:19.1.7-3)
+Version: 1:19.1.7-3+b1
+Installed-Size: 13457
+Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Architecture: amd64
+Recommends: libclang-rt-19-dev
+Description: Clang library - Common development package
+Multi-Arch: same
+Homepage: https://www.llvm.org/
+Description-md5: c70051d53e23270c29353f55183e81aa
+Section: libdevel
+Priority: optional
+Filename: pool/main/l/llvm-toolchain-19/libclang-common-19-dev_19.1.7-3+b1_amd64.deb
+Size: 739932
+MD5sum: b1f7f1ccffbf0ace6fae3f0e1ca74e97
+SHA256: 4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc
+
+Package: libclang-cpp19
+Source: llvm-toolchain-19 (1:19.1.7-3)
+Version: 1:19.1.7-3+b1
+Installed-Size: 69440
+Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libllvm19 (= 1:19.1.7-3+b1), libstdc++6 (>= 12)
+Description: C++ interface to the Clang library
+Homepage: https://www.llvm.org/
+Description-md5: 8acc7c5b41666c14f1ef5e79310225e6
+Section: libs
+Priority: optional
+Filename: pool/main/l/llvm-toolchain-19/libclang-cpp19_19.1.7-3+b1_amd64.deb
+Size: 13191148
+MD5sum: 65fb898fa55d239c507672f56c9402f3
+SHA256: a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47
+
+Package: libclang1-19
+Source: llvm-toolchain-19 (1:19.1.7-3)
+Version: 1:19.1.7-3+b1
+Installed-Size: 37148
+Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11)
+Description: C interface to the Clang library
+Homepage: https://www.llvm.org/
+Description-md5: 6fbabc5fd121a4ff6b254de59627b6de
+Section: libs
+Priority: optional
+Filename: pool/main/l/llvm-toolchain-19/libclang1-19_19.1.7-3+b1_amd64.deb
+Size: 7623496
+MD5sum: cd40861f9c2f5bd6115ecd3af0ee84be
+SHA256: 4e7e2a5fe236e280d32fb529350b3c1cfd9410a964629a57ea079a314c45d7a3
+
+Package: libllvm19
+Source: llvm-toolchain-19 (1:19.1.7-3)
+Version: 1:19.1.7-3+b1
+Installed-Size: 126696
+Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: llvm-19-dev (<< 1:19.1.0~++rc3-1~exp2)
+Depends: libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libffi8 (>= 3.4), libgcc-s1 (>= 4.3), libstdc++6 (>= 12), libxml2 (>= 2.7.4), libz3-4 (>= 4.13.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)
+Breaks: llvm-19-dev (<< 1:19.1.0~++rc3-1~exp2)
+Description: Modular compiler and toolchain technologies, runtime library
+Multi-Arch: same
+Homepage: https://www.llvm.org/
+Description-md5: a8854f4edf76a8c14ce34dc209bd1d11
+Section: libs
+Priority: optional
+Filename: pool/main/l/llvm-toolchain-19/libllvm19_19.1.7-3+b1_amd64.deb
+Size: 25978316
+MD5sum: 46d9b011e2daeb518da6dd49e8d81170
+SHA256: db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57
+
+Package: libz3-4
+Source: z3
+Version: 4.13.3-1
+Installed-Size: 27142
+Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Architecture: amd64
+Replaces: libz3-dev (<< 4.4.1)
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.4), libstdc++6 (>= 14)
+Breaks: libz3-dev (<< 4.4.1)
+Description: theorem prover from Microsoft Research - runtime libraries
+Multi-Arch: same
+Homepage: https://github.com/Z3Prover/z3
+Description-md5: bb22dda4e1a1c393001bbd9d7a0b56d9
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/main/z/z3/libz3-4_4.13.3-1_amd64.deb
+Size: 8560036
+MD5sum: 1c9abad2a783eb84b1898e06fd260f82
+SHA256: 71383373523ef62d47eccf660cf6535c3febcbb3f88e54cb7a43124014b57359
+

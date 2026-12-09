@@ -1,0 +1,53 @@
+test_absence_not_qualification (test_catalog_update.CatalogUpdateTests.test_absence_not_qualification)
+Una herramienta no localizada conserva ese estado. ... ERROR
+test_duplicate_rejected (test_catalog_update.CatalogUpdateTests.test_duplicate_rejected)
+Rechaza identidades repetidas en la población observada. ... FAIL
+test_missing_historical_record_rejected (test_catalog_update.CatalogUpdateTests.test_missing_historical_record_rejected)
+Ninguna ficha anterior puede desaparecer silenciosamente. ... FAIL
+test_retains_history_and_uses_supplement (test_catalog_update.CatalogUpdateTests.test_retains_history_and_uses_supplement)
+El control nuevo no sustituye la evidencia previa. ... ERROR
+
+======================================================================
+ERROR: test_absence_not_qualification (test_catalog_update.CatalogUpdateTests.test_absence_not_qualification)
+Una herramienta no localizada conserva ese estado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_catalog_update.py", line 30, in test_absence_not_qualification
+    self.assertEqual(result['entries'][0]['wp04']['status'],
+                     ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_retains_history_and_uses_supplement (test_catalog_update.CatalogUpdateTests.test_retains_history_and_uses_supplement)
+El control nuevo no sustituye la evidencia previa.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_catalog_update.py", line 21, in test_retains_history_and_uses_supplement
+    self.assertEqual(result['entries'][0]['wp04']['status'],
+                     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'wp04'
+
+======================================================================
+FAIL: test_duplicate_rejected (test_catalog_update.CatalogUpdateTests.test_duplicate_rejected)
+Rechaza identidades repetidas en la población observada.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_catalog_update.py", line 36, in test_duplicate_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_historical_record_rejected (test_catalog_update.CatalogUpdateTests.test_missing_historical_record_rejected)
+Ninguna ficha anterior puede desaparecer silenciosamente.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_catalog_update.py", line 41, in test_missing_historical_record_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=2, errors=2)

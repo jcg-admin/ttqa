@@ -1,0 +1,171 @@
+FFFFF.FF                                                                 [100%]
+=================================== FAILURES ===================================
+____________________________ test_persist_revision _____________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-9/test_persist_revision0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}...9c2baa8beb66e', ...}}, 'project_id': 'alpha', ...}, '597bb057c4b2bb0226d3355cfee6f1a3130c697d4053bf5da13d07507d9441c5')
+
+    def test_persist_revision(project):
+        """Preserva el padre y enlaza la revisión mediante su huella."""
+        root, state, anchor = project
+        result = persist(project)
+>       assert result['sequence'] == 1
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sequence'
+
+tests/continuity/test_checkpoint_persistence.py:46: KeyError
+______________________________ test_no_overwrite _______________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-9/test_no_overwrite0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}, 'p...9c2baa8beb66e', ...}}, 'project_id': 'alpha', ...}, '597bb057c4b2bb0226d3355cfee6f1a3130c697d4053bf5da13d07507d9441c5')
+
+    def test_no_overwrite(project):
+        """Nunca sustituye un checkpoint previo ni otro archivo."""
+        root, _, anchor = project
+>       with pytest.raises(FileExistsError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'FileExistsError'>
+
+tests/continuity/test_checkpoint_persistence.py:57: Failed
+________________________ test_invalid_anchor_no_output _________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-9/test_invalid_anchor_no_output0'), {'accepted_memory_count': 0, 'pc03': {'U1':...9c2baa8beb66e', ...}}, 'project_id': 'alpha', ...}, '597bb057c4b2bb0226d3355cfee6f1a3130c697d4053bf5da13d07507d9441c5')
+
+    def test_invalid_anchor_no_output(project):
+        """Una recuperación inválida no materializa una nueva revisión."""
+        root, _, _ = project
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_persistence.py:65: Failed
+______________________________ test_unsafe_output ______________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-9/test_unsafe_output0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}, '...9c2baa8beb66e', ...}}, 'project_id': 'alpha', ...}, '597bb057c4b2bb0226d3355cfee6f1a3130c697d4053bf5da13d07507d9441c5')
+
+    def test_unsafe_output(project):
+        """Rechaza rutas fuera de la raíz autorizada."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_persistence.py:72: Failed
+_____________________________ test_symlink_parent ______________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-9/test_symlink_parent0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}, ...9c2baa8beb66e', ...}}, 'project_id': 'alpha', ...}, '597bb057c4b2bb0226d3355cfee6f1a3130c697d4053bf5da13d07507d9441c5')
+
+    def test_symlink_parent(project):
+        """No permite escribir a través de un directorio enlazado."""
+        root, _, _ = project
+        (root / 'alias').symlink_to(root, target_is_directory=True)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_persistence.py:80: Failed
+_____________________________ test_cli_transition ______________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-9/test_cli_transition0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}, ...9c2baa8beb66e', ...}}, 'project_id': 'alpha', ...}, '597bb057c4b2bb0226d3355cfee6f1a3130c697d4053bf5da13d07507d9441c5')
+
+    def test_cli_transition(project):
+        """Ejecuta una transición mediante el punto de entrada reutilizable."""
+        root, state, anchor = project
+        command = [sys.executable, '-B', '-m', 'scripts.recover_checkpoint',
+                   str(root), 'initial.json', 'next.json', '--anchor', anchor,
+                   '--project', 'alpha', '--source-sha256',
+                   state['source_sha256'], '--revision', 'r1',
+                   '--product', 'A', '--status', 'produced']
+        result = subprocess.run(command, capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+>       output = json.loads(result.stdout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/continuity/test_checkpoint_persistence.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7faaa9e8e120>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib/python3.13/json/decoder.py:363: JSONDecodeError
+__________________________ test_interrupted_producer ___________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-9/test_interrupted_producer0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'op...9c2baa8beb66e', ...}}, 'project_id': 'alpha', ...}, '597bb057c4b2bb0226d3355cfee6f1a3130c697d4053bf5da13d07507d9441c5')
+
+    def test_interrupted_producer(project):
+        """Persiste y termina anormalmente; otro proceso reanuda el trabajo."""
+        root, state, anchor = project
+        sha = state['source_sha256']
+        expected = dict(state)
+        expected['products'] = {'A': dict(state['products']['A'],
+                                          status='produced')}
+        expected.update(sequence=1, previous_checkpoint_sha256=anchor,
+                        previous_checkpoint_path='initial.json')
+        # La huella de salida esperada se deriva del fixture, no del productor.
+        data = (json.dumps(expected, indent=2, ensure_ascii=False,
+                           allow_nan=False) + '\n').encode()
+        command = (
+            'import os,sys; '
+            'from src.continuity.checkpoint import persist_transition; '
+            'persist_transition(sys.argv[1],"initial.json",sys.argv[2],'
+            '"alpha",sys.argv[3],"r1","A","produced","next.json"); '
+            'os._exit(17)'
+        )
+        interrupted = subprocess.run(
+            [sys.executable, '-B', '-c', command, str(root), anchor, sha],
+            capture_output=True, text=True,
+        )
+        assert interrupted.returncode == 17, interrupted.stderr
+>       assert (root / 'next.json').read_bytes() == data
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/continuity/test_checkpoint_persistence.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-9/test_interrupted_producer0/next.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-9/test_interrupted_producer0/next.json'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/continuity/test_checkpoint_persistence.py::test_persist_revision - KeyError: 'sequence'
+FAILED tests/continuity/test_checkpoint_persistence.py::test_no_overwrite - Failed: DID NOT RAISE <class 'FileExistsError'>
+FAILED tests/continuity/test_checkpoint_persistence.py::test_invalid_anchor_no_output - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_persistence.py::test_unsafe_output - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_persistence.py::test_symlink_parent - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_persistence.py::test_cli_transition - json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+FAILED tests/continuity/test_checkpoint_persistence.py::test_interrupted_producer - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-9/test_interrupted_producer0/next.json'
+7 failed, 1 passed in 1.61s

@@ -1,0 +1,21 @@
+test_catalog_ids_unique_on_replay (test_wp04_census.CensusTests.test_catalog_ids_unique_on_replay)
+Repetir el censo no duplica los candidatos ya registrados. ... FAIL
+test_fonttools_alias (test_wp04_census.CensusTests.test_fonttools_alias)
+El nombre de distribución no se confunde con el módulo. ... ok
+test_missing_optional_resource (test_wp04_census.CensusTests.test_missing_optional_resource)
+Un recurso opcional ausente no interrumpe el censo completo. ... ok
+
+======================================================================
+FAIL: test_catalog_ids_unique_on_replay (test_wp04_census.CensusTests.test_catalog_ids_unique_on_replay)
+Repetir el censo no duplica los candidatos ya registrados.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_wp04_census.py", line 44, in test_catalog_ids_unique_on_replay
+    self.assertEqual(ids.count('python/inspect'), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+FAILED (failures=1)

@@ -1,0 +1,67 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "executable": "/opt/pyvenv/bin/python",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "pytest": "9.0.2",
+  "dependencies": {
+    "PyMuPDF": {
+      "required": "1.26.7",
+      "installed": "1.26.7"
+    },
+    "pdfplumber": {
+      "required": "0.11.9",
+      "installed": "0.11.9"
+    },
+    "pypdf": {
+      "required": "5.9.0",
+      "installed": "5.9.0"
+    },
+    "reportlab": {
+      "required": "4.4.9",
+      "installed": "4.4.9"
+    },
+    "Pillow": {
+      "required": "12.3.0",
+      "installed": "12.3.0"
+    },
+    "jsonschema": {
+      "required": "4.26.0",
+      "installed": "4.26.0"
+    },
+    "rapidfuzz": {
+      "required": "3.14.3",
+      "installed": "3.14.3"
+    },
+    "scikit-learn": {
+      "required": "1.8.0",
+      "installed": "1.8.0"
+    },
+    "numpy": {
+      "required": "2.3.5",
+      "installed": "2.3.5"
+    },
+    "scipy": {
+      "required": "1.17.0",
+      "installed": "1.17.0"
+    },
+    "pyphen": {
+      "required": "0.17.2",
+      "installed": "0.17.2"
+    }
+  },
+  "native_ldconfig": [
+    "libsphinxbase.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsphinxbase.so.3",
+    "libpocketsphinx.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpocketsphinx.so.3",
+    "libicuuc.so.76 (libc6,x86-64) => /lib/x86_64-linux-gnu/libicuuc.so.76",
+    "libicuuc.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libicuuc.so",
+    "libhunspell-1.7.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libhunspell-1.7.so.0",
+    "libespeak.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libespeak.so.1"
+  ],
+  "r01_model": "/usr/share/pocketsphinx/model/en-us",
+  "r01_members_verified": 11,
+  "matching_model_hashes_in_parent_tree": [],
+  "installations": 0,
+  "limitations": [
+    "ABI completo y licencias no recualificados."
+  ]
+}

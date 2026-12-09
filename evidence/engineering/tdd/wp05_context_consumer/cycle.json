@@ -1,0 +1,116 @@
+{
+  "requirement_id": "wp05_context_consumer",
+  "red_reason": "Missing pinned context identity and recovery entry point",
+  "environment": "Python 3.13.5",
+  "review": "Recovered RED/GREEN; final shared regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/recovery.py.txt",
+        "bytes": 8148,
+        "sha256": "fcde0f6ac54ec71d365fd6276fb4e7dac6075cc6e5100fced29befa6244a3d2f"
+      },
+      "test": {
+        "path": "red/test_context_recovery.py.txt",
+        "bytes": 8440,
+        "sha256": "bef19287b0354fdee1411d6f51e2e085baf9c845817755094fca42957cc17db5"
+      },
+      "inputs": [
+        {
+          "path": "red/recovery.py.txt",
+          "bytes": 8148,
+          "sha256": "fcde0f6ac54ec71d365fd6276fb4e7dac6075cc6e5100fced29befa6244a3d2f"
+        },
+        {
+          "path": "red/recover_context.py.txt",
+          "bytes": 262,
+          "sha256": "9b039d40ad1314b43089ec75873a9f7907926208824b95525bc421ace774db9d"
+        },
+        {
+          "path": "red/test_context_recovery.py.txt",
+          "bytes": 8440,
+          "sha256": "bef19287b0354fdee1411d6f51e2e085baf9c845817755094fca42957cc17db5"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 2810,
+        "sha256": "4b12358d644f1ea3c25e5dfefa25a62beae48153b3ca01b7076ade594bb79543"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/recovery.py.txt",
+        "bytes": 8590,
+        "sha256": "b1d523b0a0b437a4ec8906a57e51f10907628dd6c2d603011e51d52f9930d5de"
+      },
+      "test": {
+        "path": "green/test_context_recovery.py.txt",
+        "bytes": 8440,
+        "sha256": "bef19287b0354fdee1411d6f51e2e085baf9c845817755094fca42957cc17db5"
+      },
+      "inputs": [
+        {
+          "path": "green/recovery.py.txt",
+          "bytes": 8590,
+          "sha256": "b1d523b0a0b437a4ec8906a57e51f10907628dd6c2d603011e51d52f9930d5de"
+        },
+        {
+          "path": "green/recover_context.py.txt",
+          "bytes": 1136,
+          "sha256": "f729589934788c01032f2be44b0ddf2b0d3b113c51da6dc805aef1c3f31b4a6f"
+        },
+        {
+          "path": "green/test_context_recovery.py.txt",
+          "bytes": 8440,
+          "sha256": "bef19287b0354fdee1411d6f51e2e085baf9c845817755094fca42957cc17db5"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "30c1406daaaef461df89c5a5653a641b987be402add34509d157a45438b3ff3c"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/recovery.py.txt",
+        "bytes": 8706,
+        "sha256": "6bd7afebff3b0d359f4cc1e2c41408036429b4ab333c3f1222947bef5f157337"
+      },
+      "test": {
+        "path": "refactor/test_context_recovery.py.txt",
+        "bytes": 8414,
+        "sha256": "8391aca3e03c008acdbfb1008178c0a5e53e4ee68632483fb52547226a082966"
+      },
+      "inputs": [
+        {
+          "path": "refactor/recovery.py.txt",
+          "bytes": 8706,
+          "sha256": "6bd7afebff3b0d359f4cc1e2c41408036429b4ab333c3f1222947bef5f157337"
+        },
+        {
+          "path": "refactor/recover_context.py.txt",
+          "bytes": 1136,
+          "sha256": "f729589934788c01032f2be44b0ddf2b0d3b113c51da6dc805aef1c3f31b4a6f"
+        },
+        {
+          "path": "refactor/test_context_recovery.py.txt",
+          "bytes": 8414,
+          "sha256": "8391aca3e03c008acdbfb1008178c0a5e53e4ee68632483fb52547226a082966"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor.log",
+        "bytes": 692,
+        "sha256": "41e2a44eed8f4c68679fc55dbc08edf4d355d3634c17da97db4dea756475bc6d"
+      }
+    }
+  ]
+}

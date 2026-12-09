@@ -1,0 +1,56 @@
+{
+  "revision": "0.3.1",
+  "parent": "0.3.0",
+  "parent_sha256": "8dac3eec749f300cfa77758b9be9e2722337ffa00c07d59e070070a493be42d7",
+  "pc03": {
+    "P24-DEF": "open",
+    "P12-SEC12": "open",
+    "P452-BA": "open",
+    "P452-ANALYST": "open",
+    "P24-FIGURE": "open",
+    "P111-TABLE": "open",
+    "P503-ANALYZE": "open",
+    "P480-APPENDIX-B": "open",
+    "P481-APPENDIX-B": "open"
+  },
+  "accepted_memory_count": 0,
+  "inventory": {
+    "physical_pages": 514,
+    "physical_blocks": 11340,
+    "semantic_inventory": "partial"
+  },
+  "chapter_01": {
+    "source_pages": [
+      11,
+      20
+    ],
+    "draft_pages": 10,
+    "status": "provisional_not_accepted",
+    "outside_chapter_links_pending": 2
+  },
+  "orthography": {
+    "status": "qualified_limited",
+    "resource": "expanded",
+    "identity": {
+      "archive": "es_MX-es_MX.tar.gz",
+      "member_prefix": "es_MX-es_MX/es_MX",
+      "declared_entries": 66663,
+      "actual_entries": 66663,
+      "aff_sha256": "d966cb748e4a688ed75ec84b50c0835ac438e5325ee4fce703a093794f9cba7e",
+      "dic_sha256": "ad8b55c780666986eee038cc6f290e88779058429d77cb73f312d6daad584d08"
+    },
+    "counts": {
+      "recognized": 2897,
+      "policy_excluded": 547,
+      "review": 78
+    },
+    "review_unique": 41,
+    "generation": "not_qualified"
+  },
+  "next": [
+    "resolver las alertas localizadas con PT05 y contexto A19",
+    "evaluación semántica separada de batch-001",
+    "alineación por bloques y evaluación del capítulo 1",
+    "producción del capítulo 2"
+  ]
+}

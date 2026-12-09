@@ -1,0 +1,100 @@
+test_classification (test_tool_probe.ToolProbeTests.test_classification)
+Localización no equivale a cualificación. ... FAIL
+test_command_exit (test_tool_probe.ToolProbeTests.test_command_exit)
+Conserva el código de salida y los flujos. ... FAIL
+test_dictionary_count (test_tool_probe.ToolProbeTests.test_dictionary_count)
+Conserva cabecera y conteo sin interpretar formas flexionadas. ... FAIL
+test_dictionary_mismatch (test_tool_probe.ToolProbeTests.test_dictionary_mismatch)
+Un conteo discrepante conserva su diagnóstico. ... FAIL
+test_identity (test_tool_probe.ToolProbeTests.test_identity)
+Identifica bytes sin alterar el archivo. ... ERROR
+test_missing_command (test_tool_probe.ToolProbeTests.test_missing_command)
+Distingue herramienta no localizada de una ejecución. ... FAIL
+test_missing_file (test_tool_probe.ToolProbeTests.test_missing_file)
+Una ausencia no se convierte en identidad válida. ... ok
+test_timeout (test_tool_probe.ToolProbeTests.test_timeout)
+Un límite de tiempo no se declara éxito. ... FAIL
+
+======================================================================
+ERROR: test_identity (test_tool_probe.ToolProbeTests.test_identity)
+Identifica bytes sin alterar el archivo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_tool_probe.py", line 22, in test_identity
+    self.assertEqual(result['bytes'], 3)
+                     ~~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_classification (test_tool_probe.ToolProbeTests.test_classification)
+Localización no equivale a cualificación.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_tool_probe.py", line 56, in test_classification
+    self.assertEqual(classify_probe(False, []), 'not_located')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_implemented' != 'not_located'
+- not_implemented
++ not_located
+
+
+======================================================================
+FAIL: test_command_exit (test_tool_probe.ToolProbeTests.test_command_exit)
+Conserva el código de salida y los flujos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_tool_probe.py", line 37, in test_command_exit
+    self.assertEqual(result['exit_code'], 7)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 7
+
+======================================================================
+FAIL: test_dictionary_count (test_tool_probe.ToolProbeTests.test_dictionary_count)
+Conserva cabecera y conteo sin interpretar formas flexionadas.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_tool_probe.py", line 70, in test_dictionary_count
+    self.assertEqual(result['declared_entries'], 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_dictionary_mismatch (test_tool_probe.ToolProbeTests.test_dictionary_mismatch)
+Un conteo discrepante conserva su diagnóstico.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_tool_probe.py", line 81, in test_dictionary_mismatch
+    self.assertFalse(dictionary_inventory(base)['count_matches'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_command (test_tool_probe.ToolProbeTests.test_missing_command)
+Distingue herramienta no localizada de una ejecución.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_tool_probe.py", line 44, in test_missing_command
+    self.assertEqual(result['status'], 'not_located')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_implemented' != 'not_located'
+- not_implemented
++ not_located
+
+
+======================================================================
+FAIL: test_timeout (test_tool_probe.ToolProbeTests.test_timeout)
+Un límite de tiempo no se declara éxito.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_tool_probe.py", line 51, in test_timeout
+    self.assertEqual(result['status'], 'timeout')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_implemented' != 'timeout'
+- not_implemented
++ timeout
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+FAILED (failures=6, errors=1)

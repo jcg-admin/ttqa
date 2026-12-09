@@ -1,0 +1,13 @@
+"""Contratos de identidad de archivos y bytes."""
+
+from pathlib import Path
+
+
+def digest(data: bytes) -> str:
+    """Calcula la identidad SHA-256 de los bytes."""
+    return ''
+
+
+def file_digest(path: Path, chunk_size: int = 1048576) -> str:
+    """Calcula la identidad de un archivo por bloques."""
+    return ''

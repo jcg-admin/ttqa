@@ -1,0 +1,11 @@
+"""Interfaces de publicación antes de implementar el contrato: RED."""
+
+
+def preserve_and_replace(root, path, content, history):
+    """Preserva una revisión antes de sustituirla."""
+    return path
+
+
+def publish_tree(root, output, revision):
+    """Publica un árbol con manifiesto exacto."""
+    return {'manifest_entries': 0}

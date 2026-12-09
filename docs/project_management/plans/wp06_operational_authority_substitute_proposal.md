@@ -1,0 +1,15 @@
+# Propuesta de autoridad sustitutiva WP06-07 — no autorizada
+
+**Estado:** propuesta; CC02 abierto. La fuente original de las 26 actividades no fue recuperada en las búsquedas documentadas en CP11 y CP12. Esta propuesta no es esa fuente ni otra evidencia histórica.
+
+Se propone adoptar explícitamente las 26 filas de `wp06_operational_authority_substitute_proposal.csv`, que preservan los identificadores y títulos reconstruidos en CP12, obligaciones comprobables, vínculos a CC01–CC23 sin modificar su redacción, evidencias y límites. Los conjuntos originales de 15 actividades WP06-A y 11 WP06-L se conservan por separado en el crosswalk, sin equivalencia inferida por cantidad. Se preservan asimismo los contratos de la instrucción original WP06-07, incluidos sus bloques originales B01–B07; los identificadores homónimos de la matriz CP12 no los sustituyen.
+
+**Decisión solicitada:** aprobar o ajustar el listado de obligaciones sustitutivo, mediante decisión explícita y revisión de trazabilidad; registrar la imposibilidad de acreditar recuperación original de CC02 y autorizar, si procede, su resolución por sustitución controlada. No cambiar unilateralmente CC02 ni aceptar el cierre por esta propuesta. Si se recupera la autoridad original, contrastar discrepancias antes de cualquier cierre. La aprobación no elimina obligaciones abiertas (incluido CC12), ni autoriza transferencias, cierre, L11 o WP07.
+
+**Límite documental propuesto:** WP06-07 habilita localización, detección de cortes, distinción justificada de guiones y reconstrucción derivada reversible en el flujo de inventario. No se demostró composición final de un libro ni validación visual completa. El plan vigente conserva las obligaciones de producción, migración, evaluación y demostración multiproyecto; esta delimitación no es transferencia de alcance.
+
+## Revisión 1.1 — TTQA-EXEC-04 (propuesta no autorizada)
+
+Las 26 filas se contrastaron contra 37 secciones de la instrucción original (§§12–23 y disposiciones transversales) y los 23 criterios CC01–CC23. Véase `wp06_original_obligations.csv` (texto de autoridad, localizador, actividad propuesta, evidencia, estado y remanente) y `wp06_capability_gap_details.csv` (13 capacidades, campos de §12.3). Los vínculos se proponen como cobertura de obligaciones, no como identidad de actividades. Se incorporan expresamente CC15/CC16, fuentes/recursos/candidatos/evidencia, todos los errores de §15.2, el ciclo TDD de §16.1, la cualificación condicionante de §16.3, los 15 controles de §23 y el nombre final de §22. Los B01–B05 de la matriz CP12 son brechas reconstruidas, no los B01–B07 originales. No se declara completitud de una lista no recuperada.
+
+CC02 abierto; CC03 parcial hasta decisión; CC06 parcial por evidencia histórica no individualizada; CC12 parcial por encabezado exacto Hunspell no recuperado. CC23 abierto. No se transfiere ninguna obligación ni se modifica la redacción original de los criterios. Las decisiones concretas se presentan en `wp06_closure_decisions.md`.

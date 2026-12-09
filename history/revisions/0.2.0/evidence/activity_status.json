@@ -1,0 +1,68 @@
+{
+  "activities": [
+    {
+      "id": "A01",
+      "state": "complete"
+    },
+    {
+      "id": "A02",
+      "state": "complete"
+    },
+    {
+      "id": "A03",
+      "state": "complete_trial_overlay"
+    },
+    {
+      "id": "A04",
+      "state": "partial_no_dictionary"
+    },
+    {
+      "id": "A05",
+      "state": "partial_independence_pending"
+    },
+    {
+      "id": "A06",
+      "state": "complete_experimental"
+    },
+    {
+      "id": "A07",
+      "state": "complete_scoped"
+    },
+    {
+      "id": "A08",
+      "state": "complete_internal_only"
+    },
+    {
+      "id": "A09",
+      "state": "complete_internal_only"
+    },
+    {
+      "id": "A10",
+      "state": "complete_experimental"
+    },
+    {
+      "id": "A11",
+      "state": "complete_scoped"
+    },
+    {
+      "id": "A12",
+      "state": "decision_open_all"
+    },
+    {
+      "id": "A13",
+      "state": "complete_empty_accepted_memory"
+    },
+    {
+      "id": "A14",
+      "state": "complete_provisional_only"
+    },
+    {
+      "id": "A15",
+      "state": "complete_scoped"
+    },
+    {
+      "id": "A16",
+      "state": "complete"
+    }
+  ]
+}

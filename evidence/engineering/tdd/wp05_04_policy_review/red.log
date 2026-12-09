@@ -1,0 +1,74 @@
+.F.                                                                   [100%]
+=================================== FAILURES ===================================
+__________________ GenericPolicyTests.test_reject_bare_string __________________
+
+self = <test_generic_policy.GenericPolicyTests testMethod=test_reject_bare_string>
+
+    def test_reject_bare_string(self):
+        """Una cadena no es una colección de términos de política."""
+        checker = MagicMock()
+>       with self.assertRaisesRegex(ValueError, 'Invalid policy terms'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/linguistics/test_generic_policy.py:15: AssertionError
+__________ GenericPolicyTests.test_reject_non_collection (terms=None) __________
+
+self = <test_generic_policy.GenericPolicyTests testMethod=test_reject_non_collection>
+
+    def test_reject_non_collection(self):
+        """Rechaza tipos ambiguos o incompatibles con una política."""
+        for terms in (None, b'ABC', {'ABC': True}):
+            with self.subTest(terms=terms):
+                checker = MagicMock()
+                with self.assertRaisesRegex(ValueError,
+                                            'Invalid policy terms'):
+>                   audit_text('A B C', terms, checker)
+
+tests/linguistics/test_generic_policy.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def audit_text(text, terms, checker):
+        """Aplica exclusiones literales completas y consulta palabras NFC."""
+>       terms = tuple(terms)
+                ^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not iterable
+
+src/linguistics/orthography.py:11: TypeError
+_________ GenericPolicyTests.test_reject_non_collection (terms=b'ABC') _________
+ValueError: Invalid policy term
+
+During handling of the above exception, another exception occurred:
+
+self = <test_generic_policy.GenericPolicyTests testMethod=test_reject_non_collection>
+
+    def test_reject_non_collection(self):
+        """Rechaza tipos ambiguos o incompatibles con una política."""
+        for terms in (None, b'ABC', {'ABC': True}):
+            with self.subTest(terms=terms):
+                checker = MagicMock()
+>               with self.assertRaisesRegex(ValueError,
+                                            'Invalid policy terms'):
+E                                           AssertionError: "Invalid policy terms" does not match "Invalid policy term"
+
+tests/linguistics/test_generic_policy.py:24: AssertionError
+_____ GenericPolicyTests.test_reject_non_collection (terms={'ABC': True}) ______
+
+self = <test_generic_policy.GenericPolicyTests testMethod=test_reject_non_collection>
+
+    def test_reject_non_collection(self):
+        """Rechaza tipos ambiguos o incompatibles con una política."""
+        for terms in (None, b'ABC', {'ABC': True}):
+            with self.subTest(terms=terms):
+                checker = MagicMock()
+>               with self.assertRaisesRegex(ValueError,
+                                            'Invalid policy terms'):
+E                                           AssertionError: ValueError not raised
+
+tests/linguistics/test_generic_policy.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_generic_policy.py::GenericPolicyTests::test_reject_bare_string - AssertionError: ValueError not raised
+SUBFAILED(terms=None) tests/linguistics/test_generic_policy.py::GenericPolicyTests::test_reject_non_collection - TypeError: 'NoneType' object is not iterable
+SUBFAILED(terms=b'ABC') tests/linguistics/test_generic_policy.py::GenericPolicyTests::test_reject_non_collection - AssertionError: "Invalid policy terms" does not match "Invalid policy term"
+SUBFAILED(terms={'ABC': True}) tests/linguistics/test_generic_policy.py::GenericPolicyTests::test_reject_non_collection - AssertionError: ValueError not raised
+4 failed, 2 passed in 0.08s

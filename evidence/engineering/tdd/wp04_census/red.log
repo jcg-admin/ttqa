@@ -1,0 +1,38 @@
+test_fonttools_alias (test_wp04_census.CensusTests.test_fonttools_alias)
+El nombre de distribución no se confunde con el módulo. ... FAIL
+test_missing_optional_resource (test_wp04_census.CensusTests.test_missing_optional_resource)
+Un recurso opcional ausente no interrumpe el censo completo. ... ERROR
+
+======================================================================
+ERROR: test_missing_optional_resource (test_wp04_census.CensusTests.test_missing_optional_resource)
+Un recurso opcional ausente no interrumpe el censo completo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_wp04_census.py", line 24, in test_missing_optional_resource
+    result = resource_paths()
+  File "/mnt/data/ttqa_wp04_checkpoint/tools/qualification/qualify_wp04.py", line 97, in resource_paths
+    'textblob-en-spelling': [str(pkg['textblob'] / 'en/en-spelling.txt')],
+                                 ~~~^^^^^^^^^^^^
+KeyError: 'textblob'
+
+======================================================================
+FAIL: test_fonttools_alias (test_wp04_census.CensusTests.test_fonttools_alias)
+El nombre de distribución no se confunde con el módulo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp04_checkpoint/tests/qualification/test_wp04_census.py", line 17, in test_fonttools_alias
+    locate.assert_called_once_with('fontTools')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 991, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 979, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: find_spec('fontTools')
+  Actual: find_spec('fonttools')
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+FAILED (failures=1, errors=1)

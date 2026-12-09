@@ -1,0 +1,131 @@
+F.FFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_invalid_schema[project_id-123] ______________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-7/test_invalid_schema_project_id0'), {'accepted_memory_count': 0, 'pc03': {'U1'...n': 'r1', 'sha256': '41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d', ...}}, 'project_id': 123, ...})
+key = 'project_id', value = 123
+
+    @pytest.mark.parametrize('key,value', [
+        ('project_id', 123), ('revision', []), ('pc03', []),
+        ('accepted_memory_count', -1), ('products', []),
+    ])
+    def test_invalid_schema(project, key, value):
+        """Rechaza tipos incompatibles con diagnóstico contractual."""
+        root, state = project
+        state[key] = value
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_hardening.py:34: Failed
+_______________________ test_invalid_schema[pc03-value2] _______________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-7/test_invalid_schema_pc03_value0'), {'accepted_memory_count': 0, 'pc03': [], '...'r1', 'sha256': '41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d', ...}}, 'project_id': 'alpha', ...})
+key = 'pc03', value = []
+
+    @pytest.mark.parametrize('key,value', [
+        ('project_id', 123), ('revision', []), ('pc03', []),
+        ('accepted_memory_count', -1), ('products', []),
+    ])
+    def test_invalid_schema(project, key, value):
+        """Rechaza tipos incompatibles con diagnóstico contractual."""
+        root, state = project
+        state[key] = value
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_hardening.py:34: Failed
+________________ test_invalid_schema[accepted_memory_count--1] _________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-7/test_invalid_schema_accepted_m0'), {'accepted_memory_count': -1, 'pc03': {'U1...'r1', 'sha256': '41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d', ...}}, 'project_id': 'alpha', ...})
+key = 'accepted_memory_count', value = -1
+
+    @pytest.mark.parametrize('key,value', [
+        ('project_id', 123), ('revision', []), ('pc03', []),
+        ('accepted_memory_count', -1), ('products', []),
+    ])
+    def test_invalid_schema(project, key, value):
+        """Rechaza tipos incompatibles con diagnóstico contractual."""
+        root, state = project
+        state[key] = value
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_hardening.py:34: Failed
+_____________________ test_invalid_schema[products-value4] _____________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-7/test_invalid_schema_products_v0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}, 'products': [], 'project_id': 'alpha', ...})
+key = 'products', value = []
+
+    @pytest.mark.parametrize('key,value', [
+        ('project_id', 123), ('revision', []), ('pc03', []),
+        ('accepted_memory_count', -1), ('products', []),
+    ])
+    def test_invalid_schema(project, key, value):
+        """Rechaza tipos incompatibles con diagnóstico contractual."""
+        root, state = project
+        state[key] = value
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_hardening.py:34: Failed
+_____________________________ test_missing_fields ______________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-7/test_missing_fields0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}, ...1cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d', 'status': 'recovered'}}, 'project_id': 'alpha', ...})
+
+    def test_missing_fields(project):
+        """No permite errores de acceso a claves como diagnóstico."""
+        root, state = project
+        del state['products']['A']['dependencies']
+        with pytest.raises(ValueError):
+>           validate_state(state, root)
+
+tests/continuity/test_checkpoint_hardening.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/continuity/checkpoint.py:56: in validate_state
+    visit(key)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+key = 'A'
+
+    def visit(key):
+        """Detecta ciclos y dependencias incompatibles."""
+        if key in active or key not in products:
+            raise ValueError('Invalid dependency graph')
+        if key in visited:
+            return
+        active.add(key)
+        row = products[key]
+        if (row['revision'] != state['revision']
+                or row['status'] not in TRANSITIONS
+                or not valid_member(row['path'])):
+            raise ValueError('Invalid product contract')
+>       for dep, sha in row['dependencies'].items():
+                        ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'dependencies'
+
+src/continuity/checkpoint.py:43: KeyError
+_____________________________ test_pending_digest ______________________________
+
+project = (PosixPath('/tmp/pytest-of-root/pytest-7/test_pending_digest0'), {'accepted_memory_count': 0, 'pc03': {'U1': 'open'}, ...s': {'A': {'dependencies': {}, 'path': 'source', 'revision': 'r1', 'sha256': 'bad', ...}}, 'project_id': 'alpha', ...})
+
+    def test_pending_digest(project):
+        """Incluso un producto pendiente debe declarar identidad válida."""
+        root, state = project
+        state['products']['A'].update(status='pending', sha256='bad')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/continuity/test_checkpoint_hardening.py:50: Failed
+=========================== short test summary info ============================
+FAILED tests/continuity/test_checkpoint_hardening.py::test_invalid_schema[project_id-123] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_hardening.py::test_invalid_schema[pc03-value2] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_hardening.py::test_invalid_schema[accepted_memory_count--1] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_hardening.py::test_invalid_schema[products-value4] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/continuity/test_checkpoint_hardening.py::test_missing_fields - KeyError: 'dependencies'
+FAILED tests/continuity/test_checkpoint_hardening.py::test_pending_digest - Failed: DID NOT RAISE <class 'ValueError'>
+6 failed, 2 passed in 0.11s

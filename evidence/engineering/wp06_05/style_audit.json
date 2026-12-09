@@ -1,0 +1,6 @@
+{
+  "tools/research/espeak_phonetics.py": [],
+  "tools/research/qualify_espeak.py": [],
+  "tests/research/test_espeak_phonetics.py": [],
+  "tools/maintenance/finalize_wp06_05.py": []
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "unicode-normalization",
+  "input_sha256": "59894acf468ce697aff82264c6d1df3c74b0fee775c32b7c933a0748cb1d36de",
+  "references": [
+    {
+      "path": "docs/engineering/wp05_02_unicode.md",
+      "bytes": 8536,
+      "sha256": "d84cc4fb5e001769fa448ab706ad142ea44b70ccb58a3864a20edb46efff6ee1"
+    },
+    {
+      "path": "src/normalization/unicode.py",
+      "bytes": 2751,
+      "sha256": "b24c035a99b3c10369b55b92f29bfe1db7a368a66c61c1ccc1e798c0e58dc6a2"
+    },
+    {
+      "path": "evidence/engineering/wp05_02/unicode_population.json",
+      "bytes": 14581455,
+      "sha256": "60cd9c6ef7f822b1f5354766ae7227702a0b070954216b9abab4bdc3180a900f"
+    },
+    {
+      "path": "evidence/engineering/tdd/wp05_unicode/cycle.json",
+      "bytes": 6437,
+      "sha256": "2c35bcc77dba42e9f45e4ff7f8d9a90ee1dd4b024dfba4cf18045a1e385f359a"
+    },
+    {
+      "path": "evidence/engineering/wp05_02/historical_regressions.json",
+      "bytes": 5060,
+      "sha256": "ee58739d5d0f23f41d785614ba7677542156c10721763d540bae0c7a65485e7b"
+    }
+  ],
+  "recovery": "recovery.json"
+}

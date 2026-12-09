@@ -1,0 +1,29 @@
+{
+  "revision": "0.2.0",
+  "parent_sha256": "478c223dad58cb7aaa22d8f6e44ba01323feb7cdc4409d53a949301d2643ecf5",
+  "source_sha256": "7869776a48c8b53a0a2d51e17036d6f7dc55a5a92ac924e4195904b4a82ee00b",
+  "batch_001": {
+    "units": 4,
+    "blocks": 8,
+    "candidates": 4,
+    "internal_review": 4,
+    "accepted": 0
+  },
+  "pc03": {
+    "P12-SEC12": "open",
+    "P24-DEF": "open",
+    "P452-BA": "open",
+    "P452-ANALYST": "open",
+    "P111-TABLE": "open",
+    "P503-ANALYZE": "open",
+    "P24-FIGURE": "open",
+    "P480-APPENDIX-B": "open",
+    "P481-APPENDIX-B": "open"
+  },
+  "next": [
+    "Evaluar candidatos en un nuevo chat convencional sin diagnósticos del productor ni clave.",
+    "Cotejar referencias y destino; resolver política terminológica y suficiencia ortográfica.",
+    "Solo después de PC03 y aceptación, incorporar a memoria aceptada.",
+    "Evaluar lote estructural preparado y ampliar inventario global."
+  ]
+}

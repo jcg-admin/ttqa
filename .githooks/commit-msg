@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+export PYTHONDONTWRITEBYTECODE=1
+exec /usr/bin/python3.13 "$root/tools/cloud/commit_message.py" "$1"

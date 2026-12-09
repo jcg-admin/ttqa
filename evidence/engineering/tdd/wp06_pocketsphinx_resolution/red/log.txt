@@ -1,0 +1,133 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________________ test_default _________________________________
+
+    def test_default():
+        """Resuelve el recurso instalado, no la copia histórica."""
+>       assert resolve_model(ROOT) == INSTALLED.resolve()
+E       AssertionError: assert PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') == PosixPath('/usr/share/pocketsphinx/model/en-us')
+E        +  where PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') = resolve_model(PosixPath('/mnt/data/wp0606_r01'))
+E        +  and   PosixPath('/usr/share/pocketsphinx/model/en-us') = resolve()
+E        +    where resolve = PosixPath('/usr/share/pocketsphinx/model/en-us').resolve
+
+tests/research/test_pocketsphinx_model.py:15: AssertionError
+________________________________ test_explicit _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0')
+
+    def test_explicit(tmp_path):
+        """Permite seleccionar una instalación equivalente."""
+        model = tmp_path / 'model'
+        shutil.copytree(INSTALLED, model)
+>       assert resolve_model(ROOT, model) == model.resolve()
+E       AssertionError: assert PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') == PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model')
+E        +  where PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') = resolve_model(PosixPath('/mnt/data/wp0606_r01'), PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model'))
+E        +  and   PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model') = resolve()
+E        +    where resolve = PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model').resolve
+
+tests/research/test_pocketsphinx_model.py:22: AssertionError
+_________________________________ test_missing _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-16/test_missing0')
+
+    def test_missing(tmp_path):
+        """Rechaza un directorio ausente sin recurrir a una copia."""
+>       with pytest.raises(ValueError, match='Missing model'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_pocketsphinx_model.py:27: Failed
+_______________________ test_missing_member[en-us/mdef] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-16/test_missing_member_en_us_mdef0')
+name = 'en-us/mdef'
+
+    @pytest.mark.parametrize('name', ['en-us/mdef', 'en-us-phone.lm.bin'])
+    def test_missing_member(tmp_path, name):
+        """Verifica incluso los recursos no utilizados por el decodificador."""
+        model = tmp_path / 'model'
+        shutil.copytree(INSTALLED, model)
+        (model / name).unlink()
+>       with pytest.raises(ValueError, match='Missing model member'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_pocketsphinx_model.py:37: Failed
+___________________ test_missing_member[en-us-phone.lm.bin] ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-16/test_missing_member_en_us_phon0')
+name = 'en-us-phone.lm.bin'
+
+    @pytest.mark.parametrize('name', ['en-us/mdef', 'en-us-phone.lm.bin'])
+    def test_missing_member(tmp_path, name):
+        """Verifica incluso los recursos no utilizados por el decodificador."""
+        model = tmp_path / 'model'
+        shutil.copytree(INSTALLED, model)
+        (model / name).unlink()
+>       with pytest.raises(ValueError, match='Missing model member'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_pocketsphinx_model.py:37: Failed
+__________________________ test_same_size_corruption ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-16/test_same_size_corruption0')
+
+    def test_same_size_corruption(tmp_path):
+        """Rechaza contenido modificado de igual tamaño."""
+        model = tmp_path / 'model'
+        shutil.copytree(INSTALLED, model)
+        path = model / 'en-us/noisedict'
+        data = path.read_bytes()
+        path.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+>       with pytest.raises(ValueError, match='Model identity mismatch'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_pocketsphinx_model.py:48: Failed
+_________________________________ test_symlink _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-16/test_symlink0')
+
+    def test_symlink(tmp_path):
+        """Rechaza un miembro que apunta fuera del recurso."""
+        model = tmp_path / 'model'
+        shutil.copytree(INSTALLED, model)
+        path = model / 'en-us/noisedict'
+        path.unlink()
+        path.symlink_to(INSTALLED / 'en-us/noisedict')
+>       with pytest.raises(ValueError, match='Symbolic model member'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_pocketsphinx_model.py:59: Failed
+____________________________ test_inventory_tamper _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-16/test_inventory_tamper0')
+
+    def test_inventory_tamper(tmp_path):
+        """Rechaza modificaciones del inventario de referencia."""
+        path = tmp_path / 'evidence/engineering/wp06_06/model_inventory.json'
+        path.parent.mkdir(parents=True)
+        path.write_text('[]')
+>       with pytest.raises(ValueError, match='Model inventory identity'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/research/test_pocketsphinx_model.py:68: Failed
+=========================== short test summary info ============================
+FAILED tests/research/test_pocketsphinx_model.py::test_default - AssertionError: assert PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') == PosixPath('/usr/share/pocketsphinx/model/en-us')
+ +  where PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') = resolve_model(PosixPath('/mnt/data/wp0606_r01'))
+ +  and   PosixPath('/usr/share/pocketsphinx/model/en-us') = resolve()
+ +    where resolve = PosixPath('/usr/share/pocketsphinx/model/en-us').resolve
+FAILED tests/research/test_pocketsphinx_model.py::test_explicit - AssertionError: assert PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') == PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model')
+ +  where PosixPath('/mnt/data/wp0606_r01/tools/pocketsphinx/en-us') = resolve_model(PosixPath('/mnt/data/wp0606_r01'), PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model'))
+ +  and   PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model') = resolve()
+ +    where resolve = PosixPath('/tmp/pytest-of-root/pytest-16/test_explicit0/model').resolve
+FAILED tests/research/test_pocketsphinx_model.py::test_missing - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_pocketsphinx_model.py::test_missing_member[en-us/mdef] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_pocketsphinx_model.py::test_missing_member[en-us-phone.lm.bin] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_pocketsphinx_model.py::test_same_size_corruption - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_pocketsphinx_model.py::test_symlink - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/research/test_pocketsphinx_model.py::test_inventory_tamper - Failed: DID NOT RAISE <class 'ValueError'>
+8 failed in 0.30s

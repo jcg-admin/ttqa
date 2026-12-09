@@ -1,0 +1,155 @@
+{
+  "package": "WP02",
+  "input_archive": "ttqa-production-0.3.3-wp01.zip",
+  "input_sha256": "ca0a909194948e2855f65b6b56e61ee69658cf1238172d84b3bdfc748fde1540",
+  "manifest_verified": 467,
+  "regular_file_occurrences": 1507,
+  "direct_file_occurrences": 468,
+  "nested_file_occurrences": 1039,
+  "archive_occurrences": 13,
+  "code_and_configuration_occurrences": 105,
+  "code_and_configuration_unique_contents": 82,
+  "source_code_occurrences": 68,
+  "configuration_occurrences": 37,
+  "languages": {
+    "python": 49,
+    "toml": 5,
+    "requirements": 3,
+    "typescript": 1,
+    "javascript": 1,
+    "json_configuration": 1,
+    "xml_configuration": 20,
+    "configuration": 2,
+    "c": 7,
+    "shell": 8,
+    "make": 2,
+    "perl": 1,
+    "php": 1,
+    "package_configuration": 4
+  },
+  "languages_direct": {
+    "python": 28,
+    "toml": 1,
+    "requirements": 1,
+    "c": 1
+  },
+  "origins": {
+    "ttqa": 42,
+    "third_party": 48,
+    "gi05": 15
+  },
+  "python": {
+    "files": 49,
+    "unique_file_contents": 41,
+    "parse_status": {
+      "parsed": 49
+    },
+    "classes": 3,
+    "functions": 207,
+    "methods": 25,
+    "properties_accessors": 0,
+    "property_names": 0,
+    "attribute_assignments": 7,
+    "constant_assignments": 150,
+    "import_occurrences": 397,
+    "call_occurrences": 4057,
+    "coupling_candidates": {
+      "project_literal": 145,
+      "absolute_path_literal": 98
+    }
+  },
+  "python_direct": {
+    "files": 28,
+    "unique_file_contents": 28,
+    "parse_status": {
+      "parsed": 28
+    },
+    "classes": 2,
+    "functions": 125,
+    "methods": 22,
+    "properties_accessors": 0,
+    "property_names": 0,
+    "attribute_assignments": 5,
+    "constant_assignments": 55,
+    "import_occurrences": 231,
+    "call_occurrences": 2372,
+    "coupling_candidates": {
+      "project_literal": 112,
+      "absolute_path_literal": 48
+    }
+  },
+  "python_ttqa": {
+    "files": 37,
+    "unique_file_contents": 29,
+    "parse_status": {
+      "parsed": 37
+    },
+    "classes": 2,
+    "functions": 171,
+    "methods": 22,
+    "properties_accessors": 0,
+    "property_names": 0,
+    "attribute_assignments": 5,
+    "constant_assignments": 65,
+    "import_occurrences": 290,
+    "call_occurrences": 2930,
+    "coupling_candidates": {
+      "project_literal": 145,
+      "absolute_path_literal": 49
+    }
+  },
+  "c": {
+    "files": 7,
+    "unique_file_contents": 6,
+    "parse_status": {
+      "parsed": 6,
+      "parsed_legacy": 1
+    },
+    "declarations": {
+      "FunctionDecl": 7
+    },
+    "function_definitions": 7,
+    "macro_directives": 1,
+    "include_directives": 29
+  },
+  "exact_duplicate_groups": 13,
+  "exact_duplicate_additional_occurrences": 23,
+  "structural_duplicate_groups": 44,
+  "structural_groups_distinct_contents": 9,
+  "call_resolution": {
+    "unresolved": 3223,
+    "local_candidate": 770,
+    "import_candidate": 64
+  },
+  "dependency_categories": {
+    "standard_library": 289,
+    "external_or_unresolved": 51,
+    "internal_candidate": 57
+  },
+  "test_symbols_and_helpers": 24,
+  "named_test_symbols": 10,
+  "disposition_counts": {
+    "historical": 31,
+    "project_specific": 3,
+    "configuration": 2,
+    "reusable_candidate": 6,
+    "test": 3,
+    "experimental": 3,
+    "third_party": 48,
+    "maintenance_tool": 6,
+    "qualification_tool": 3
+  },
+  "dispositions_with_historical_evidence": 81,
+  "dispositions_with_missing_evidence": 0,
+  "archive_issues": 0,
+  "new_code_promoted": 0,
+  "historical_functional_tests": "not_reexecuted_in_wp02",
+  "limitations": [
+    "Static declarations and literal coupling candidates only.",
+    "Call edges are candidates; dynamic dispatch is not resolved.",
+    "C AST covers top-level declarations under observed compiler options.",
+    "Non-Python/C sources and configuration are inventoried, not parsed fully.",
+    "Markdown code snippets and external release archives are not included.",
+    "Identical AST does not demonstrate behavioral equivalence."
+  ]
+}

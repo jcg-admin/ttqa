@@ -1,0 +1,3 @@
+# GM-03 — Consolidación de registros
+
+Versión 0.1.0. La población vigente contiene 22 registros en ocho tipos: 8 LL, 5 LA, 2 DEC, 1 ISS, 2 RSK, 1 ASM, 1 CR y 2 ACT. Se añadieron nueve registros con necesidades concretas, no por cuota. LL-0007 y LA-0004 conservan identidad y revisión anterior; DEC-0002 conserva autorización. LA-0005 acredita únicamente la reconstrucción de padre+diferencial. Los índices derivados y esquemas fueron verificados, con 21 relaciones y 53 referencias de evidencia estructuradas. Las decisiones autorizadas no aprueban automáticamente CR-0001 ni recomendaciones. Los restantes espacios de nombres no se habilitan sin necesidad. Véase `evidence/management/ttqa_gm_01/continuation/records_final_verified.json`.

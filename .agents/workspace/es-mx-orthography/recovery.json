@@ -1,0 +1,6 @@
+{
+  "task_id": "es-mx-orthography",
+  "next": "Clasificar las 78 alertas con PT05 y contexto.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

@@ -1,0 +1,11 @@
+"""Contratos de recuperación y transición técnica."""
+
+
+def recover(root, name, anchor, project_id, source_sha256, revision):
+    """Recupera un checkpoint autorizado."""
+    return {}
+
+
+def transition(state, product_id, status, root):
+    """Genera una revisión técnica derivada."""
+    return state

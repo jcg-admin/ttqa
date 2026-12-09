@@ -1,0 +1,70 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________ ReconciliationTests.test_preserve_empty_block _________________
+
+self = <test_pdf_reconciliation.ReconciliationTests testMethod=test_preserve_empty_block>
+
+    def test_preserve_empty_block(self):
+        """Reconciliar una población incluye el bloque blanco preservado."""
+        inventory = extract_inventory(FIXTURE)
+        historical = []
+        for block in inventory['blocks'] + inventory['empty_text_blocks']:
+            page = block['page']
+            ordinal = int(block['id'].split('-B')[1])
+            historical.append({
+                'id': f'P{page:04}-B{ordinal:03}',
+                'physical_page': str(page), 'extraction_order': str(ordinal),
+                **{key: str(round(value, 2)) for key, value in
+                   zip(('x0', 'y0', 'x1', 'y1'), block['bbox'])},
+                'characters': str(len(block['text'].strip())),
+                'raw_text_sha256': block['sha256']})
+>       result = reconcile_blocks(inventory, historical)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_reconciliation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+inventory = {'blocks': [{'bbox': [20.0, 88.17500305175781, 41.39500045776367, 103.28900146484375], 'id': 'P001-B001', 'page': 1, '...s': 7, 'links': 1, 'physical_page': 1, ...}, {'blocks': 0, 'characters': 0, 'links': 0, 'physical_page': 2, ...}], ...}
+historical_rows = [{'characters': '4', 'extraction_order': '1', 'id': 'P0001-B001', 'physical_page': '1', ...}, {'characters': '0', 'extraction_order': '0', 'id': 'P0001-B000', 'physical_page': '1', ...}]
+
+    def reconcile_blocks(inventory: dict, historical_rows: list[dict]) -> dict:
+        """Compara la población completa por página y ordinal de extracción."""
+>       raise NotImplementedError('Block reconciliation not implemented')
+E       NotImplementedError: Block reconciliation not implemented
+
+tools/qualification/reconcile_pdf_inventory.py:6: NotImplementedError
+_______________ ReconciliationTests.test_profile_reconciliation ________________
+
+self = <test_pdf_reconciliation.ReconciliationTests testMethod=test_profile_reconciliation>
+
+    def test_profile_reconciliation(self):
+        """Conserva las diferencias por página y detecta filas alteradas."""
+        rows = compare_pages(['A A', 'A B'], ['A B', 'B A'],
+                             profile='gp01_gp02_nfkc')
+        historical = [{'physical_page': '1',
+                       'pymupdf_only_characters': '1',
+                       'poppler_only_characters': '1',
+                       'same_normalized_sequence': 'False'},
+                      {'physical_page': '2',
+                       'pymupdf_only_characters': '0',
+                       'poppler_only_characters': '0',
+                       'same_normalized_sequence': 'False'}]
+>       self.assertTrue(reconcile_profile(rows, historical)['equal'])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/extraction/test_pdf_reconciliation.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'candidate_characters': 3, 'candidate_only_characters': 1, 'candidate_sha256': 'fea4c5ce720c1d6a1cbc47c1607cc4ea172a...ate_sha256': 'd2b43e33bbacfe1645453234117627d0d39f6f970278ddd65bf38840c6f86b69', 'nonspace_multiset_equal': True, ...}]
+historical_rows = [{'physical_page': '1', 'poppler_only_characters': '1', 'pymupdf_only_characters': '1', 'same_normalized_sequence': 'F...sical_page': '2', 'poppler_only_characters': '0', 'pymupdf_only_characters': '0', 'same_normalized_sequence': 'False'}]
+
+    def reconcile_profile(rows: list[dict], historical_rows: list[dict]) -> dict:
+        """Compara diferencias de caracteres y secuencia por página física."""
+>       raise NotImplementedError('Profile reconciliation not implemented')
+E       NotImplementedError: Profile reconciliation not implemented
+
+tools/qualification/reconcile_pdf_inventory.py:11: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/extraction/test_pdf_reconciliation.py::ReconciliationTests::test_preserve_empty_block - NotImplementedError: Block reconciliation not implemented
+FAILED tests/extraction/test_pdf_reconciliation.py::ReconciliationTests::test_profile_reconciliation - NotImplementedError: Profile reconciliation not implemented
+2 failed in 0.15s

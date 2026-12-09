@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "path": "cycle.json",
+      "sha256": "f984e1e81b246600ebce71d1b36f65e3d85945b74772929fd9a208825a609d22",
+      "bytes": 2594
+    },
+    {
+      "path": "green.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "green.log",
+      "sha256": "12369743b2e012bb7090ee92340bc6ba4efd6ad59ae5d330b1c98cf981469fa2",
+      "bytes": 1138
+    },
+    {
+      "path": "green_source.py.txt",
+      "sha256": "33a6c57b0cde8e291c10c3573d2fbbf111e85a36a2a23bbb06d9b34d4b5b0562",
+      "bytes": 3119
+    },
+    {
+      "path": "green_test.py.txt",
+      "sha256": "3d7df56361f44385e75acd05ed96f8aa66d0bfe748fda5809a7ce006e1fce3af",
+      "bytes": 3188
+    },
+    {
+      "path": "red.exitcode",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "red.log",
+      "sha256": "9af2869fbe9932208fe199e0dac8841edbfc5c622865087de8898ea878543c18",
+      "bytes": 4898
+    },
+    {
+      "path": "red_corrected.exitcode",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "red_corrected.log",
+      "sha256": "ea6aa589af1671de049407f985d6d9148d4fd8b25b5c991de125db8df6dcfa87",
+      "bytes": 4939
+    },
+    {
+      "path": "red_corrected_test.py.txt",
+      "sha256": "3d7df56361f44385e75acd05ed96f8aa66d0bfe748fda5809a7ce006e1fce3af",
+      "bytes": 3188
+    },
+    {
+      "path": "red_source.py.txt",
+      "sha256": "bcd1f5678832fc81183b722019239ee7bc7d59529c59d12bedf79122375fea10",
+      "bytes": 288
+    },
+    {
+      "path": "red_test.py.txt",
+      "sha256": "a9fd02554b83bd288652462fe78ad4c92553986eaf9af458f775876d80ea44a1",
+      "bytes": 3181
+    },
+    {
+      "path": "refactor.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "refactor.log",
+      "sha256": "f7b0210605f86de94496254e8313ebbb7a7727c9530e680bbca56bea5ec9c043",
+      "bytes": 5720
+    },
+    {
+      "path": "refactor_final.exitcode",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "refactor_final.log",
+      "sha256": "59e509327297f3298de43c7f2c0783df78e2332772af4f92bdea45d08041f1de",
+      "bytes": 5720
+    },
+    {
+      "path": "refactor_final_source.py.txt",
+      "sha256": "e3e99721b9e5d533aebbfa8c4ae1395d0fae8e3b232f48332f6a175035d5aca2",
+      "bytes": 3200
+    },
+    {
+      "path": "refactor_final_test.py.txt",
+      "sha256": "78dbf433301ed9359a0f15733b9d2a655ef7df7d7f71dd5c3879f5418037ab74",
+      "bytes": 3305
+    },
+    {
+      "path": "refactor_source.py.txt",
+      "sha256": "fac1ec7922ecf1b54f9ed0d6d889d9e63cf761cb9080d04eb14a5bfedbc6fca5",
+      "bytes": 3170
+    },
+    {
+      "path": "refactor_test.py.txt",
+      "sha256": "78dbf433301ed9359a0f15733b9d2a655ef7df7d7f71dd5c3879f5418037ab74",
+      "bytes": 3305
+    }
+  ],
+  "mechanical_validation": "pass",
+  "independent_review": false
+}

@@ -1,0 +1,67 @@
+{
+  "requirement_id": "GM01-LA-UNIQUE-APPLIES",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0] | Linux-6.18.64-x86_64-with-glibc2.41",
+  "red_reason": "Existing validator accepted two distinct valid applies relations for one application; pytest failed DID NOT RAISE ValueError.",
+  "review": "Same-session execution and inspection; no independent review.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red_source.py.txt",
+        "sha256": "3a50c0e16fbc816a3fec03df216b3a752f3e702a7808a13890a39f900fed7f08",
+        "bytes": 6816
+      },
+      "test": {
+        "path": "red_test.py.txt",
+        "sha256": "40139b21f47249f95b1280638609e6be2e18ab1d3c815cfced6408f1c8e5db85",
+        "bytes": 6051
+      },
+      "log": {
+        "path": "red.log",
+        "sha256": "a24fc88b42b4acef37f7944e7a0178bc4732b3ade4464daf6184c93fbbdaab0c",
+        "bytes": 1489
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green_source.py.txt",
+        "sha256": "8ac39fe1549971d5e4f19808bda7415207e012fec8b5e67b218dc25fa9933a55",
+        "bytes": 6898
+      },
+      "test": {
+        "path": "green_test.py.txt",
+        "sha256": "40139b21f47249f95b1280638609e6be2e18ab1d3c815cfced6408f1c8e5db85",
+        "bytes": 6051
+      },
+      "log": {
+        "path": "green.log",
+        "sha256": "68559ebea3ceea7a09c00186b356a94a9165ca43c13cc7304b4ab35a1565b5cd",
+        "bytes": 99
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor_source.py.txt",
+        "sha256": "8ac39fe1549971d5e4f19808bda7415207e012fec8b5e67b218dc25fa9933a55",
+        "bytes": 6898
+      },
+      "test": {
+        "path": "refactor_test.py.txt",
+        "sha256": "40139b21f47249f95b1280638609e6be2e18ab1d3c815cfced6408f1c8e5db85",
+        "bytes": 6051
+      },
+      "log": {
+        "path": "refactor.log",
+        "sha256": "6293b7dd772809f945ced82d58ce4991f31d7b7c40a24106d41acc0781322412",
+        "bytes": 517
+      }
+    }
+  ],
+  "refactor_disposition": "No further refactor needed; final source unchanged from GREEN; affected regression executed.",
+  "limitations": "Initial 17-test suite RED was module absent during collection, not a separately observed behavioral RED for each contract; preserved separately. This cycle is behavioral RED/GREEN for conflicting applies."
+}

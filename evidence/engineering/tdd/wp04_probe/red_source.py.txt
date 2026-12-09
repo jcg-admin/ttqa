@@ -1,0 +1,22 @@
+"""Contratos de inspección local de herramientas."""
+
+
+def identify_file(path):
+    """Identifica el archivo."""
+    return None
+
+
+def run_command(args, timeout=20):
+    """Ejecuta un comando controlado."""
+    return {'status': 'not_implemented', 'exit_code': None, 'stdout': ''}
+
+
+def classify_probe(located, checks):
+    """Clasifica el alcance de una prueba."""
+    return 'not_implemented'
+
+
+def dictionary_inventory(base):
+    """Identifica una pareja de diccionario."""
+    return {'declared_entries': 0, 'actual_entries': 0,
+            'count_matches': True, 'encoding': ''}

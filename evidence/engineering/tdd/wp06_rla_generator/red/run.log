@@ -1,0 +1,43 @@
+F.F.                                                                     [100%]
+=================================== FAILURES ===================================
+__________________ GeneratorTests.test_duplicate_group_member __________________
+
+self = <test_rla_generator.GeneratorTests testMethod=test_duplicate_group_member>
+
+    def test_duplicate_group_member(self):
+        """Rechaza una identidad de fuente repetida."""
+        names = [BASE + item for item in GROUPS]
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/research/test_rla_generator.py:35: AssertionError
+_____________________ GeneratorTests.test_modified_cleaner _____________________
+
+self = <test_rla_generator.GeneratorTests testMethod=test_modified_cleaner>
+
+    def test_modified_cleaner(self):
+        """Rechaza un limpiador alterado antes de crear la salida."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            archive_path = root / 'rla.zip'
+            original = root / 'original'
+            cleaner = original / 'herramientas/remover_comentarios.sh'
+            cleaner.parent.mkdir(parents=True)
+            cleaner.write_bytes(b'cat\n')
+            with zipfile.ZipFile(archive_path, 'w') as archive:
+                for item in GROUPS:
+                    archive.writestr(BASE + item, 'casa\n')
+                archive.writestr('rla-es-master/ortografia/afijos/l10n/'
+                                 'es_MX/afijos.txt', 'SET UTF-8\n')
+                archive.writestr('rla-es-master/herramientas/'
+                                 'remover_comentarios.sh', 'sed /^#/d\n')
+>           with self.assertRaises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ValueError not raised
+
+tests/research/test_rla_generator.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/research/test_rla_generator.py::GeneratorTests::test_duplicate_group_member - AssertionError: ValueError not raised
+FAILED tests/research/test_rla_generator.py::GeneratorTests::test_modified_cleaner - AssertionError: ValueError not raised
+2 failed, 2 passed in 0.16s

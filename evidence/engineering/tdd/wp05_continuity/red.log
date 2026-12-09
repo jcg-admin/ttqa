@@ -1,0 +1,176 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_____________________ TestCheckpointContracts.test_anchor ______________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_anchor>
+
+    def test_anchor(self):
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:52: AssertionError
+________________ TestCheckpointContracts.test_dependency_cycle _________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_dependency_cycle>
+
+    def test_dependency_cycle(self):
+        self.state['products']['A']['dependencies']['B'] = digest(
+            b'candidate')
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:81: AssertionError
+________________ TestCheckpointContracts.test_dependency_digest ________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_dependency_digest>
+
+    def test_dependency_digest(self):
+        self.state['products']['B']['dependencies']['A'] = '0' * 64
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:75: AssertionError
+_______________ TestCheckpointContracts.test_dependency_revision _______________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_dependency_revision>
+
+    def test_dependency_revision(self):
+        self.state['products']['A']['revision'] = 'r2'
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:70: AssertionError
+___________________ TestCheckpointContracts.test_path_escape ___________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_path_escape>
+
+    def test_path_escape(self):
+        self.state['products']['A']['path'] = '../source.txt'
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:117: AssertionError
+_________________ TestCheckpointContracts.test_product_changed _________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_product_changed>
+
+    def test_product_changed(self):
+        (self.root / 'product.txt').write_bytes(b'changed')
+        new = transition(self.state, 'A', 'verified', self.root)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:104: AssertionError
+________________ TestCheckpointContracts.test_project_isolation ________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_project_isolation>
+
+    def test_project_isolation(self):
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:56: AssertionError
+_____________________ TestCheckpointContracts.test_recover _____________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_recover>
+
+    def test_recover(self):
+>       self.assertEqual(self.load(), self.state)
+E       AssertionError: {} != {'project_id': 'alpha', 'source_sha256': '[595 chars]'}}}}
+E       Diff is 863 characters long. Set self.maxDiff to None to see it.
+
+tests/continuity/test_checkpoint_contracts.py:49: AssertionError
+_____________________ TestCheckpointContracts.test_resume ______________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_resume>
+
+    def test_resume(self):
+        new = transition(self.state, 'A', 'verified', self.root)
+        new = transition(new, 'B', 'produced', self.root)
+        restored = self.load(new)
+        final = transition(restored, 'B', 'verified', self.root)
+>       self.assertEqual(final['sequence'], 3)
+                         ^^^^^^^^^^^^^^^^^
+E       KeyError: 'sequence'
+
+tests/continuity/test_checkpoint_contracts.py:112: KeyError
+____________________ TestCheckpointContracts.test_revision _____________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_revision>
+
+    def test_revision(self):
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:60: AssertionError
+_________________ TestCheckpointContracts.test_skip_transition _________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_skip_transition>
+
+    def test_skip_transition(self):
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:98: AssertionError
+_____________________ TestCheckpointContracts.test_source ______________________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_source>
+
+    def test_source(self):
+        (self.root / 'source.txt').write_bytes(b'changed')
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:65: AssertionError
+___________ TestCheckpointContracts.test_transition_preserves_method ___________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_transition_preserves_method>
+
+    def test_transition_preserves_method(self):
+        original = copy.deepcopy(self.state)
+        new = transition(self.state, 'A', 'verified', self.root)
+>       self.assertEqual(new['products']['A']['status'], 'verified')
+E       AssertionError: 'recovered' != 'verified'
+E       - recovered
+E       + verified
+
+tests/continuity/test_checkpoint_contracts.py:87: AssertionError
+______________ TestCheckpointContracts.test_unverified_dependency ______________
+
+self = <test_checkpoint_contracts.TestCheckpointContracts testMethod=test_unverified_dependency>
+
+    def test_unverified_dependency(self):
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/continuity/test_checkpoint_contracts.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_anchor - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_dependency_cycle - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_dependency_digest - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_dependency_revision - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_path_escape - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_product_changed - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_project_isolation - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_recover - AssertionError: {} != {'project_id': 'alpha', 'source_sha256': '[595 chars]'}}}}
+Diff is 863 characters long. Set self.maxDiff to None to see it.
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_resume - KeyError: 'sequence'
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_revision - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_skip_transition - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_source - AssertionError: ValueError not raised
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_transition_preserves_method - AssertionError: 'recovered' != 'verified'
+- recovered
++ verified
+FAILED tests/continuity/test_checkpoint_contracts.py::TestCheckpointContracts::test_unverified_dependency - AssertionError: ValueError not raised
+14 failed in 0.11s

@@ -1,0 +1,351 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+____________________________ test_recover_identity _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_recover_identity0')
+
+    def test_recover_identity(tmp_path):
+        """Reproduce un paquete con sus entradas verificadas."""
+        source, sha = make_project(tmp_path / 'a', 'Pump')
+>       report = recover(source.parent, source, sha)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/context/test_context_recovery.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-root/pytest-2/test_recover_identity0/a')
+source = PosixPath('/tmp/pytest-of-root/pytest-2/test_recover_identity0/a/source.dat')
+identity = '14a2696afa163563337c362b01dcf66b764e1b7f8eeafcf4d1a7e9798bf861a6'
+options = {}, function = None, @py_assert2 = False
+@py_format4 = 'Recovery contract not implemented\n>assert False\n{False = callable(None)\n}'
+
+    def recover(root, source, identity, **options):
+        """Invoca el contrato que deberá implementarse después de RED."""
+        function = getattr(recovery, 'recover_packages', None)
+>       assert callable(function), 'Recovery contract not implemented'
+E       AssertionError: Recovery contract not implemented
+E       assert False
+E        +  where False = callable(None)
+
+tests/context/test_context_recovery.py:50: AssertionError
+__________________________ test_checkpoint_tampering ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_checkpoint_tampering0')
+
+    def test_checkpoint_tampering(tmp_path):
+        """Rechaza un checkpoint que no coincide con la identidad autorizada."""
+        source, sha = make_project(tmp_path / 'a', 'Pump')
+        cp = source.parent / 'workspace/pt16_checkpoint.json'
+        cp.write_bytes(cp.read_bytes() + b' ')
+        with pytest.raises(ValueError, match='Checkpoint'):
+>           recover(source.parent, source, sha)
+
+tests/context/test_context_recovery.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-root/pytest-2/test_checkpoint_tampering0/a')
+source = PosixPath('/tmp/pytest-of-root/pytest-2/test_checkpoint_tampering0/a/source.dat')
+identity = '14a2696afa163563337c362b01dcf66b764e1b7f8eeafcf4d1a7e9798bf861a6'
+options = {}, function = None, @py_assert2 = False
+@py_format4 = 'Recovery contract not implemented\n>assert False\n{False = callable(None)\n}'
+
+    def recover(root, source, identity, **options):
+        """Invoca el contrato que deberá implementarse después de RED."""
+        function = getattr(recovery, 'recover_packages', None)
+>       assert callable(function), 'Recovery contract not implemented'
+E       AssertionError: Recovery contract not implemented
+E       assert False
+E        +  where False = callable(None)
+
+tests/context/test_context_recovery.py:50: AssertionError
+____________________________ test_declared_variant _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_declared_variant0')
+
+    def test_declared_variant(tmp_path):
+        """Admite solo variantes explícitas con identidad comprobada."""
+        source, sha = make_project(tmp_path / 'a', 'Pump')
+        root = source.parent
+        variant = root / 'variant.csv'
+        variant.write_text((root / 'basis/terminology_pilot.csv').read_text()
+                           .replace('provisional', 'bomba'))
+>       baseline = recover(root, source, sha)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/context/test_context_recovery.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-root/pytest-2/test_declared_variant0/a')
+source = PosixPath('/tmp/pytest-of-root/pytest-2/test_declared_variant0/a/source.dat')
+identity = '14a2696afa163563337c362b01dcf66b764e1b7f8eeafcf4d1a7e9798bf861a6'
+options = {}, function = None, @py_assert2 = False
+@py_format4 = 'Recovery contract not implemented\n>assert False\n{False = callable(None)\n}'
+
+    def recover(root, source, identity, **options):
+        """Invoca el contrato que deberá implementarse después de RED."""
+        function = getattr(recovery, 'recover_packages', None)
+>       assert callable(function), 'Recovery contract not implemented'
+E       AssertionError: Recovery contract not implemented
+E       assert False
+E        +  where False = callable(None)
+
+tests/context/test_context_recovery.py:50: AssertionError
+_____________________ test_variant_cannot_bypass_baseline ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_variant_cannot_bypass_bas0')
+
+    def test_variant_cannot_bypass_baseline(tmp_path):
+        """Una variante no autoriza sustituir PT05 inadvertidamente."""
+        source, sha = make_project(tmp_path / 'a', 'Pump')
+        root = source.parent
+        original = root / 'basis/terminology_pilot.csv'
+        variant = root / 'variant.csv'
+        variant.write_bytes(original.read_bytes())
+        original.write_bytes(original.read_bytes() + b' ')
+        with pytest.raises(ValueError, match='checksum'):
+>           recover(root, source, sha, variant_path=variant,
+                    variant_sha256=file_digest(variant))
+
+tests/context/test_context_recovery.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-root/pytest-2/test_variant_cannot_bypass_bas0/a')
+source = PosixPath('/tmp/pytest-of-root/pytest-2/test_variant_cannot_bypass_bas0/a/source.dat')
+identity = '14a2696afa163563337c362b01dcf66b764e1b7f8eeafcf4d1a7e9798bf861a6'
+options = {'variant_path': PosixPath('/tmp/pytest-of-root/pytest-2/test_variant_cannot_bypass_bas0/a/variant.csv'), 'variant_sha256': 'eae81cb3255f9d5b5acd45b565f27f4c01c0dc3e0d99e518a948b6248830f69c'}
+function = None, @py_assert2 = False
+@py_format4 = 'Recovery contract not implemented\n>assert False\n{False = callable(None)\n}'
+
+    def recover(root, source, identity, **options):
+        """Invoca el contrato que deberá implementarse después de RED."""
+        function = getattr(recovery, 'recover_packages', None)
+>       assert callable(function), 'Recovery contract not implemented'
+E       AssertionError: Recovery contract not implemented
+E       assert False
+E        +  where False = callable(None)
+
+tests/context/test_context_recovery.py:50: AssertionError
+________________________________ test_isolation ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_isolation0')
+
+    def test_isolation(tmp_path):
+        """Dos documentos pueden compartir IDs sin compartir contexto."""
+        a, sha_a = make_project(tmp_path / 'a', 'Pump')
+        b, sha_b = make_project(tmp_path / 'b', 'Contract')
+>       first = recover(a.parent, a, sha_a)['units']['U1']
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/context/test_context_recovery.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-root/pytest-2/test_isolation0/a')
+source = PosixPath('/tmp/pytest-of-root/pytest-2/test_isolation0/a/source.dat')
+identity = '14a2696afa163563337c362b01dcf66b764e1b7f8eeafcf4d1a7e9798bf861a6'
+options = {}, function = None, @py_assert2 = False
+@py_format4 = 'Recovery contract not implemented\n>assert False\n{False = callable(None)\n}'
+
+    def recover(root, source, identity, **options):
+        """Invoca el contrato que deberá implementarse después de RED."""
+        function = getattr(recovery, 'recover_packages', None)
+>       assert callable(function), 'Recovery contract not implemented'
+E       AssertionError: Recovery contract not implemented
+E       assert False
+E        +  where False = callable(None)
+
+tests/context/test_context_recovery.py:50: AssertionError
+__________________________ test_csv_duplicate_columns __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_csv_duplicate_columns0')
+
+    def test_csv_duplicate_columns(tmp_path):
+        """Rechaza encabezados que ocultan valores de una decisión."""
+        path = tmp_path / 'duplicate.csv'
+        path.write_text('id,id\na,b\n')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/context/test_context_recovery.py:123: Failed
+__________________________ test_csv_incomplete_record __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_csv_incomplete_record0')
+
+    def test_csv_incomplete_record(tmp_path):
+        """Rechaza una fila con campos faltantes o excedentes."""
+        path = tmp_path / 'incomplete.csv'
+        path.write_text('id,term\na\n')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/context/test_context_recovery.py:131: Failed
+____________________________ test_empty_vocabulary _____________________________
+
+    def test_empty_vocabulary():
+        """No inventa candidatos cuando el corpus carece de vocabulario."""
+>       result, features = recovery.rank_context({'a': '', 'b': 'x'})
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/context/test_context_recovery.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/context/recovery.py:66: in rank_context
+    matrix = vectorizer.fit_transform([corpus[key] for key in ids])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/feature_extraction/text.py:2104: in fit_transform
+    X = super().fit_transform(raw_documents)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/base.py:1336: in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/feature_extraction/text.py:1386: in fit_transform
+    vocabulary, X = self._count_vocab(raw_documents, self.fixed_vocabulary_)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = TfidfVectorizer(ngram_range=(1, 2)), raw_documents = ['', 'x']
+fixed_vocab = False
+
+    def _count_vocab(self, raw_documents, fixed_vocab):
+        """Create sparse feature matrix, and vocabulary where fixed_vocab=False"""
+        if fixed_vocab:
+            vocabulary = self.vocabulary_
+        else:
+            # Add a new value when a new vocabulary item is seen
+            vocabulary = defaultdict()
+            vocabulary.default_factory = vocabulary.__len__
+    
+        analyze = self.build_analyzer()
+        j_indices = []
+        indptr = []
+    
+        values = _make_int_array()
+        indptr.append(0)
+        for doc in raw_documents:
+            feature_counter = {}
+            for feature in analyze(doc):
+                try:
+                    feature_idx = vocabulary[feature]
+                    if feature_idx not in feature_counter:
+                        feature_counter[feature_idx] = 1
+                    else:
+                        feature_counter[feature_idx] += 1
+                except KeyError:
+                    # Ignore out-of-vocabulary items for fixed_vocab=True
+                    continue
+    
+            j_indices.extend(feature_counter.keys())
+            values.extend(feature_counter.values())
+            indptr.append(len(j_indices))
+    
+        if not fixed_vocab:
+            # disable defaultdict behaviour
+            vocabulary = dict(vocabulary)
+            if not vocabulary:
+>               raise ValueError(
+                    "empty vocabulary; perhaps the documents only contain stop words"
+                )
+E               ValueError: empty vocabulary; perhaps the documents only contain stop words
+
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/feature_extraction/text.py:1292: ValueError
+_____________________________ test_zero_similarity _____________________________
+
+    def test_zero_similarity():
+        """Distingue la falta de coincidencia de una sugerencia pertinente."""
+        result, _ = recovery.rank_context({'a': 'pump', 'b': 'contract'})
+>       assert result == {'a': [], 'b': []}
+E       AssertionError: assert {'a': [{'scor...it_id': 'a'}]} == {'a': [], 'b': []}
+E         
+E         Differing items:
+E         {'b': [{'score': 0.0, 'unit_id': 'a'}]} != {'b': []}
+E         {'a': [{'score': 0.0, 'unit_id': 'b'}]} != {'a': []}
+E         
+E         Full diff:
+E           {
+E         -     'a': [],
+E         ?           --
+E         +     'a': [
+E         +         {
+E         +             'score': 0.0,
+E         +             'unit_id': 'b',
+E         +         },
+E         +     ],
+E         -     'b': [],
+E         ?           --
+E         +     'b': [
+E         +         {
+E         +             'score': 0.0,
+E         +             'unit_id': 'a',
+E         +         },
+E         +     ],
+E           }
+
+tests/context/test_context_recovery.py:148: AssertionError
+______________________________ test_empty_excerpt ______________________________
+
+    def test_empty_excerpt():
+        """Representa ausencia de pasaje sin inventar contenido."""
+>       assert recovery.context_excerpt({'physical_page': 1, 'content': []}) == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'physical_page': 1, 'passage': None}
+
+tests/context/test_context_recovery.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+element = {'content': [], 'physical_page': 1}
+
+    def context_excerpt(element: dict) -> dict:
+        """Selecciona un pasaje o ancla remota según su clase documental."""
+        if "content" in element:
+            return {"physical_page": element["physical_page"],
+>                   "passage": element["content"][1 if len(element["content"]) > 1
+                                                  else 0]}
+E           IndexError: list index out of range
+
+src/context/recovery.py:81: IndexError
+=========================== short test summary info ============================
+FAILED tests/context/test_context_recovery.py::test_recover_identity - AssertionError: Recovery contract not implemented
+assert False
+ +  where False = callable(None)
+FAILED tests/context/test_context_recovery.py::test_checkpoint_tampering - AssertionError: Recovery contract not implemented
+assert False
+ +  where False = callable(None)
+FAILED tests/context/test_context_recovery.py::test_declared_variant - AssertionError: Recovery contract not implemented
+assert False
+ +  where False = callable(None)
+FAILED tests/context/test_context_recovery.py::test_variant_cannot_bypass_baseline - AssertionError: Recovery contract not implemented
+assert False
+ +  where False = callable(None)
+FAILED tests/context/test_context_recovery.py::test_isolation - AssertionError: Recovery contract not implemented
+assert False
+ +  where False = callable(None)
+FAILED tests/context/test_context_recovery.py::test_csv_duplicate_columns - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/context/test_context_recovery.py::test_csv_incomplete_record - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/context/test_context_recovery.py::test_empty_vocabulary - ValueError: empty vocabulary; perhaps the documents only contain stop words
+FAILED tests/context/test_context_recovery.py::test_zero_similarity - AssertionError: assert {'a': [{'scor...it_id': 'a'}]} == {'a': [], 'b': []}
+  
+  Differing items:
+  {'b': [{'score': 0.0, 'unit_id': 'a'}]} != {'b': []}
+  {'a': [{'score': 0.0, 'unit_id': 'b'}]} != {'a': []}
+  
+  Full diff:
+    {
+  -     'a': [],
+  ?           --
+  +     'a': [
+  +         {
+  +             'score': 0.0,
+  +             'unit_id': 'b',
+  +         },
+  +     ],
+  -     'b': [],
+  ?           --
+  +     'b': [
+  +         {
+  +             'score': 0.0,
+  +             'unit_id': 'a',
+  +         },
+  +     ],
+    }
+FAILED tests/context/test_context_recovery.py::test_empty_excerpt - IndexError: list index out of range
+10 failed in 1.04s

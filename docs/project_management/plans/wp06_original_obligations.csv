@@ -1,0 +1,676 @@
+original_block,section,source_path,source_lines,original_obligations,proposed_operational_ids,cc_links,status,evidence,remaining
+B01,12.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",350-368,"### 12.1. Inspección de consumidores
+
+Identificar los consumidores reales de las capacidades lingüísticas.
+
+Examinar las relaciones entre:
+
+- Extracción documental.
+- Reconstrucción documental.
+- Normalización.
+- Tokenización.
+- Auditoría ortográfica.
+- Terminología.
+- Recuperación contextual.
+- Evaluación de traducciones.
+- Localizadores.
+- Configuración por proyecto.
+
+No definir interfaces nuevas sin identificar sus consumidores y responsabilidades.",A03 A04 A21,CC03 CC05,verified_scoped,"EXEC03 inventory/A19/receipt, functional_traceability.csv",No promover mecanismos sin consumidor; alcance de autoridad CC02.
+B01,12.2,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",369-379,"### 12.2. Preservación del código existente
+
+Revisar los contratos de:
+
+- `src/normalization/unicode.py`
+- `src/linguistics/tokenization.py`
+- `src/linguistics/hunspell.py`
+- `src/linguistics/orthography.py`
+
+Conservar las responsabilidades existentes mientras no exista una brecha demostrada que justifique una modificación.",A05 A24,CC07 CC08,verified_scoped,R01 file census; 406 y replay 78,Normalización/tokenización históricas preservadas.
+B01,12.3,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",380-403,"### 12.3. Matriz de brechas
+
+Crear o actualizar una matriz con:
+
+- Identificador de capacidad.
+- Consumidor.
+- Necesidad funcional.
+- Implementación existente.
+- Interfaz disponible.
+- Limitación comprobada.
+- Evidencia de la brecha.
+- Alternativas.
+- Disposición.
+- Riesgo.
+- Pruebas requeridas.
+- Evidencia de implementación.
+- Estado efectivo.
+
+Las disposiciones podrán ser `reuse`, `adapt`, `implement`, `experimental`, `deferred`, `not_required` o `blocked`.
+
+No utilizar una disposición para ocultar trabajo pendiente.
+
+Una capacidad diferida deberá tener una justificación compatible con el alcance autorizado.",A02 A06 A07,CC03 CC04 CC23,partial_authority,wp06_capability_gap_details.csv; wp06_gap_matrix.csv,Cobertura conocida; exhaustividad condicionada a CC02.
+B01,12.4,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",404-411,"### 12.4. Criterio de aceptación
+
+El bloque deberá producir una matriz sustentada por evidencia y permitir seleccionar inmediatamente las primeras implementaciones justificadas.
+
+No detener la ejecución después de generar la matriz.
+
+---",A03 A06 A21,CC03 CC05,verified_scoped,EXEC02/03 productivo y correcciones EXEC04,No confundir matriz con implementación.
+B02,13.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",414-432,"### 13.1. BreakIterator
+
+Evaluar:
+
+- Límites de palabras.
+- Límites de oraciones.
+- Límites de grafemas.
+- Signos de puntuación.
+- Abreviaturas.
+- Combinaciones Unicode.
+- Texto técnico bilingüe.
+- Configuración regional.
+
+Comparar sus resultados con la tokenización existente.
+
+No sustituir automáticamente el tokenizador de TTQA.
+
+Si existe una necesidad demostrada, implementar y probar una interfaz complementaria.",A08,CC04 CC05 CC09,characterized_not_promoted,breakiterator/native.tsv; test_breakiterator_characterization; EXEC04/breakiterator_scope.json,"Se completó caracterización focalizada abreviaturas, puntuación, texto bilingüe, es_MX/en_US, palabras/oraciones/grafemas. ICU separa Ing. y Dr. en oraciones; no reemplazar tokenizer ni afirmar segmentación universal."
+B02,13.2,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",433-445,"### 13.2. UnicodeSet
+
+Evaluar su utilidad para:
+
+- Clasificación de caracteres.
+- Detección de caracteres inesperados.
+- Definición de conjuntos permitidos.
+- Reglas lingüísticas específicas.
+
+Determinar si las funciones existentes de Python satisfacen el contrato.
+
+Implementar integración con ICU únicamente cuando aporte una capacidad necesaria.",A09,CC04 CC05,characterized_not_promoted,test_unicodeset_characterization; unicodeset/pytest.log,Python suficiente para categorías comprobadas; no equivalencia universal.
+B02,13.3,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",446-456,"### 13.3. Script
+
+Evaluar mecanismos de detección de:
+
+- Escrituras inesperadas.
+- Mezclas de escrituras.
+- Caracteres Common e Inherited.
+- Anomalías Unicode en textos técnicos.
+
+Evitar considerar incorrecta cualquier combinación de escrituras sin atender al contexto documental.",A09 A17,CC04 CC05 CC09,verified_scoped,wp06_script_observations/cycle.json; test_script_observations,"Escritura primaria, no idioma ni Script_Extensions."
+B02,13.4,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",457-472,"### 13.4. SpoofChecker
+
+Evaluar:
+
+- Caracteres visualmente confusables.
+- Sustituciones entre escrituras.
+- Identificadores visualmente similares.
+- Posibles anomalías introducidas durante la extracción.
+- Casos legítimos de texto técnico multilingüe.
+
+Las alertas deberán ser explicables, localizables y reproducibles.
+
+No deberán modificar automáticamente el texto.
+
+Distinguir los resultados de SpoofChecker de las alertas ortográficas y de las evaluaciones semánticas.",A10 A17 A18,CC05 CC07 CC09 CC12,verified_scoped,wp06_confusables/; wp06_confusable_phrases/; test_visual_separators,Alertas separadas y no autocorrección.
+B02,13.5,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",473-487,"### 13.5. StringSearch
+
+Evaluar:
+
+- Recuperación textual.
+- Equivalencias Unicode.
+- Búsqueda de expresiones técnicas.
+- Coincidencias múltiples.
+- Coincidencias ambiguas.
+- Preservación de intervalos originales.
+
+No confundir equivalencia de búsqueda con equivalencia semántica.
+
+No generar localizadores falsos cuando la correspondencia con el texto original sea ambigua.",A11 A18,CC04 CC05 CC09,verified_scoped,test_stringsearch_characterization; test_functional_review,"Ventanas NFC y offsets, no colación semántica; coincidencias ambiguas no aceptadas automáticamente."
+B02,13.6,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",488-508,"### 13.6. Cualificación transversal
+
+Considerar, cuando corresponda:
+
+- API y ABI.
+- Versión efectiva.
+- Encabezados.
+- Símbolos disponibles.
+- Tipos de datos.
+- Errores.
+- Propiedad de memoria.
+- Liberación de recursos.
+- Representación UTF-16 y Unicode en Python.
+- Correspondencia entre offsets y localizadores originales.
+- Caracteres fuera del plano multilingüe básico.
+- Marcas combinantes.
+
+No interpretar directamente los offsets UTF-16 de ICU como índices de caracteres de Python sin demostrar la correspondencia.
+
+---",A15 A17 A18,CC09 CC12,verified_scoped,EXEC03/native/dependency_contract.json; wp06_utf16; test_native_lifecycle,"Contratos ICU previamente comprobados con UTF-16, encabezados y ejecución; Hunspell exacto pendiente en B03/B04."
+B03,14.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",511-534,"### 14.1. Hunspell
+
+Reutilizar las interfaces cualificadas.
+
+Evaluar su integración para:
+
+- Reconocimiento ortográfico.
+- Sugerencias.
+- Análisis morfológico.
+- Raíces.
+- Afijos.
+- Generación de formas.
+
+Preservar:
+
+- Exclusiones terminológicas.
+- Términos técnicos autorizados.
+- Auditoría sin autocorrección.
+- Identidad de los diccionarios.
+- Intervalos originales de las palabras.
+- Independencia entre proyectos.
+
+No interpretar el reconocimiento ortográfico como prueba de corrección semántica.",A14 A15 A17 A23,CC04 CC05 CC07 CC08 CC09 CC10 CC12,partial_native,EXEC03 real_comparison; comparison_results; wp06_03; replay,"0/24 generación histórica, positivo sintético; no promoción; encabezado exacto pendiente."
+B03,14.2,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",535-551,"### 14.2. Separación silábica RLA-ES
+
+Cualificar su pertinencia para reconstrucción documental.
+
+Distinguir:
+
+- Separación silábica lingüística.
+- División tipográfica de palabras.
+- Guiones legítimos.
+- Guiones introducidos por saltos de línea.
+- Palabras compuestas.
+- Términos técnicos en inglés.
+
+No utilizar la separación silábica como autorización para eliminar indiscriminadamente guiones.
+
+Implementar únicamente mecanismos cuya contribución a la reconstrucción documental quede demostrada.",A12 A18 A20,CC05 CC06 CC09,verified_scoped,test_hyphenation_characterization; test_functional_review; test_flow_integration; nuevo ciclo,Detección y vista reversible; no eliminación automática ni composición visual integral obligatoria por este apartado.
+B03,14.3,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",552-564,"### 14.3. Tesauro RLA-ES
+
+Investigar su utilidad para:
+
+- Recuperación conceptual.
+- Expansión controlada de consultas.
+- Identificación de relaciones léxicas.
+- Recuperación contextual.
+
+No utilizar sinonimia como prueba automática de equivalencia semántica.
+
+No permitir que las sugerencias del tesauro sustituyan las decisiones terminológicas PT05.",A13 A21,CC04 CC05 CC09,verified_scoped,test_thesaurus_characterization; EXEC03 comparison_results,Consulta agrupaciones; no expansión indiscriminada ni sustitución PT05.
+B03,14.4,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",565-583,"### 14.4. Código histórico de RLA-ES
+
+Conservar las fuentes originales.
+
+No ejecutar programas históricos sin revisar su contrato, pertinencia, licencia y dependencias.
+
+Si una adaptación de código C resulta necesaria:
+
+- Conservar la fuente original.
+- Caracterizar el comportamiento.
+- Reproducir el diagnóstico del compilador.
+- Implementar una adaptación separada.
+- Aplicar TDD.
+- Verificar advertencias y manejo de memoria.
+
+No corregir ni portar código histórico que carezca de un consumidor justificado.
+
+---",A05 A14 A15 A20 A25,CC04 CC06 CC12 CC14,verified_scoped,docs/engineering/wp06_02_rla.md; evidencia wp06_02; fuentes RLA-ES,Adaptación de C solo si necesaria; no ejecutar/portar histórico sin consumidor. C17/GNU89 preservados.
+B04,15.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",586-602,"### 15.1. Identidad
+
+Verificar las identidades de los recursos utilizados antes de su integración.
+
+Registrar:
+
+- Biblioteca.
+- Versión.
+- Ruta resuelta.
+- Procedencia.
+- Recurso asociado.
+- SHA-256 cuando corresponda.
+- Estado de cualificación.
+- Limitaciones.
+
+Reutilizar el mecanismo existente de resolución y no crear otro mecanismo paralelo sin justificación.",A15 A16,CC12 CC13,blocked_native,EXEC03/native/dependency_contract.json; EXEC04/native/recovery.log,"Falta paquete exacto, procedencia/huella de bytes y compilación."
+B04,15.2,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",603-625,"### 15.2. Tratamiento de errores
+
+Considerar, según el contrato:
+
+- Dependencia ausente.
+- Recurso ausente.
+- Inventario ausente.
+- Inventario inconsistente.
+- Identidad incorrecta.
+- Versión incompatible.
+- Símbolo ausente.
+- Configuración inválida.
+- Entrada Unicode inválida para la interfaz.
+- Error de inicialización.
+- Error de ejecución.
+- Liberación de recursos.
+
+Una dependencia necesaria no disponible deberá producir una condición explícita.
+
+No devolver resultados aparentemente satisfactorios, vacíos o incompletos para ocultar errores de inicialización.
+
+Cuando exista un mecanismo alternativo, deberá estar autorizado por el contrato, ser verificable y quedar registrado.",A16 A17 A19,CC06 CC07 CC12,verified_scoped,test_native_response; test_native_lifecycle; test_review_consumer; test_flow_integration,No afirmar cobertura exhaustiva de todos errores nativos; ABI estática pendiente.
+B04,15.3,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",626-644,"### 15.3. Localizadores
+
+Preservar la correspondencia entre:
+
+- Texto original.
+- Texto normalizado.
+- Texto reconstruido.
+- Token.
+- Alerta.
+- Coincidencia.
+- Documento.
+- Página.
+- Unidad.
+- Intervalo original.
+
+Evaluar especialmente transformaciones que cambien la cantidad de unidades de código o caracteres.
+
+No introducir modificaciones destructivas a las fuentes.",A12 A18 A19,CC09 CC14,verified_scoped,test_functional_review; test_flow_integration; test_linguistic_receipt; nuevo ciclo,No composición final ni cambio destructivo; contradicciones rechazadas.
+B04,15.4,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",645-652,"### 15.4. Aislamiento
+
+Evitar que los recursos, configuraciones, resultados o decisiones particulares de un proyecto contaminen otros proyectos.
+
+No incorporar configuraciones del BABOK directamente a los componentes reutilizables.
+
+---",A23,CC10 CC14,verified_scoped,test_persisted_audit; test_review_consumer; test_project_isolation_and_context,"Dos contextos focalizados, no demostración integral WP11."
+B05,16.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",655-680,"### 16.1. Ciclo obligatorio
+
+Para cada comportamiento funcional nuevo:
+
+1. Definir el contrato mínimo.
+2. Identificar el consumidor.
+3. Crear una prueba que represente la brecha.
+4. Ejecutar la prueba.
+5. Confirmar que falla por la causa esperada.
+6. Preservar evidencia RED.
+7. Implementar la modificación mínima necesaria.
+8. Ejecutar la prueba.
+9. Confirmar el resultado GREEN.
+10. Preservar evidencia GREEN.
+11. Refactorizar cuando resulte necesario.
+12. Ejecutar nuevamente las pruebas.
+13. Ejecutar las regresiones relacionadas.
+14. Persistir los resultados.
+15. Continuar con la siguiente actividad.
+
+Para comportamientos históricos ya existentes, utilizar pruebas de caracterización antes de modificarlos.
+
+No simular una fase RED mediante errores deliberados que no representen la brecha funcional.
+
+No reconstruir posteriormente evidencia TDD que no fue ejecutada.",A19 A20 A21 A24,CC06 CC07 CC11,partial_evidence,wp06_tdd_behavior_matrix.csv; cycle_checks.json,Brechas de evidencia individual histórica; no fabricar RED. Decisión explícita sobre tratamiento.
+B05,16.2,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",681-702,"### 16.2. Criterios de ingeniería
+
+Aplicar:
+
+- Clean Code.
+- PEP 8.
+- PEP 257.
+- Autoridades E10 existentes.
+- Responsabilidades delimitadas.
+- Cohesión.
+- Acoplamiento controlado.
+- Reutilización.
+- Contratos explícitos.
+- Monolito modular.
+- Identificadores en inglés.
+- Comentarios y documentación en español de México.
+- Diagnósticos técnicos en inglés.
+- Manejo explícito de errores.
+- Pruebas deterministas cuando resulte posible.
+
+No incorporar requisitos ISO como condición de esta implementación.",A20 A24,CC06 CC07 CC11,verified_scoped,E10; inspección de fuentes modificadas; regresión,No subsanar hallazgos históricos ajenos sin brecha obligatoria.
+B05,16.3,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",703-718,"### 16.3. Promoción a `src/`
+
+Una capacidad experimental únicamente podrá promoverse cuando:
+
+- Exista un consumidor identificado.
+- Exista una necesidad demostrada.
+- Exista un contrato funcional.
+- La dependencia esté cualificada para ese contrato.
+- Existan pruebas positivas y negativas.
+- Se preserve el manejo de errores.
+- Se preserve la identidad de las fuentes.
+- Se demuestre compatibilidad con los contratos existentes.
+- Se satisfagan los criterios de integración.
+
+No crear nuevos paquetes, módulos, clases o abstracciones exclusivamente para trasladar código experimental.",A03 A05 A15 A19 A21,CC04 CC05 CC06 CC07 CC12,partial_native,EXEC03 flujos integrados; ciclo actual,"Promoción definitiva condicionada a cualificación exacta, evidencia CC06 y alcance; no duplicar módulos."
+B05,16.4,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",719-735,"### 16.4. Prohibiciones
+
+No considerar implementación funcional:
+
+- Un archivo vacío.
+- Un método sin comportamiento.
+- Un `TODO`.
+- Un stub.
+- Un mock que sustituya permanentemente una interfaz real.
+- Una excepción genérica para una función pendiente.
+- Una prueba omitida para evitar un fallo.
+- Una modificación exclusivamente documental.
+
+Los mecanismos de prueba simulados podrán utilizarse para comprobar errores y contratos, pero no acreditan por sí solos la integración efectiva con una biblioteca real.
+
+---",A19 A20 A21,CC05 CC06 CC07,verified_scoped,Consumo de bibliotecas reales y pruebas negativas; recibo sintético declarado,"Mocks prueban errores, no integración real; no usar stub como resultado."
+B06,17.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",738-762,"### 17.1. Reproducción de las 78 alertas históricas
+
+Recuperar la evidencia canónica de las 78 alertas ortográficas históricas.
+
+Reproducirlas sobre las mismas fuentes, configuraciones y decisiones terminológicas.
+
+No limitar la comparación a la cantidad total.
+
+Comparar los campos disponibles que permitan identificar cada alerta, incluyendo cuando corresponda:
+
+- Documento.
+- Unidad.
+- Palabra.
+- Localizador.
+- Intervalo.
+- Clasificación.
+- Exclusión terminológica.
+- Identidad del recurso.
+
+No modificar los textos ni ajustar artificialmente las pruebas para obtener exactamente 78 resultados.
+
+Cualquier diferencia deberá investigarse, explicarse y registrarse.
+
+Las nuevas alertas Unicode o de caracteres confusables deberán mantenerse diferenciadas de las alertas ortográficas históricas.",A22 A24,CC07 CC08,verified_scoped,EXEC04/replay/audit.json; qualification.json; summary.json,Igualdad estructurada; no alterar textos ni alertas.
+B06,17.2,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",763-781,"### 17.2. Regresión acumulada
+
+Ejecutar la suite completa de pruebas recuperada.
+
+Conciliar la referencia histórica de 289 pruebas satisfactorias con:
+
+- Pruebas efectivamente recolectadas.
+- Pruebas ejecutadas.
+- Pruebas satisfactorias.
+- Fallos.
+- Errores.
+- Omisiones.
+- Pruebas esperadas fallidas, si existen.
+- Pruebas nuevas.
+
+No utilizar la cantidad histórica como sustituto de una ejecución actual.
+
+No eliminar, relajar o modificar pruebas históricas únicamente para obtener un resultado satisfactorio.",A24,CC07 CC11,verified_scoped,R01 289 histórica; CP11 369; CP12 384; CP13 399; actual 406 exit 0,No confundir proyecciones con pruebas; advertencia intencional.
+B06,17.3,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",782-797,"### 17.3. Pruebas de integración
+
+Verificar los consumidores reales de las capacidades promovidas.
+
+Comprobar la integración con:
+
+- Configuración.
+- Resolución de dependencias.
+- Normalización.
+- Tokenización.
+- Auditoría ortográfica.
+- Terminología.
+- Localizadores.
+- Resultados persistidos.
+- Manejo de errores.",A03 A17 A18 A19 A21,CC05 CC07 CC09 CC12,verified_scoped,test_flow_integration; test_linguistic_receipt; real_receipt_recheck.log,"Inventario, A19 y recepción local; ABI pendiente; no evaluación independiente."
+B06,17.4,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",798-810,"### 17.4. Pruebas de aislamiento
+
+Utilizar al menos dos contextos de proyecto diferenciados y controlados.
+
+Demostrar que:
+
+- Las decisiones particulares no se comparten accidentalmente.
+- Las exclusiones terminológicas permanecen aisladas.
+- Los recursos se resuelven conforme a la configuración.
+- Las alertas conservan la identidad del documento correspondiente.
+- Los resultados no sobrescriben otros proyectos.
+- Las ejecuciones repetidas no introducen contaminación de estado.",A19 A23,CC10 CC14,verified_scoped,test_persisted_audit (exclusiones diferentes); test_consumer_two_projects; test_project_isolation_and_context (repetición),Dos proyectos controlados; configuraciones e identidades explícitas; no demostración de dos libros.
+B06,17.5,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",811-829,"### 17.5. Preservación de fuentes
+
+Verificar que permanecen inalterados:
+
+- Documentos originales.
+- Traducciones candidatas.
+- Recursos léxicos originales.
+- Decisiones PT05.
+- Memoria de traducciones aceptadas.
+- Evidencia histórica que deba preservarse.
+
+PC03 deberá permanecer abierto en las nueve unidades piloto.
+
+La memoria de traducciones aceptadas deberá permanecer vacía.
+
+La implementación lingüística no constituye autorización para aceptar traducciones.
+
+---",A22 A23 A26,CC13 CC14 CC15 CC16,verified_scoped,manifiesto padre/diferencial; checkpoint PC03 y memoria,"Invariantes explícitos; preservar recursos léxicos y evidencias, sin aceptación."
+B07/transversal,18,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",830-844,"## 18. Persistencia obligatoria
+
+Aplicar la siguiente regla general durante toda la ejecución:
+
+1. Generar los datos o resultados.
+2. Persistir los insumos originales.
+3. Ejecutar el procesamiento.
+4. Persistir resultados, decisiones, descartes y errores.
+5. Verificar su integridad mediante SHA-256.
+6. Crear o actualizar el manifiesto.
+7. Publicar el estado recuperable correspondiente.
+8. Continuar con la siguiente operación.
+
+No mantener avances significativos exclusivamente en memoria, en la conversación o en la salida temporal de comandos.",A25 A26,CC18 CC19 CC22,verified_scoped,"checkpoint, manifiesto, historia",Persistencia incremental no cierre.
+B07/transversal,18.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",845-862,"### 18.1. Estados de las actividades
+
+Utilizar estados explícitos, compatibles con los mecanismos existentes.
+
+| Estado | Significado |
+|---|---|
+| `pending` | No iniciada. |
+| `in_progress` | Ejecución iniciada. |
+| `implemented` | Código funcional generado, pendiente de aceptación completa. |
+| `verified` | Criterios satisfechos y evidencia verificada. |
+| `blocked` | Impedimento concreto demostrado. |
+| `deferred` | Capacidad diferida conforme al alcance autorizado. |
+| `not_required` | Necesidad descartada mediante evidencia. |
+
+La inspección de código no equivale a `implemented`.
+
+La creación de pruebas sin ejecutarlas no equivale a `verified`.",A06 A25 A26,CC03 CC18 CC23,verified_scoped,matrices y estado efectivo,"Estados limitados, sin conversión a cierre."
+B07/transversal,18.2,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",863-886,"### 18.2. Checkpoint
+
+Reutilizar o ampliar el mecanismo existente de checkpoints.
+
+Deberá registrar como mínimo:
+
+- Identidad del proyecto.
+- Identidad del expediente padre.
+- Identificador de ejecución.
+- Fecha y hora.
+- Bloque actual.
+- Actividad actual.
+- Actividades verificadas.
+- Actividades pendientes.
+- Archivos modificados.
+- Evidencia TDD.
+- Resultados de pruebas.
+- Impedimentos observados.
+- Manifiesto de integridad.
+- Último punto recuperable.
+- Primera operación pendiente.
+
+No crear un segundo mecanismo de recuperación incompatible con el existente.",A26,CC18 CC19,verified_scoped,checkpoint.json,Estado y next explícitos.
+B07/transversal,18.3,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",887-903,"### 18.3. Frecuencia de persistencia
+
+Actualizar los registros y el checkpoint después de:
+
+- Completar una unidad funcional.
+- Completar un ciclo TDD.
+- Ejecutar una regresión relevante.
+- Resolver una brecha.
+- Determinar una disposición definitiva.
+- Identificar un impedimento.
+- Completar una actividad.
+- Completar un bloque.
+
+No esperar hasta finalizar las 26 actividades para preservar el trabajo.
+
+---",A25 A26,CC18 CC19,verified_scoped,checkpoint por hito,No ZIP por cada prueba.
+B07/transversal,19,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",904-923,"## 19. Recuperación ante interrupciones
+
+Se reconoce que una ejecución puede verse interrumpida por restricciones del entorno o de la plataforma.
+
+La recuperación no deberá depender de que la sesión permanezca activa indefinidamente.
+
+Preservar los avances de manera preventiva, no únicamente cuando se anticipe una interrupción.
+
+Si la ejecución se interrumpe después de completar una unidad funcional, el estado recuperable deberá permitir continuar sin repetirla.
+
+Al reanudar:
+
+1. Localizar el último estado persistido.
+2. Verificar su identidad.
+3. Recuperar los archivos y registros correspondientes.
+4. Determinar la primera operación pendiente.
+5. Continuar inmediatamente con esa operación.
+
+No volver automáticamente a la extracción de R01.",A01 A26,CC01 CC18 CC21,verified_scoped,"restauración CP13, manifiesto",Recuperación por hito.
+B07/transversal,19.1,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",924-942,"### 19.1. Publicaciones incrementales
+
+Cuando resulte necesario para asegurar la recuperación entre sesiones, generar expedientes incrementales o de checkpoint compatibles con la política existente.
+
+Si no existe una convención específica, utilizar nombres inequívocos como:
+
+`ttqa-production-0.3.3-wp06-07-checkpoint-0001.zip`
+
+Los checkpoints:
+
+- No constituyen el cierre de WP06-07.
+- No sustituyen el expediente final.
+- No deben anidarse dentro de publicaciones acumulativas.
+- Deberán incluir un manifiesto verificable.
+- Deberán identificar el trabajo pendiente.
+- No deberán sobrescribir publicaciones anteriores válidas.
+
+---",A26,CC19 CC21,verified_scoped,publicación incremental,No anidar ZIP anteriores.
+B07/transversal,20,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",943-968,"## 20. Manejo de limitaciones heredadas
+
+Conservar explícitamente las siguientes limitaciones de WP06-06-R01:
+
+| ID | Limitación |
+|---|---|
+| R01-L01 | Revisión upstream exacta no identificada para dos archivos del modelo instalado. |
+| R01-L02 | Contraste upstream mediante identidades Git publicadas, sin descarga completa de binarios. |
+| R01-L03 | Ausencia de garantías de atomicidad frente a modificaciones concurrentes de recursos. |
+| R01-L04 | Pruebas de resolución dependientes de la instalación cualificada. |
+| R01-L05 | Comprobaciones negativas mediante copias temporales. |
+| R01-L06 | Revisión integral de licencias y redistribución diferida. |
+| R01-L07 | Hallazgo E10 en el docstring de `replay_pocketsphinx_mapping.py`. |
+| R01-L08 | Ausencia de una prueba negativa individual para el inventario completamente ausente. |
+| R01-L09 | Los 11 archivos retirados requieren la instalación externa o el expediente histórico WP06-06 para su recuperación. |
+
+Determinar cuáles limitaciones afectan directamente la integración de WP06-07.
+
+Cuando alguna afecte un contrato productivo nuevo, resolverla o establecer controles explícitos antes de promover la capacidad.
+
+No convertir todas las limitaciones históricas en nuevos objetivos obligatorios de WP06-07 si no afectan su alcance.
+
+No declarar resuelta una limitación únicamente porque no se manifestó durante una prueba.
+
+---",A06 A20 A24 A25,CC06 CC22 CC23,partial_evidence,wp06_tdd_behavior_matrix; limitaciones heredadas,No usar limitación heredada para ocultar incumplimiento actual; no transferencias.
+B07,21,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",969-996,"## 21. Bloque B07 — Consolidación
+
+Actualizar las autoridades y documentos existentes que resulten afectados.
+
+Consolidar:
+
+- Matriz de brechas.
+- Disposición de capacidades.
+- Matriz de actividades.
+- Código fuente.
+- Pruebas.
+- Evidencia TDD.
+- Resultados de regresiones.
+- Evidencia de integración.
+- Evidencia de aislamiento.
+- Identidades de dependencias.
+- Catálogo acumulativo de utilidades.
+- Limitaciones.
+- Decisiones de ingeniería.
+- Checkpoint.
+- Manifiesto.
+
+Mantener una entrada individual por utilidad en el catálogo técnico acumulativo.
+
+No duplicar documentos o mecanismos existentes cuando sea posible actualizarlos conservando su identidad histórica.
+
+---",A02 A06 A25 A26,CC03 CC17 CC18 CC19 CC22,verified_scoped,catálogo; matrices; pruebas; historial,Consolidación WP06-07 obligatoria; L11 WP06 separado.
+B07,22,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",997-1016,"## 22. Publicación del expediente
+
+El expediente final de WP06-07 deberá publicarse con el nombre:
+
+`ttqa-production-0.3.3-wp06-07.zip`
+
+Conservar la convención de nombres de la serie acumulativa mientras la autoridad de empaquetado no disponga expresamente otra cosa.
+
+Distinguir entre la versión metodológica o línea de evolución 0.3.4 y la identidad nominal de los expedientes acumulativos 0.3.3.
+
+No realizar un cambio unilateral de versionado.
+
+El expediente deberá incluir el estado acumulativo necesario y preservar las revisiones anteriores conforme a la política establecida.
+
+No incluir ZIP acumulativos anteriores como archivos anidados.
+
+No incorporar nuevamente los modelos y recursos externos retirados mediante R01.
+
+---",A26,CC13 CC19 CC20,reserved,nombre final ttqa-production-0.3.3-wp06-07.zip,Final no autorizado; mantener R01 y versionado.
+B07,23,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1017-1048,"## 23. Verificación independiente de la publicación
+
+La generación del ZIP no constituye por sí sola el cierre.
+
+Realizar una verificación desde una extracción nueva, separada del directorio utilizado para implementar.
+
+Comprobar:
+
+1. Existencia efectiva del expediente.
+2. Integridad ZIP.
+3. SHA-256.
+4. Seguridad de las rutas de extracción.
+5. Correspondencia del contenido con el manifiesto.
+6. Presencia de los archivos obligatorios.
+7. Preservación de las fuentes.
+8. Recuperabilidad de los cambios.
+9. Resolución de dependencias.
+10. Ejecución de las pruebas desde la extracción nueva.
+11. Reproducción de resultados.
+12. Coherencia de los estados de actividad.
+13. Preservación de limitaciones.
+14. Ausencia de recursos externos duplicados indebidamente.
+15. Independencia respecto del directorio de implementación.
+
+La verificación independiente deberá realizarse mediante un entorno de extracción separado y controles reproducibles.
+
+No requiere utilizar otro agente de inteligencia artificial.
+
+No presentar una prueba de la copia original de trabajo como si hubiera sido ejecutada desde el expediente publicado.
+
+---",A26,CC01 CC13 CC19 CC21 CC22,reserved_final,CP13 independiente; CP14 incremental,Repetir verificación de expediente final cuando autorizado; candidato no sustituye final.
+CC,CC01,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1055,Expediente padre identificado y verificado.,A01 A26,CC01,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC02,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1056,Las 26 actividades originales están recuperadas y conciliadas.,A01 A06 A26,CC02,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC03,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1057,La matriz de brechas está completa.,A02 A04 A06 A25,CC03,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC04,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1058,Cada capacidad tiene una disposición justificada.,A02 A05 A07 A08 A09 A10 A11 A12 A13 A14,CC04,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC05,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1059,Las capacidades productivas necesarias están implementadas.,A03 A05 A08 A09 A10 A11 A12 A13 A14 A19 A21,CC05,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC06,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1060,Los comportamientos nuevos cuentan con evidencia TDD auténtica.,A17 A19 A20 A24,CC06,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC07,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1061,Los contratos existentes permanecen preservados o cuentan con cambios justificados y probados.,A05 A17 A21 A22 A24,CC07,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC08,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1062,Las 78 alertas históricas están reproducidas conforme a su identidad y contrato.,A22 A24,CC08,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC09,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1063,Los localizadores originales están preservados.,A08 A09 A10 A11 A12 A13 A18 A19,CC09,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC10,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1064,El aislamiento entre proyectos está demostrado.,A19 A23,CC10,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC11,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1065,"Las regresiones acumuladas están ejecutadas y conciliadas, sin fallos o errores no resueltos que afecten el cierre.",A24,CC11,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC12,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1066,Las dependencias están identificadas y cualificadas para los contratos utilizados.,A10 A14 A15 A16 A17,CC12,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC13,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1067,La política R01 está respetada.,A15 A16 A23 A26,CC13,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC14,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1068,Las fuentes y decisiones PT05 permanecen inalteradas.,A23 A26,CC14,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC15,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1069,PC03 permanece abierto en las nueve unidades piloto.,A23 A26,CC15,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC16,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1070,La memoria aceptada permanece vacía.,A23 A26,CC16,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC17,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1071,El catálogo técnico está actualizado.,A25,CC17,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC18,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1072,La evidencia y los resultados están persistidos.,A25 A26,CC18,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC19,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1073,El manifiesto SHA-256 está generado y verificado.,A26,CC19,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC20,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1074,El expediente acumulativo WP06-07 existe efectivamente.,A26,CC20,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC21,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1075,La verificación desde una extracción nueva es satisfactoria.,A26,CC21,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC22,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1076,Las limitaciones están registradas y no ocultan incumplimientos del alcance.,A01 A06 A25 A26,CC22,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.
+CC,CC23,"evidence/engineering/wp06_07/ttqa_exec_01/authorities/INSTRUCCIÓN OPERATIVA — TTQA - WP06-07 — Resolución de brechas, implementación e integración de capacidades lingüísticas.md",1077,No existen actividades obligatorias pendientes o bloqueadas sin resolver.,A06 A25 A26,CC23,see_closure_matrix,wp06_closure_controls.csv,No modificar criterio ni aprobar sustitución/cierre.

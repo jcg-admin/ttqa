@@ -1,0 +1,25 @@
+{
+  "instruction": "1.0.0",
+  "status": "completed_limited",
+  "checkpoint": "ttqa-production-0.3.3-wp06-07-checkpoint-0013.zip",
+  "parent_sha256": "b7e5676afaaef11515ac959cd96171c808e4008646b8f21f9c83d7545ada5ecb",
+  "evidence": "evidence/engineering/wp06_07/ttqa_exec_03",
+  "tests": 399,
+  "new_tests": 15,
+  "subtests": 6,
+  "warning_count": 1,
+  "pytest_exit": 0,
+  "replay_alerts": 78,
+  "replay_exit": 0,
+  "pc03_open": 9,
+  "accepted_memory_count": 0,
+  "pending": [
+    "CC02: autorización de propuesta sustitutiva; no recuperación original",
+    "CC06: evidencia histórica TDD incompleta, sin reconstrucción retrospectiva",
+    "CC12: encabezado exacto Hunspell y verificación de compilación",
+    "CC20/CC23: aceptación/cierre y obligaciones pendientes; L11 reservado",
+    "CR-0001, revisión 1.1.0 y transición pendientes de autorización"
+  ],
+  "authorization": "No cierre WP06-07/WP06 ni inicio WP07",
+  "scope": "WP06-07 in_progress"
+}

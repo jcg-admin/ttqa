@@ -1,0 +1,456 @@
+{
+  "revision": "0.11.7",
+  "entries": [
+    {
+      "id": "native/libespeak",
+      "path": "docs/utilities/native/libespeak.md",
+      "version": "1.48.15",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/espeak.json",
+        "iteration-0.11.7/native-espeak.wav"
+      ]
+    },
+    {
+      "id": "native/libhunspell",
+      "path": "docs/utilities/native/libhunspell.md",
+      "version": "1.7.2",
+      "status": "functional_partial_generation",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.6/morphology.csv",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/hunspell.json"
+      ]
+    },
+    {
+      "id": "native/libicuuc",
+      "path": "docs/utilities/native/libicuuc.md",
+      "version": "76.1",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.7/icu.c",
+        "iteration-0.11.7/icu.log"
+      ]
+    },
+    {
+      "id": "native/libicui18n",
+      "path": "docs/utilities/native/libicui18n.md",
+      "version": "76.1",
+      "status": "functional",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json",
+        "controls.json",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.7/icu.c",
+        "iteration-0.11.7/icu.log"
+      ]
+    },
+    {
+      "id": "native/libicudata",
+      "path": "docs/utilities/native/libicudata.md",
+      "version": "76.1",
+      "status": "located",
+      "evidence": [
+        "native_probe.py",
+        "native_functional_controls.json",
+        "native_packages.tsv",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "python/ctypes",
+      "path": "docs/utilities/python/ctypes.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/pocketsphinx_probe.py"
+      ]
+    },
+    {
+      "id": "python/subprocess",
+      "path": "docs/utilities/python/subprocess.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json"
+      ]
+    },
+    {
+      "id": "python/unicodedata",
+      "path": "docs/utilities/python/unicodedata.md",
+      "version": "biblioteca estándar",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "python/importlib-metadata",
+      "path": "docs/utilities/python/importlib-metadata.md",
+      "version": "biblioteca estándar",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "python/hashlib",
+      "path": "docs/utilities/python/hashlib.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "python/rapidfuzz",
+      "path": "docs/utilities/python/rapidfuzz.md",
+      "version": "3.14.3",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "run.py",
+        "iteration-0.11.5/execute.py",
+        "iteration-0.11.5/priority_screening.csv",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/priority_phonetics.csv",
+        "iteration-0.11.7/select.py",
+        "iteration-0.11.7/priority_screening.csv"
+      ],
+      "document_revision": "0.11.5"
+    },
+    {
+      "id": "python/textblob",
+      "path": "docs/utilities/python/textblob.md",
+      "version": "0.19.0",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "run.py"
+      ]
+    },
+    {
+      "id": "python/numpy",
+      "path": "docs/utilities/python/numpy.md",
+      "version": "2.3.5",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "python/scipy",
+      "path": "docs/utilities/python/scipy.md",
+      "version": "1.17.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "python/scikit-learn",
+      "path": "docs/utilities/python/scikit-learn.md",
+      "version": "1.8.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "python/pyphen",
+      "path": "docs/utilities/python/pyphen.md",
+      "version": "0.17.2",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json",
+        "iteration-0.11.5/execute.py",
+        "iteration-0.11.5/priority_screening.csv"
+      ],
+      "document_revision": "0.11.5"
+    },
+    {
+      "id": "python/cmudict",
+      "path": "docs/utilities/python/cmudict.md",
+      "version": "1.1.3",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "python/faker",
+      "path": "docs/utilities/python/faker.md",
+      "version": "40.1.2",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "python_versions.json"
+      ]
+    },
+    {
+      "id": "commands/espeak",
+      "path": "docs/utilities/commands/espeak.md",
+      "version": "1.48.15",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.6/control-es-la.wav",
+        "iteration-0.11.6/control-en-us.wav"
+      ]
+    },
+    {
+      "id": "commands/uconv",
+      "path": "docs/utilities/commands/uconv.md",
+      "version": "2.1 / ICU 76.1",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ]
+    },
+    {
+      "id": "commands/ldconfig",
+      "path": "docs/utilities/commands/ldconfig.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ]
+    },
+    {
+      "id": "commands/dpkg-query",
+      "path": "docs/utilities/commands/dpkg-query.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ]
+    },
+    {
+      "id": "commands/pkg-config",
+      "path": "docs/utilities/commands/pkg-config.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv",
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log"
+      ]
+    },
+    {
+      "id": "commands/sha256sum",
+      "path": "docs/utilities/commands/sha256sum.md",
+      "version": "no registrada por separado",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ]
+    },
+    {
+      "id": "commands/pip",
+      "path": "docs/utilities/commands/pip.md",
+      "version": "25.1.1",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ]
+    },
+    {
+      "id": "commands/venv",
+      "path": "docs/utilities/commands/venv.md",
+      "version": "no registrada por separado",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ]
+    },
+    {
+      "id": "commands/uv",
+      "path": "docs/utilities/commands/uv.md",
+      "version": "0.10.0",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "native_packages.tsv"
+      ]
+    },
+    {
+      "id": "linguistic-resources/hunspell-en-us",
+      "path": "docs/utilities/linguistic-resources/hunspell-en-us.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "linguistic-resources/pocketsphinx",
+      "path": "docs/utilities/linguistic-resources/pocketsphinx.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "functional",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json",
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/priority_phonetics.csv",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json",
+        "iteration-0.11.7/select.py",
+        "iteration-0.11.7/priority_screening.csv"
+      ]
+    },
+    {
+      "id": "linguistic-resources/textblob-en-spelling",
+      "path": "docs/utilities/linguistic-resources/textblob-en-spelling.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "linguistic-resources/textblob-en-lexicon",
+      "path": "docs/utilities/linguistic-resources/textblob-en-lexicon.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "located",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "linguistic-resources/espeak-data",
+      "path": "docs/utilities/linguistic-resources/espeak-data.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "linguistic-resources/pyphen-dictionaries",
+      "path": "docs/utilities/linguistic-resources/pyphen-dictionaries.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "linguistic-resources/cmudict-data",
+      "path": "docs/utilities/linguistic-resources/cmudict-data.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "linguistic-resources/faker-providers",
+      "path": "docs/utilities/linguistic-resources/faker-providers.md",
+      "version": "consultar recurso y versión del paquete",
+      "status": "historical",
+      "evidence": [
+        "utility_catalog.md",
+        "resource_hashes.json"
+      ]
+    },
+    {
+      "id": "commands/gcc",
+      "path": "docs/utilities/commands/gcc.md",
+      "version": "14.2.0",
+      "status": "functional",
+      "evidence": [
+        "iteration-0.11.6/native_icu.c",
+        "iteration-0.11.6/icu_controls.log",
+        "iteration-0.11.6/native_dependencies.txt"
+      ]
+    },
+    {
+      "id": "python/wave",
+      "path": "docs/utilities/python/wave.md",
+      "version": "biblioteca estándar",
+      "status": "functional",
+      "evidence": [
+        "iteration-0.11.6/analyze.py",
+        "iteration-0.11.6/controls.json",
+        "iteration-0.11.7/native.py",
+        "iteration-0.11.7/native-espeak.wav"
+      ]
+    },
+    {
+      "id": "native/libpocketsphinx",
+      "path": "docs/utilities/native/libpocketsphinx.md",
+      "version": "ABI 3",
+      "status": "functional_basic",
+      "evidence": [
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json"
+      ]
+    },
+    {
+      "id": "native/libsphinxbase",
+      "path": "docs/utilities/native/libsphinxbase.md",
+      "version": "ABI 3",
+      "status": "functional_basic",
+      "evidence": [
+        "iteration-0.11.7/pocketsphinx_probe.py",
+        "iteration-0.11.7/pocketsphinx.json"
+      ]
+    }
+  ]
+}

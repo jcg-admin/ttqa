@@ -1,0 +1,103 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________________ InventoryConsumerTests.test_inventory_cli ___________________
+
+self = <test_pdf_consumers.InventoryConsumerTests testMethod=test_inventory_cli>
+
+    def test_inventory_cli(self):
+        """Genera inventario y rechaza reutilizar el mismo directorio."""
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / 'results'
+            sha = file_digest(FIXTURE)
+            args = [str(FIXTURE), str(output), '--expected-sha256', sha]
+            first = execute('scripts.inventory_pdf', args, ROOT)
+>           self.assertEqual(first.returncode, 0, first.stderr)
+E           AssertionError: 1 != 0 : PDF inventory procedure not implemented
+
+tests/extraction/test_pdf_consumers.py:35: AssertionError
+_________________ InventoryConsumerTests.test_wrong_source_cli _________________
+
+self = <test_pdf_consumers.InventoryConsumerTests testMethod=test_wrong_source_cli>
+
+    def test_wrong_source_cli(self):
+        """No publica resultados cuando la identidad no coincide."""
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / 'results'
+            process = execute('scripts.inventory_pdf', [str(FIXTURE),
+                              str(output), '--expected-sha256', '0' * 64],
+                              ROOT)
+            self.assertNotEqual(process.returncode, 0)
+>           self.assertIn('identity mismatch', process.stderr)
+E           AssertionError: 'identity mismatch' not found in 'PDF inventory procedure not implemented\n'
+
+tests/extraction/test_pdf_consumers.py:54: AssertionError
+_______________ StructuralConsumerTests.test_structural_consumer _______________
+
+self = <test_pdf_consumers.StructuralConsumerTests testMethod=test_structural_consumer>
+
+    def test_structural_consumer(self):
+        """Usa el PDF local y conserva el informe histórico exacto."""
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder) / 'project'
+            (project / 'tools').mkdir(parents=True)
+            for name in ('src', 'production', 'sources'):
+                (project / name).symlink_to(ROOT / name,
+                                             target_is_directory=True)
+            shutil.copyfile(ROOT / 'checkpoint.json',
+                            project / 'checkpoint.json')
+            shutil.copyfile(ROOT / 'tools/verify_structures.py',
+                            project / 'tools/verify_structures.py')
+            output = project / 'replayed.json'
+            process = execute('tools.verify_structures',
+                              ['--output', str(output)], project)
+>           self.assertEqual(process.returncode, 0, process.stderr)
+E           AssertionError: 1 != 0 : Traceback (most recent call last):
+E             File "<frozen runpy>", line 198, in _run_module_as_main
+E             File "<frozen runpy>", line 88, in _run_code
+E             File "/tmp/tmpw2draayd/project/tools/verify_structures.py", line 20, in <module>
+E               doc=fitz.open(PDF)
+E             File "/opt/pyvenv/lib/python3.13/site-packages/pymupdf/__init__.py", line 3006, in __init__
+E               raise FileNotFoundError(f"no such file: '{filename}'")
+E           pymupdf.FileNotFoundError: no such file: '/tmp/tmpw2draayd/files/BABOK_Guide_v3.pdf'
+
+tests/extraction/test_pdf_consumers.py:76: AssertionError
+___ StructuralConsumerTests.test_structural_consumer_rejects_changed_source ____
+
+self = <test_pdf_consumers.StructuralConsumerTests testMethod=test_structural_consumer_rejects_changed_source>
+
+    def test_structural_consumer_rejects_changed_source(self):
+        """Detecta una fuente cambiada antes de interpretar su contenido."""
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder) / 'project'
+            (project / 'tools').mkdir(parents=True)
+            (project / 'sources').mkdir()
+            (project / 'src').symlink_to(ROOT / 'src',
+                                         target_is_directory=True)
+            (project / 'production').symlink_to(ROOT / 'production',
+                                                target_is_directory=True)
+            shutil.copyfile(ROOT / 'tools/verify_structures.py',
+                            project / 'tools/verify_structures.py')
+            checkpoint = read_json(ROOT / 'checkpoint.json')
+            (project / 'checkpoint.json').write_text(json.dumps(checkpoint))
+            (project / 'sources/BABOK_Guide_v3.pdf').write_bytes(b'changed')
+            output = project / 'replayed.json'
+            process = execute('tools.verify_structures',
+                              ['--output', str(output)], project)
+            self.assertNotEqual(process.returncode, 0)
+>           self.assertIn('identity mismatch', process.stderr)
+E           AssertionError: 'identity mismatch' not found in 'Traceback (most recent call last):\n  File "<frozen runpy>", line 198, in _run_module_as_main\n  File "<frozen runpy>", line 88, in _run_code\n  File "/tmp/tmp0asryprq/project/tools/verify_structures.py", line 20, in <module>\n    doc=fitz.open(PDF)\n  File "/opt/pyvenv/lib/python3.13/site-packages/pymupdf/__init__.py", line 3006, in __init__\n    raise FileNotFoundError(f"no such file: \'{filename}\'")\npymupdf.FileNotFoundError: no such file: \'/tmp/tmp0asryprq/files/BABOK_Guide_v3.pdf\'\n'
+
+tests/extraction/test_pdf_consumers.py:104: AssertionError
+=========================== short test summary info ============================
+FAILED tests/extraction/test_pdf_consumers.py::InventoryConsumerTests::test_inventory_cli - AssertionError: 1 != 0 : PDF inventory procedure not implemented
+FAILED tests/extraction/test_pdf_consumers.py::InventoryConsumerTests::test_wrong_source_cli - AssertionError: 'identity mismatch' not found in 'PDF inventory procedure not implemented\n'
+FAILED tests/extraction/test_pdf_consumers.py::StructuralConsumerTests::test_structural_consumer - AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/tmpw2draayd/project/tools/verify_structures.py", line 20, in <module>
+    doc=fitz.open(PDF)
+  File "/opt/pyvenv/lib/python3.13/site-packages/pymupdf/__init__.py", line 3006, in __init__
+    raise FileNotFoundError(f"no such file: '{filename}'")
+pymupdf.FileNotFoundError: no such file: '/tmp/tmpw2draayd/files/BABOK_Guide_v3.pdf'
+FAILED tests/extraction/test_pdf_consumers.py::StructuralConsumerTests::test_structural_consumer_rejects_changed_source - AssertionError: 'identity mismatch' not found in 'Traceback (most recent call last):\n  File "<frozen runpy>", line 198, in _run_module_as_main\n  File "<frozen runpy>", line 88, in _run_code\n  File "/tmp/tmp0asryprq/project/tools/verify_structures.py", line 20, in <module>\n    doc=fitz.open(PDF)\n  File "/opt/pyvenv/lib/python3.13/site-packages/pymupdf/__init__.py", line 3006, in __init__\n    raise FileNotFoundError(f"no such file: \'{filename}\'")\npymupdf.FileNotFoundError: no such file: \'/tmp/tmp0asryprq/files/BABOK_Guide_v3.pdf\'\n'
+4 failed in 3.94s

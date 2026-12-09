@@ -1,0 +1,6 @@
+{
+  "task_id": "batch-002-production",
+  "next": "Evaluación semántica y continuidad matricial pendientes.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

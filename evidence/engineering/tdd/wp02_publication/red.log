@@ -1,0 +1,41 @@
+test_archive_manifest_covers_every_regular_file (test_wp02_publication.PublicationTests.test_archive_manifest_covers_every_regular_file)
+Relee la publicación, verifica la cobertura y evita sobrescribirla. ... FAIL
+test_archive_refuses_symlink (test_wp02_publication.PublicationTests.test_archive_refuses_symlink)
+No publica una ruta que resuelve un archivo externo al árbol. ... FAIL
+test_preserve_before_replace (test_wp02_publication.PublicationTests.test_preserve_before_replace)
+Conserva los bytes anteriores antes de actualizar una autoridad. ... FAIL
+
+======================================================================
+FAIL: test_archive_manifest_covers_every_regular_file (test_wp02_publication.PublicationTests.test_archive_manifest_covers_every_regular_file)
+Relee la publicación, verifica la cobertura y evita sobrescribirla.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_wp02_publication.py", line 39, in test_archive_manifest_covers_every_regular_file
+    self.assertEqual(info['manifest_entries'], 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_archive_refuses_symlink (test_wp02_publication.PublicationTests.test_archive_refuses_symlink)
+No publica una ruta que resuelve un archivo externo al árbol.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_wp02_publication.py", line 53, in test_archive_refuses_symlink
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_preserve_before_replace (test_wp02_publication.PublicationTests.test_preserve_before_replace)
+Conserva los bytes anteriores antes de actualizar una autoridad.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_wp02_publication.py", line 22, in test_preserve_before_replace
+    self.assertEqual((root / 'checkpoint.json').read_bytes(), b'new')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'old' != b'new'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=3)

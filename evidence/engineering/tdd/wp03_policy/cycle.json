@@ -1,0 +1,70 @@
+{
+  "requirement_id": "WP03-A06-A08",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0] | Linux-6.18.64-x86_64-with-glibc2.41",
+  "red_reason": "Six expected assertion failures with empty stub; initial test had an indexing error, corrected and rerun before implementation.",
+  "review": "same_session_mechanical_and_log_review",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red_source.py.txt",
+        "sha256": "bcd1f5678832fc81183b722019239ee7bc7d59529c59d12bedf79122375fea10",
+        "bytes": 288
+      },
+      "test": {
+        "path": "red_corrected_test.py.txt",
+        "sha256": "3d7df56361f44385e75acd05ed96f8aa66d0bfe748fda5809a7ce006e1fce3af",
+        "bytes": 3188
+      },
+      "log": {
+        "path": "red_corrected.log",
+        "sha256": "ea6aa589af1671de049407f985d6d9148d4fd8b25b5c991de125db8df6dcfa87",
+        "bytes": 4939
+      },
+      "command": "python -m unittest discover -s tests/inspection -p test_engineering_policy.py -v"
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green_source.py.txt",
+        "sha256": "33a6c57b0cde8e291c10c3573d2fbbf111e85a36a2a23bbb06d9b34d4b5b0562",
+        "bytes": 3119
+      },
+      "test": {
+        "path": "green_test.py.txt",
+        "sha256": "3d7df56361f44385e75acd05ed96f8aa66d0bfe748fda5809a7ce006e1fce3af",
+        "bytes": 3188
+      },
+      "log": {
+        "path": "green.log",
+        "sha256": "12369743b2e012bb7090ee92340bc6ba4efd6ad59ae5d330b1c98cf981469fa2",
+        "bytes": 1138
+      },
+      "command": "python -m unittest discover -s tests/inspection -p test_engineering_policy.py -v"
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor_final_source.py.txt",
+        "sha256": "e3e99721b9e5d533aebbfa8c4ae1395d0fae8e3b232f48332f6a175035d5aca2",
+        "bytes": 3200
+      },
+      "test": {
+        "path": "refactor_final_test.py.txt",
+        "sha256": "78dbf433301ed9359a0f15733b9d2a655ef7df7d7f71dd5c3879f5418037ab74",
+        "bytes": 3305
+      },
+      "log": {
+        "path": "refactor_final.log",
+        "sha256": "59e509327297f3298de43c7f2c0783df78e2332772af4f92bdea45d08041f1de",
+        "bytes": 5720
+      },
+      "command": "python -m unittest discover -s tests/inspection -v"
+    }
+  ],
+  "initial_red_disposition": "preserved_invalid_test_error_then_rerun",
+  "snapshot_limitation": "Files copied before execution; SHA-256 computed at finalization, not timestamped or independently attested before execution."
+}

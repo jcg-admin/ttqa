@@ -1,0 +1,14 @@
+"""Verifica la identidad del expediente histórico GI05."""
+
+from pathlib import Path
+
+from src.persistence.integrity import digest
+from src.persistence.manifest import verify_manifest
+
+
+def verify_gi05_archive(source: Path, expected_sha256: str) -> dict:
+    """Verifica la huella externa antes de interpretar el manifiesto."""
+    data = source.read_bytes()
+    if digest(data) != expected_sha256:
+        raise ValueError('Historical archive identity mismatch')
+    return verify_manifest(data)

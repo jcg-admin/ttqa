@@ -1,0 +1,35 @@
+{
+  "task_id": "implementation-recovery",
+  "status": "wp02_completed_limited",
+  "references": [
+    {
+      "path": "evidence/engineering/baseline/baseline_status.json",
+      "sha256": "66707811bbc5f3801540219e98c259f2b3e9abf142b3406a65f25ebbedb06149"
+    },
+    {
+      "path": "evidence/engineering/baseline/baseline_verification.json",
+      "sha256": "eee2171048a0982e58d98f4738fcf2c7255eeac5d15f89887f3e50b588261780"
+    },
+    {
+      "path": "evidence/engineering/baseline/disposition.json",
+      "sha256": "e9f36be955d5391a1f5e5ec66ebbb78af3d549fccfe0470ef69abe01c6b2a830"
+    },
+    {
+      "path": "evidence/engineering/baseline/file_inventory.json",
+      "sha256": "22d13e26307c1b4c6ff575267312940b49a3028eb37e2961dc4781cc782e0eac"
+    },
+    {
+      "path": "evidence/engineering/baseline/historical_test_inventory.json",
+      "sha256": "3c7fc98ba100f7e0d37f95bb9da2f0b8366e3e25652bf72028ea978930bdce34"
+    },
+    {
+      "path": "evidence/engineering/baseline/source_identity.json",
+      "sha256": "7b4e03cf0aa89630ca595be2fdce19c1ffdfcb1491a54c84acd9ad2207704aa9"
+    },
+    {
+      "path": "evidence/engineering/code_inventory/summary.json",
+      "bytes": 3973,
+      "sha256": "1bd16ac0756ab18f2ab285f677ad5d545e486c6937eaf2b4837d28da8380529d"
+    }
+  ]
+}

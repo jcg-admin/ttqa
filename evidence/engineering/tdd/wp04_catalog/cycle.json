@@ -1,0 +1,67 @@
+{
+  "requirement_id": "wp04_catalog",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0] | Linux-6.18.64-x86_64-with-glibc2.41",
+  "red_reason": "Missing catalog merge contracts",
+  "review": "same_session_mechanical_and_log_review",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red_source.py.txt",
+        "sha256": "c24335a50cfc10076aafac1eb37c14e0339052a6aaa0d46510d5b3458bb783fd",
+        "bytes": 203
+      },
+      "test": {
+        "path": "red_test.py.txt",
+        "sha256": "75bc04fa2b47684d5fb40d9757c8f033bf99c7bb6dc084dc52ca09efe4fda04d",
+        "bytes": 1939
+      },
+      "log": {
+        "path": "red.log",
+        "sha256": "9862f4584a81e3da485436ee0d2505278ba62c27d1731bde5570ebf96b15a5af",
+        "bytes": 3230
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green_source.py.txt",
+        "sha256": "888ea198d7555f5a4efa6fafa55a36a6abc9b045e619b252d3670837a672a0c3",
+        "bytes": 2435
+      },
+      "test": {
+        "path": "green_test.py.txt",
+        "sha256": "75bc04fa2b47684d5fb40d9757c8f033bf99c7bb6dc084dc52ca09efe4fda04d",
+        "bytes": 1939
+      },
+      "log": {
+        "path": "green.log",
+        "sha256": "f47d8520e9b5983aeb4c719a401b684648165eac9d8150766eebf6c2af336d38",
+        "bytes": 2256
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor_source.py.txt",
+        "sha256": "888ea198d7555f5a4efa6fafa55a36a6abc9b045e619b252d3670837a672a0c3",
+        "bytes": 2435
+      },
+      "test": {
+        "path": "refactor_test.py.txt",
+        "sha256": "75bc04fa2b47684d5fb40d9757c8f033bf99c7bb6dc084dc52ca09efe4fda04d",
+        "bytes": 1939
+      },
+      "log": {
+        "path": "refactor.log",
+        "sha256": "038f220f01670db8866cc6c53aa461a4d0f5b9848eaf49d9a51a9253c6642bf1",
+        "bytes": 2256
+      }
+    }
+  ],
+  "refactor_disposition": "Final snapshot and regression; no extra refactor required. Census source includes separately tested replay correction.",
+  "limitations": "Local pre-execution hashes, no independent timestamp. RED includes missing-result errors in initial stubs."
+}

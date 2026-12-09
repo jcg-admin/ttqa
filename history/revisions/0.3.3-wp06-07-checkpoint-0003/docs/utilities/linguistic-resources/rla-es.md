@@ -1,0 +1,29 @@
+# rla-es
+
+**ID:** `linguistic-resources/rla-es`
+
+## Propósito y aplicación
+
+Fuentes y herramientas de diccionario.
+
+## TTQA — 0.3.3-wp04
+
+- Estado observado: `located_not_retested`.
+- Versión: `not_determined`.
+- Ubicación: `['/mnt/data/ttqa_wp04_checkpoint/resources/rla-es-master.zip']`.
+- Evidencia: `evidence/engineering/wp04/tool_status.json`.
+- Controles: `functional_controls.json` y `supplement/functional_controls.json` bajo WP04.
+- Sin nueva prueba funcional individual en WP04.
+- No se sustituye la cualificación histórica. La localización no implica funcionamiento general.
+
+
+## WP06-01 — Recuperación e inventario
+
+Se verificó la procedencia dentro del inventario de WP06-01. Esta revisión no implica una nueva cualificación funcional. Se conservan los estados de las pruebas históricas.
+
+Evidencia: `evidence/engineering/wp06_01/inventory/`. La decisión de reutilización o adaptación se documentará en el hito correspondiente.
+
+
+## WP06-02 — Caracterización RLA-ES
+
+Consulte `docs/engineering/wp06_02_rla.md` y `evidence/engineering/wp06_02/`. Se preserva la calificación previa; no se promueve un conversor C ni se sustituye el diccionario activo.

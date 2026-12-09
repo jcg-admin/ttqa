@@ -1,0 +1,46 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ LegacyExchange.test_copy_exact ________________________
+
+self = <test_legacy_exchange.LegacyExchange testMethod=test_copy_exact>
+
+    def test_copy_exact(self):
+        """Conserva los seis miembros y los bytes de la publicación."""
+>       self.assertEqual(copy_legacy_exchange(SOURCE, self.output,
+                                              file_digest(SOURCE)), 6)
+E       AssertionError: 0 != 6
+
+tests/evaluation/test_legacy_exchange.py:27: AssertionError
+_______________________ LegacyExchange.test_extra_member _______________________
+
+self = <test_legacy_exchange.LegacyExchange testMethod=test_extra_member>
+
+    def test_extra_member(self):
+        """Rechaza material no declarado por el manifiesto histórico."""
+        path = self.output.parent / 'invalid.zip'
+        with ZipFile(path, 'w') as archive:
+            archive.writestr('input.json', b'{}')
+            archive.writestr('answer_key.json', b'{}')
+            archive.writestr('manifest.json', json.dumps({'files': [
+                {'path': 'input.json', 'sha256': digest(b'{}')}]}))
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_legacy_exchange.py:45: AssertionError
+______________________ LegacyExchange.test_wrong_archive _______________________
+
+self = <test_legacy_exchange.LegacyExchange testMethod=test_wrong_archive>
+
+    def test_wrong_archive(self):
+        """Rechaza otra identidad antes de crear el destino."""
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/evaluation/test_legacy_exchange.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_legacy_exchange.py::LegacyExchange::test_copy_exact - AssertionError: 0 != 6
+FAILED tests/evaluation/test_legacy_exchange.py::LegacyExchange::test_extra_member - AssertionError: ValueError not raised
+FAILED tests/evaluation/test_legacy_exchange.py::LegacyExchange::test_wrong_archive - AssertionError: ValueError not raised
+3 failed in 0.07s

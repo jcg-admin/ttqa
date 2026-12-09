@@ -1,0 +1,116 @@
+{
+  "requirement_id": "wp05_evaluation",
+  "red_reason": "Missing exchange and receipt contracts",
+  "environment": "Python 3.13.5",
+  "review": "Recovered observed RED/GREEN; final refactor and integrated regression executed.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/exchange.py",
+        "bytes": 399,
+        "sha256": "4ddff95a252f75626a74826437c9fec17f2b0bc18da6f783561a89fe44d30293"
+      },
+      "test": {
+        "path": "red/test_evaluation_contracts.py",
+        "bytes": 6106,
+        "sha256": "bd635a851e3f7cfebd1096b63749e38a477aab8bbe7877bf6043d55697e02887"
+      },
+      "inputs": [
+        {
+          "path": "red/exchange.py",
+          "bytes": 399,
+          "sha256": "4ddff95a252f75626a74826437c9fec17f2b0bc18da6f783561a89fe44d30293"
+        },
+        {
+          "path": "red/intake.py",
+          "bytes": 356,
+          "sha256": "375c7b6bf1451d3a4305e7d5f63b4570645d8d2cd42836a6e552a7521c17ae56"
+        },
+        {
+          "path": "red/test_evaluation_contracts.py",
+          "bytes": 6106,
+          "sha256": "bd635a851e3f7cfebd1096b63749e38a477aab8bbe7877bf6043d55697e02887"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 6830,
+        "sha256": "7299ebfadd3b50512fa99e2555bb323a8a21e9a5cfa867c39bcc789963032f52"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/exchange.py",
+        "bytes": 2355,
+        "sha256": "595bf23c4d4e57c3dee41a226a80b2d2bd20fae834d98984573bfb890524c900"
+      },
+      "test": {
+        "path": "green/test_evaluation_contracts.py",
+        "bytes": 6106,
+        "sha256": "bd635a851e3f7cfebd1096b63749e38a477aab8bbe7877bf6043d55697e02887"
+      },
+      "inputs": [
+        {
+          "path": "green/exchange.py",
+          "bytes": 2355,
+          "sha256": "595bf23c4d4e57c3dee41a226a80b2d2bd20fae834d98984573bfb890524c900"
+        },
+        {
+          "path": "green/intake.py",
+          "bytes": 9714,
+          "sha256": "8c19d84dd18df1b7ee5b68f72211bab095f7018fb7c9b67853cf0dba1db5202b"
+        },
+        {
+          "path": "green/test_evaluation_contracts.py",
+          "bytes": 6106,
+          "sha256": "bd635a851e3f7cfebd1096b63749e38a477aab8bbe7877bf6043d55697e02887"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "22395c302c54e86926a83c9a57feb1fead0389d4b50d1b2090688b087daae598"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/exchange.py.txt",
+        "bytes": 3959,
+        "sha256": "9011ce312f30bd893fbb0b9ed94368baaaf3070a1ff6eedacb5c5a281ca91fff"
+      },
+      "test": {
+        "path": "refactor/test_evaluation_contracts.py.txt",
+        "bytes": 12244,
+        "sha256": "b298e9c01718a38fb3c19c8475fc25b279f2c92461406eb434a976a05353c078"
+      },
+      "inputs": [
+        {
+          "path": "refactor/exchange.py.txt",
+          "bytes": 3959,
+          "sha256": "9011ce312f30bd893fbb0b9ed94368baaaf3070a1ff6eedacb5c5a281ca91fff"
+        },
+        {
+          "path": "refactor/intake.py.txt",
+          "bytes": 13024,
+          "sha256": "25c1f4b194b430e39b106d8d8c9217b517a6342d761493fdbf53f993714ec677"
+        },
+        {
+          "path": "refactor/test_evaluation_contracts.py.txt",
+          "bytes": 12244,
+          "sha256": "b298e9c01718a38fb3c19c8475fc25b279f2c92461406eb434a976a05353c078"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor.log",
+        "bytes": 692,
+        "sha256": "72fcfea7adc0046d0d11f0aef507a417979de9b9d42ca92dc48c76dbb061acfd"
+      }
+    }
+  ]
+}

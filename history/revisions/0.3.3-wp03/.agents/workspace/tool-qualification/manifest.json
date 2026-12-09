@@ -1,0 +1,13 @@
+{
+  "task_id": "tool-qualification",
+  "source": {
+    "path": "docs/qualification_report.md",
+    "sha256": "e0322b1c42e3e0800957ba6c65ba1bcf74da6d14a31c1e62e0467beed33ed03c"
+  },
+  "result": {
+    "path": "evidence/qualification_summary.json",
+    "sha256": "abf47fea18e1ece77eeab5996fda56a06fb301606900b1d1a34847bbcfb438b2"
+  },
+  "provenance": "reorganización 0.3.3; resultados históricos no modificados",
+  "recovery": "recovery.json"
+}

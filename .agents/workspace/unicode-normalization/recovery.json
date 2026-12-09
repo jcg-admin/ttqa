@@ -1,0 +1,6 @@
+{
+  "task_id": "unicode-normalization",
+  "status": "completed_limited",
+  "next_milestone": "WP05-03",
+  "checkpoint": "checkpoint.json"
+}

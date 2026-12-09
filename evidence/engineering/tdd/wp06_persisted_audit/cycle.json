@@ -1,0 +1,98 @@
+{
+  "requirement_id": "WP06-07-A15/A19/A21/A23",
+  "red_reason": "Existing audit_files cannot create a configured dictionary handle or persist project-local results.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Two actual projects use ICU and Hunspell; preserve source hashes, dictionary identity and exclusive output; context management refactor.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_persisted_audit.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "90e624bd37e2ff1c830af327a609a0bd8e0f06b04b2c6122828dcfee36e44843",
+        "bytes": 5456
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "5aec95a2c68bc591d7d394856436627be9a7e03f6ee97f50e00050dc84000072",
+        "bytes": 3016
+      },
+      "log": {
+        "path": "red/log.txt",
+        "sha256": "3e62dc203376e9f31819dd4a97df5ecdefd77a6a0efebbb5106e4adfaefe058d",
+        "bytes": 2469
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "361673978e9864fd138fa42b15fed76f40d990b62f46a37db6c2d35e30feea7b",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "red/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_persisted_audit.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "43530e5e8f58341f7275df01afe38795572a440a6a2f138dfd2459467dfc2509",
+        "bytes": 6954
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "5aec95a2c68bc591d7d394856436627be9a7e03f6ee97f50e00050dc84000072",
+        "bytes": 3016
+      },
+      "log": {
+        "path": "green/log.txt",
+        "sha256": "7cd0def610c08948d8972feff72a2d42b89ae25f95d5f6460f558867f48ee6b9",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "9742ec3f7b4df3bb265cad657dbc9dfdd38ff1ba653020aa76d2ec5950e050f2",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "green/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_persisted_audit.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "ed3978551d15ce7f9ff35555c918d72c447c7a8fdf27a05903cead26bfd1e30e",
+        "bytes": 6928
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "5aec95a2c68bc591d7d394856436627be9a7e03f6ee97f50e00050dc84000072",
+        "bytes": 3016
+      },
+      "log": {
+        "path": "refactor/log.txt",
+        "sha256": "c9104009f8d316fbd88020f3dfb1ea271692c623b1a4c29dd4a2d2c07cbc4862",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "80bc05978742a8e3047b526807e917a2238a089a8fa2049100bd40c570ba1548",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "refactor/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    }
+  ]
+}

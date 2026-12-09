@@ -1,0 +1,24 @@
+id,original_criterion,assessment,status
+CC01,Expediente padre identificado y verificado.,CP9/delta verified; R01 parent identity historical,not_accepted_for_final_closure
+CC02,Las 26 actividades originales están recuperadas y conciliadas.,"26 operational list reconstructed, original reconciliation missing",not_accepted_for_final_closure
+CC03,La matriz de brechas está completa.,"Dispositions available, gap matrix incomplete",not_accepted_for_final_closure
+CC04,Cada capacidad tiene una disposición justificada.,13 dispositions reported; justification and necessity need review,not_accepted_for_final_closure
+CC05,Las capacidades productivas necesarias están implementadas.,Some product components integrated; required gaps pending,not_accepted_for_final_closure
+CC06,Los comportamientos nuevos cuentan con evidencia TDD auténtica.,Historical TDD evidence; full reconciliation pending,not_accepted_for_final_closure
+CC07,Los contratos existentes permanecen preservados o cuentan con cambios justificados y probados.,Historical regressions preserved; final suite pending,not_accepted_for_final_closure
+CC08,Las 78 alertas históricas están reproducidas conforme a su identidad y contrato.,Full structured replay reported at CP4; final replay pending,not_accepted_for_final_closure
+CC09,Los localizadores originales están preservados.,Qualified limited controls; variable separators unresolved,not_accepted_for_final_closure
+CC10,El aislamiento entre proyectos está demostrado.,Integration/isolation proof pending,not_accepted_for_final_closure
+CC11,"Las regresiones acumuladas están ejecutadas y conciliadas, sin fallos o errores no resueltos que afecten el cierre.","351 projected, not executed cumulatively",not_accepted_for_final_closure
+CC12,Las dependencias están identificadas y cualificadas para los contratos utilizados.,Native/optional dependency limits remain,not_accepted_for_final_closure
+CC13,La política R01 está respetada.,R01 preserved; verify installed identity when consumed,not_accepted_for_final_closure
+CC14,Las fuentes y decisiones PT05 permanecen inalteradas.,Do not modify originals/PT05; final hash comparison pending,not_accepted_for_final_closure
+CC15,PC03 permanece abierto en las nueve unidades piloto.,Nine open per checkpoint; final control pending,not_accepted_for_final_closure
+CC16,La memoria aceptada permanece vacía.,0 accepted per checkpoint; final control pending,not_accepted_for_final_closure
+CC17,El catálogo técnico está actualizado.,97 catalog entries reported; L11 update pending,not_accepted_for_final_closure
+CC18,La evidencia y los resultados están persistidos.,Historical evidence plus management increment; required closure evidence pending,not_accepted_for_final_closure
+CC19,El manifiesto SHA-256 está generado y verificado.,CP9 manifest verified; final WP06 manifest pending,not_accepted_for_final_closure
+CC20,El expediente acumulativo WP06-07 existe efectivamente.,No final WP06-07 archive,not_accepted_for_final_closure
+CC21,La verificación desde una extracción nueva es satisfactoria.,Final independent extraction pending,not_accepted_for_final_closure
+CC22,Las limitaciones están registradas y no ocultan incumplimientos del alcance.,Limits documented; evaluate before closure,not_accepted_for_final_closure
+CC23,No existen actividades obligatorias pendientes o bloqueadas sin resolver.,Mandatory activities open,not_accepted_for_final_closure

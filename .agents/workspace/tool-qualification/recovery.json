@@ -1,0 +1,7 @@
+{
+  "task_id": "tool-qualification",
+  "status": "completed_limited",
+  "next": "WP05",
+  "checkpoint": "checkpoint.json",
+  "linguistic_preparation": "docs/engineering/wp06_preparation.md"
+}

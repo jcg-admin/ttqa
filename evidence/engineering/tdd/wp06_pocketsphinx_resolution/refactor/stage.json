@@ -1,0 +1,25 @@
+{
+  "stage": "refactor",
+  "exit_code": 0,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/research/test_pocketsphinx_model.py",
+  "source": {
+    "path": "refactor/source.py.txt",
+    "sha256": "402761cbbf429a5afdc68f24b7b07aa982e5cab162ee6b040a3b76886a914708",
+    "bytes": 1570
+  },
+  "test": {
+    "path": "refactor/test.py.txt",
+    "sha256": "b0d109c349bbf3f0edefdfca7492f12a0000ae554663f0a14e9c06b055e48ae3",
+    "bytes": 2339
+  },
+  "log": {
+    "path": "refactor/log.txt",
+    "sha256": "cf3877f5a0006b0cfe5842a91c99c70d59a6ac6d7e439551f7f664fc7cfe8886",
+    "bytes": 98
+  },
+  "inputs": {
+    "path": "refactor/inputs.sha256",
+    "sha256": "f433c1fd7e304cd0b59b1d0e178bb48f70dc5dc3370348dd66d4d7808d39d1c7",
+    "bytes": 158
+  }
+}

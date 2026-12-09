@@ -1,0 +1,11 @@
+"""Contratos de inspección de ingeniería."""
+
+
+def inspect_source(source: str) -> list[dict]:
+    """Inspecciona código Python sin ejecutarlo."""
+    return []
+
+
+def validate_cycle(root, cycle: dict) -> list[str]:
+    """Comprueba las identidades de la evidencia TDD."""
+    return []

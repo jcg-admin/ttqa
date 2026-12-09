@@ -1,0 +1,120 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_spell_invalid_code[-1] __________________________
+
+handle = (<src.linguistics.hunspell.Hunspell object at 0x7fd88a082a50>, <MagicMock id='140568005452400'>)
+count = -1
+
+    @pytest.mark.parametrize('count', [-1, 2])
+    def test_spell_invalid_code(handle, count):
+        """No transforma códigos inesperados en reconocimiento válido."""
+        native, library = handle
+        library.Hunspell_spell.return_value = count
+>       with pytest.raises(RuntimeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/linguistics/test_native_response.py:30: Failed
+__________________________ test_spell_invalid_code[2] __________________________
+
+handle = (<src.linguistics.hunspell.Hunspell object at 0x7fd88a049810>, <MagicMock id='140568005453744'>)
+count = 2
+
+    @pytest.mark.parametrize('count', [-1, 2])
+    def test_spell_invalid_code(handle, count):
+        """No transforma códigos inesperados en reconocimiento válido."""
+        native, library = handle
+        library.Hunspell_spell.return_value = count
+>       with pytest.raises(RuntimeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/linguistics/test_native_response.py:30: Failed
+________________________ test_positive_count_null_list _________________________
+
+handle = (<src.linguistics.hunspell.Hunspell object at 0x7fd88a04a350>, <MagicMock id='140568004267712'>)
+
+    def test_positive_count_null_list(handle):
+        """Rechaza una lista nula cuando se declaran resultados."""
+        native, library = handle
+        library.Hunspell_analyze.return_value = 1
+        with pytest.raises(RuntimeError):
+>           native.analyze('casa')
+
+tests/linguistics/test_native_response.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/linguistics/hunspell.py:105: in analyze
+    return self._list('analyze', word)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <src.linguistics.hunspell.Hunspell object at 0x7fd88a04a350>
+operation = 'analyze', words = ('casa',)
+output = <src.linguistics.hunspell.LP_c_char_p object at 0x7fd88a07e1d0>
+encoded = [b'casa']
+
+    def _list(self, operation, *words):
+        """Copia resultados y libera las listas asignadas por Hunspell."""
+        output = ct.POINTER(ct.c_char_p)()
+        encoded = [self._encode(word) for word in words]
+        function = getattr(self.lib, f'Hunspell_{operation}')
+        count = function(self.handle, ct.byref(output), *encoded)
+        if count < 0:
+            raise RuntimeError(f'{operation}: {count}')
+        try:
+>           return [output[i].decode(self.encoding) for i in range(count)]
+                    ^^^^^^^^^
+E           ValueError: NULL pointer access
+
+src/linguistics/hunspell.py:93: ValueError
+_______________________ test_null_element_releases_list ________________________
+
+handle = (<src.linguistics.hunspell.Hunspell object at 0x7fd88961e8b0>, <MagicMock id='140568004271744'>)
+
+    def test_null_element_releases_list(handle):
+        """Rechaza elementos nulos y libera la lista recibida."""
+        native, library = handle
+        values = (ct.c_char_p * 1)(None)
+    
+        def result(_handle, output, _word):
+            """Entrega una lista con un elemento nulo."""
+            pointer = ct.cast(output, ct.POINTER(ct.POINTER(ct.c_char_p)))
+            pointer[0] = ct.cast(values, ct.POINTER(ct.c_char_p))
+            return 1
+    
+        library.Hunspell_analyze.side_effect = result
+        with pytest.raises(RuntimeError):
+>           native.analyze('casa')
+
+tests/linguistics/test_native_response.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/linguistics/hunspell.py:105: in analyze
+    return self._list('analyze', word)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <src.linguistics.hunspell.Hunspell object at 0x7fd88961e8b0>
+operation = 'analyze', words = ('casa',)
+output = <src.linguistics.hunspell.LP_c_char_p object at 0x7fd889f395d0>
+encoded = [b'casa']
+
+    def _list(self, operation, *words):
+        """Copia resultados y libera las listas asignadas por Hunspell."""
+        output = ct.POINTER(ct.c_char_p)()
+        encoded = [self._encode(word) for word in words]
+        function = getattr(self.lib, f'Hunspell_{operation}')
+        count = function(self.handle, ct.byref(output), *encoded)
+        if count < 0:
+            raise RuntimeError(f'{operation}: {count}')
+        try:
+>           return [output[i].decode(self.encoding) for i in range(count)]
+                    ^^^^^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'decode'
+
+src/linguistics/hunspell.py:93: AttributeError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_native_response.py::test_spell_invalid_code[-1] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/linguistics/test_native_response.py::test_spell_invalid_code[2] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/linguistics/test_native_response.py::test_positive_count_null_list - ValueError: NULL pointer access
+FAILED tests/linguistics/test_native_response.py::test_null_element_releases_list - AttributeError: 'NoneType' object has no attribute 'decode'
+4 failed in 0.13s

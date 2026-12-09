@@ -1,0 +1,146 @@
+{
+  "requirement_id": "wp05_hunspell",
+  "red_reason": "Ten expected failures, two existing behaviors passed.",
+  "environment": "Python 3.13.5 Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Observed RED and GREEN; final regression replayed.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red/hunspell.py.txt",
+        "bytes": 4210,
+        "sha256": "02949cd13605a37e42dced4496675ee797740858b15465c75d1df665093b84dc"
+      },
+      "test": {
+        "path": "red/test_linguistic_contracts.py.txt",
+        "bytes": 5834,
+        "sha256": "5792218cffa5de73b630e70388fb4a02662bd85636533023337739f6e47233ba"
+      },
+      "log": {
+        "path": "red.log",
+        "bytes": 9375,
+        "sha256": "5003757efd17036031719cef0ed4e970b4c05b73efe4d642d5c5af2ce468bc1c"
+      },
+      "inputs": [
+        {
+          "path": "red/__init__.py.txt",
+          "bytes": 47,
+          "sha256": "53322fdb96e396ca3f417ddc57ab61aa63e1a3543e202be9cd13726fa490e33f"
+        },
+        {
+          "path": "red/hunspell.py.txt",
+          "bytes": 4210,
+          "sha256": "02949cd13605a37e42dced4496675ee797740858b15465c75d1df665093b84dc"
+        },
+        {
+          "path": "red/orthography.py.txt",
+          "bytes": 203,
+          "sha256": "04707c9cc1653034f5575ed8d7e6e8531e1d13b2546a16c20b6b4f909c73ec4a"
+        },
+        {
+          "path": "red/test_linguistic_contracts.py.txt",
+          "bytes": 5834,
+          "sha256": "5792218cffa5de73b630e70388fb4a02662bd85636533023337739f6e47233ba"
+        },
+        {
+          "path": "red/tokenization.py.txt",
+          "bytes": 647,
+          "sha256": "f4ff867843cdab345724c92b63ffe363423b09773d021ced10e8f2dab2ea586d"
+        }
+      ]
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green/hunspell.py.txt",
+        "bytes": 4382,
+        "sha256": "24360ccc70b9acd9666c68e0491890145facbd4f8c65019f1db3fd04a1ef506c"
+      },
+      "test": {
+        "path": "green/test_linguistic_contracts.py.txt",
+        "bytes": 5834,
+        "sha256": "5792218cffa5de73b630e70388fb4a02662bd85636533023337739f6e47233ba"
+      },
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "3124d6df0c747c9c4523685d93a8d241d5d133598f93c84f9f86185b4a6eb2b7"
+      },
+      "inputs": [
+        {
+          "path": "green/__init__.py.txt",
+          "bytes": 47,
+          "sha256": "53322fdb96e396ca3f417ddc57ab61aa63e1a3543e202be9cd13726fa490e33f"
+        },
+        {
+          "path": "green/hunspell.py.txt",
+          "bytes": 4382,
+          "sha256": "24360ccc70b9acd9666c68e0491890145facbd4f8c65019f1db3fd04a1ef506c"
+        },
+        {
+          "path": "green/orthography.py.txt",
+          "bytes": 1392,
+          "sha256": "9f7bb2658d53761fd5508b146a86d2d813e4a1b48af0cf02831576c338eae8e1"
+        },
+        {
+          "path": "green/test_linguistic_contracts.py.txt",
+          "bytes": 5834,
+          "sha256": "5792218cffa5de73b630e70388fb4a02662bd85636533023337739f6e47233ba"
+        },
+        {
+          "path": "green/tokenization.py.txt",
+          "bytes": 1493,
+          "sha256": "21806c7cade220486eea521837128140cd31f9cdb2bf62984aa4161bf15c7618"
+        }
+      ]
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor/hunspell.py.txt",
+        "bytes": 4349,
+        "sha256": "b1afd3a19125e2b779c7f0df515a6f85f39a1ec19de773d2c4371b3dcab1df09"
+      },
+      "test": {
+        "path": "refactor/test_linguistic_contracts.py.txt",
+        "bytes": 5834,
+        "sha256": "5792218cffa5de73b630e70388fb4a02662bd85636533023337739f6e47233ba"
+      },
+      "log": {
+        "path": "refactor.log",
+        "bytes": 99,
+        "sha256": "dd1ee6e807a3eb9101ae1c6768f5a50b188a02788d83b8c674d415522fead6e2"
+      },
+      "inputs": [
+        {
+          "path": "refactor/__init__.py.txt",
+          "bytes": 47,
+          "sha256": "53322fdb96e396ca3f417ddc57ab61aa63e1a3543e202be9cd13726fa490e33f"
+        },
+        {
+          "path": "refactor/hunspell.py.txt",
+          "bytes": 4349,
+          "sha256": "b1afd3a19125e2b779c7f0df515a6f85f39a1ec19de773d2c4371b3dcab1df09"
+        },
+        {
+          "path": "refactor/orthography.py.txt",
+          "bytes": 4015,
+          "sha256": "953424528d13abcc246e92773899b529b9f81dc70836797c2fc8dad5895ec891"
+        },
+        {
+          "path": "refactor/tokenization.py.txt",
+          "bytes": 1493,
+          "sha256": "21806c7cade220486eea521837128140cd31f9cdb2bf62984aa4161bf15c7618"
+        },
+        {
+          "path": "refactor/test_linguistic_contracts.py.txt",
+          "bytes": 5834,
+          "sha256": "5792218cffa5de73b630e70388fb4a02662bd85636533023337739f6e47233ba"
+        }
+      ]
+    }
+  ]
+}

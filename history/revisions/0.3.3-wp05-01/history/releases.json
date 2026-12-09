@@ -1,0 +1,81 @@
+[
+  {
+    "original_path": "exchange_030.zip",
+    "filename": "ttqa-batch-001-evaluation-input-0.3.0.zip",
+    "sha256": "755e42161723adff087d320f5918751f4882fbc31e5f052fd89d93a6d3d7d923",
+    "bytes": 20241,
+    "availability": "verified_external_at_migration",
+    "embedded": false
+  },
+  {
+    "original_path": "history/ttqa-production-0.2.0.zip",
+    "filename": "ttqa-production-0.2.0.zip",
+    "sha256": "b4a88b9bc7be86e22738fe8ec0a560d9c6dc3bc8a125c2411cba46e9cb98af2f",
+    "bytes": 22300418,
+    "availability": "verified_external_at_migration",
+    "embedded": false
+  },
+  {
+    "original_path": "history/ttqa-production-0.3.0.zip",
+    "filename": "ttqa-production-0.3.0.zip",
+    "sha256": "8dac3eec749f300cfa77758b9be9e2722337ffa00c07d59e070070a493be42d7",
+    "bytes": 26460788,
+    "availability": "verified_external_at_migration",
+    "embedded": false
+  },
+  {
+    "original_path": "history/ttqa-production-0.3.1.zip",
+    "filename": "ttqa-production-0.3.1.zip",
+    "sha256": "34632f25dbff1efc4cf1672267fbff26e878bc054c2a3688b6c6c9f55a5d0228",
+    "bytes": 34707177,
+    "availability": "verified_external_at_migration",
+    "embedded": false
+  },
+  {
+    "original_path": "history/ttqa-tool-qualification-0.1.0.zip",
+    "filename": "ttqa-tool-qualification-0.1.0.zip",
+    "sha256": "478c223dad58cb7aaa22d8f6e44ba01323feb7cdc4409d53a949301d2643ecf5",
+    "bytes": 22163498,
+    "availability": "verified_external_at_migration",
+    "embedded": false
+  },
+  {
+    "filename": "ttqa-production-0.3.2.zip",
+    "sha256": "282630d5b4d02288a3eb233a321513d703f36ba7ff8734d36063bf9767db5d3c",
+    "bytes": 140537027,
+    "availability": "verified_external_at_migration",
+    "embedded": false
+  },
+  {
+    "filename": "ttqa-production-0.3.3-wp01.zip",
+    "bytes": 34673493,
+    "sha256": "ca0a909194948e2855f65b6b56e61ee69658cf1238172d84b3bdfc748fde1540",
+    "availability": "verified_at_wp02",
+    "embedded": false,
+    "package": "WP01"
+  },
+  {
+    "filename": "ttqa-production-0.3.3-wp02.zip",
+    "sha256": "66442e7a721e04530ad1a30e71f230eda83c2c493820dc158c16fd86dd5e9808",
+    "bytes": 35218950,
+    "embedded": false,
+    "availability": "verified_at_wp03",
+    "package": "WP02"
+  },
+  {
+    "filename": "ttqa-production-0.3.3-wp03.zip",
+    "sha256": "9fc774af75b2f27a136334d58fbe3339753f5337c0a45cf694361ee71e68cd54",
+    "bytes": 35338447,
+    "embedded": false,
+    "availability": "verified_at_wp04",
+    "package": "WP03"
+  },
+  {
+    "filename": "ttqa-production-0.3.3-wp04.zip",
+    "sha256": "8581bd1bf2d2fed2e927e70a60c925b081bf3157d4975ef5778e0a0a1886dc80",
+    "bytes": 36008380,
+    "embedded": false,
+    "availability": "verified_at_wp05_01",
+    "package": "WP04"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "requirement_id": "wp04_replay",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0] | Linux-6.18.64-x86_64-with-glibc2.41",
+  "red_reason": "Repeated census produced duplicate identities",
+  "review": "same_session_mechanical_and_log_review",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "source": {
+        "path": "red_source.py.txt",
+        "sha256": "ee3724b82a903f6d08805b9c5dfc8db06ac89248fdc478df0c440588c31aef77",
+        "bytes": 18901
+      },
+      "test": {
+        "path": "red_test.py.txt",
+        "sha256": "5558d6dd963cbd7215b056b727a730a9733c650278c170564a03a8de10466ea2",
+        "bytes": 2096
+      },
+      "log": {
+        "path": "red.log",
+        "sha256": "19ff1e18e1b9affd286177cf613b4593d246aa2f1deec2d1bc81fb961928847d",
+        "bytes": 1179
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "source": {
+        "path": "green_source.py.txt",
+        "sha256": "6c900a9fa23e43ca531bf37c260407800ea7b98be2979b2d2cd8ca76419568c3",
+        "bytes": 19197
+      },
+      "test": {
+        "path": "green_test.py.txt",
+        "sha256": "5558d6dd963cbd7215b056b727a730a9733c650278c170564a03a8de10466ea2",
+        "bytes": 2096
+      },
+      "log": {
+        "path": "green.log",
+        "sha256": "990f425d1f37712e832dc65290c1940aeac26b40b0b37687279c48ef61b95936",
+        "bytes": 1574
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "source": {
+        "path": "refactor_source.py.txt",
+        "sha256": "6c900a9fa23e43ca531bf37c260407800ea7b98be2979b2d2cd8ca76419568c3",
+        "bytes": 19197
+      },
+      "test": {
+        "path": "refactor_test.py.txt",
+        "sha256": "5558d6dd963cbd7215b056b727a730a9733c650278c170564a03a8de10466ea2",
+        "bytes": 2096
+      },
+      "log": {
+        "path": "refactor.log",
+        "sha256": "cf8cd662c3e5c30214dd028ba2747f17a8a8c06a6dcfb9e1f20ab230770c399c",
+        "bytes": 2256
+      }
+    }
+  ],
+  "refactor_disposition": "Final snapshot and regression; no extra refactor required. Census source includes separately tested replay correction.",
+  "limitations": "Local pre-execution hashes, no independent timestamp. RED includes missing-result errors in initial stubs."
+}

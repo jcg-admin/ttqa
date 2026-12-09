@@ -1,0 +1,6 @@
+{
+  "tools/research/gi05_archive.py": [],
+  "tools/research/inventory_wp06_01.py": [],
+  "tests/research/test_gi05_archive.py": [],
+  "tools/maintenance/finalize_wp06_01.py": []
+}

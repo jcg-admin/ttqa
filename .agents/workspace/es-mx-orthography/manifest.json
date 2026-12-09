@@ -1,0 +1,13 @@
+{
+  "task_id": "es-mx-orthography",
+  "source": {
+    "path": "evidence/qualification.json",
+    "sha256": "0c1f20a488f2cb87197a1620d10cfaeb703a5ff0226b991b1fabf9cf50207be3"
+  },
+  "result": {
+    "path": "evidence/orthographic_audit.json",
+    "sha256": "968f8a3c5771d9315a1aaa20c6d35cf0ef0d67476e77aa4c051c5386ed4f02c7"
+  },
+  "provenance": "reorganización 0.3.3; resultados históricos no modificados",
+  "recovery": "recovery.json"
+}

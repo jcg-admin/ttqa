@@ -1,0 +1,49 @@
+"""Interfaces iniciales del censo estático: etapa RED."""
+
+import hashlib
+
+
+def digest(data):
+    """Calcula una identidad SHA-256."""
+    return hashlib.sha256(data).hexdigest()
+
+
+def inventory(data, name, max_depth=5):
+    """Recupera entradas y diagnósticos."""
+    return [], []
+
+
+def exact_duplicates(entries):
+    """Identifica grupos de contenido idéntico."""
+    return []
+
+
+def classify_origin(path):
+    """Clasifica la procedencia de una ocurrencia."""
+    return "unknown"
+
+
+def verify_manifest(data):
+    """Comprueba la identidad de un expediente."""
+    return 0
+
+
+def analyze_python(data, path):
+    """Recupera declaraciones de Python."""
+    return {"status": "pending", "symbols": [], "imports": [],
+            "attributes": [], "constants": [], "coupling": [], "calls": []}
+
+
+def structural_duplicates(reports):
+    """Identifica posibles duplicaciones estructurales."""
+    return []
+
+
+def consumer_candidates(reports):
+    """Identifica consumidores estáticos."""
+    return []
+
+
+def analyze_c(data, path):
+    """Recupera declaraciones nativas."""
+    return {"status": "pending", "symbols": [], "attempts": [], "macros": []}

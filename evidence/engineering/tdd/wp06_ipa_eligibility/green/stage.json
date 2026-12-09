@@ -1,0 +1,25 @@
+{
+  "stage": "green",
+  "exit_code": 0,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/research/test_ipa_arpabet.py",
+  "source": {
+    "path": "green/source.py.txt",
+    "sha256": "50d905cb27c75bd0d0dbb4af7c358085e30ab0515fec67f5676775993eeb903e",
+    "bytes": 1528
+  },
+  "test": {
+    "path": "green/test.py.txt",
+    "sha256": "b7ee254437ccbbd933fe41d5539763a678bc3b1fccf28e85bf22825e9bc1bc6e",
+    "bytes": 840
+  },
+  "log": {
+    "path": "green/log.txt",
+    "sha256": "edea1fe2e925f38d64cba1ee0f8ba3f25b2723ff28e7e65063c9b7b3e2414e63",
+    "bytes": 98
+  },
+  "inputs": {
+    "path": "green/inputs.sha256",
+    "sha256": "681c3c8e667fffdeafd715e7b4cfa2054ea047113e9cc689e62ccb5f6e32ee3e",
+    "bytes": 158
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "requirement_id": "wp05_structure_source",
+  "red_reason": "Missing explicit source identity at the structural consumer",
+  "environment": "Python 3.13.5",
+  "review": "Recovered RED/GREEN; final shared regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/verify_structures.py.txt",
+        "bytes": 8774,
+        "sha256": "f20621cb524c6c6398dad1e8b25978347d29d3c40a12129fcdeb56e9b603b9d0"
+      },
+      "test": {
+        "path": "red/test_structure_context_consumer.py.txt",
+        "bytes": 2428,
+        "sha256": "d01a26abf8051c9cf1e725f6c87d05a87780c10925a0b37fb3a97aa14abca766"
+      },
+      "inputs": [
+        {
+          "path": "red/verify_structures.py.txt",
+          "bytes": 8774,
+          "sha256": "f20621cb524c6c6398dad1e8b25978347d29d3c40a12129fcdeb56e9b603b9d0"
+        },
+        {
+          "path": "red/test_structure_context_consumer.py.txt",
+          "bytes": 2428,
+          "sha256": "d01a26abf8051c9cf1e725f6c87d05a87780c10925a0b37fb3a97aa14abca766"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 1729,
+        "sha256": "ec6b17ae432078652c50164e44090ed9084e724a96d8404d319761a1ddd484a0"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/verify_structures.py.txt",
+        "bytes": 9145,
+        "sha256": "685d30b8f12593803fb61231ff38dc1d59761ef6506bd714ebf1d383955d5352"
+      },
+      "test": {
+        "path": "green/test_structure_context_consumer.py.txt",
+        "bytes": 2419,
+        "sha256": "8fc38c1328fa9415ca6c6c992e5bec52dbf45b3691c18e71ac0048143bc839d7"
+      },
+      "inputs": [
+        {
+          "path": "green/verify_structures.py.txt",
+          "bytes": 9145,
+          "sha256": "685d30b8f12593803fb61231ff38dc1d59761ef6506bd714ebf1d383955d5352"
+        },
+        {
+          "path": "green/test_structure_context_consumer.py.txt",
+          "bytes": 2419,
+          "sha256": "8fc38c1328fa9415ca6c6c992e5bec52dbf45b3691c18e71ac0048143bc839d7"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 98,
+        "sha256": "61ca266d920fafef052343603b50fecd4732b9b475dffd38709cbf8c33c80949"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/verify_structures.py.txt",
+        "bytes": 9145,
+        "sha256": "685d30b8f12593803fb61231ff38dc1d59761ef6506bd714ebf1d383955d5352"
+      },
+      "test": {
+        "path": "refactor/test_structure_context_consumer.py.txt",
+        "bytes": 2419,
+        "sha256": "8fc38c1328fa9415ca6c6c992e5bec52dbf45b3691c18e71ac0048143bc839d7"
+      },
+      "inputs": [
+        {
+          "path": "refactor/verify_structures.py.txt",
+          "bytes": 9145,
+          "sha256": "685d30b8f12593803fb61231ff38dc1d59761ef6506bd714ebf1d383955d5352"
+        },
+        {
+          "path": "refactor/test_structure_context_consumer.py.txt",
+          "bytes": 2419,
+          "sha256": "8fc38c1328fa9415ca6c6c992e5bec52dbf45b3691c18e71ac0048143bc839d7"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor.log",
+        "bytes": 692,
+        "sha256": "41e2a44eed8f4c68679fc55dbc08edf4d355d3634c17da97db4dea756475bc6d"
+      }
+    }
+  ]
+}

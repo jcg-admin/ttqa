@@ -1,0 +1,19 @@
+{
+  "status": "in_progress",
+  "parent_sha256": "bdcec9421affb6b88b174c42aac4f13cdfd373c4c0e6401ffe1ba89845c1e3d7",
+  "checkpoint": "ttqa-production-0.3.3-wp06-07-checkpoint-0005.zip",
+  "tests": 311,
+  "subtests": 6,
+  "pytest_exit": 0,
+  "historical_replay": "cp4/replay/summary.json",
+  "next": "Cualificar tesauro RLA-ES; examinar recuperación conceptual y contextual sin sustituir PT05.",
+  "pending": [
+    "Conciliación definitiva de 26 actividades",
+    "23 criterios de cierre",
+    "Regresión desde publicación independiente",
+    "RLA-ES y brecha de separadores variables",
+    "Publicación final"
+  ],
+  "hyphenation_tests": 16,
+  "full_regression_after_hyphenation": "pending"
+}

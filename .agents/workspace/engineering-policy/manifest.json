@@ -1,0 +1,33 @@
+{
+  "task_id": "engineering-policy",
+  "status": "completed_limited",
+  "input_sha256": "66442e7a721e04530ad1a30e71f230eda83c2c493820dc158c16fd86dd5e9808",
+  "references": [
+    {
+      "path": "docs/engineering/engineering_conventions.md",
+      "sha256": "2e1d72347b3262127c074f52ae7558a397a83b8ce3989efce2047f0b3fea6997",
+      "bytes": 3620
+    },
+    {
+      "path": "docs/engineering/linguistic_capabilities_plan.md",
+      "sha256": "efb703bd023d672e5f0d4f21dc049c25b4d7806d09e3f318840c27fcd0f6d672",
+      "bytes": 4826
+    },
+    {
+      "path": "docs/engineering/test_driven_development.md",
+      "sha256": "ddeb5a6a6f13df3ab4e5afba96c56cd4f19e69bac16583436ea4f1dd395bd190",
+      "bytes": 2620
+    },
+    {
+      "path": "evidence/engineering/tdd/wp03_policy/cycle.json",
+      "sha256": "f984e1e81b246600ebce71d1b36f65e3d85945b74772929fd9a208825a609d22",
+      "bytes": 2594
+    },
+    {
+      "path": "evidence/engineering/wp03/style_audit.json",
+      "sha256": "85e092ddb09ffd258feef791c3245ae61bd4e0d2fd3730eea94d6ad6e19a47a2",
+      "bytes": 52095
+    }
+  ],
+  "recovery": "recovery.json"
+}

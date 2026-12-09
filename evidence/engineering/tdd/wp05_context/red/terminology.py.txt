@@ -1,0 +1,11 @@
+"""Recuperación léxica de candidatos terminológicos."""
+
+
+def index_rows(rows, key):
+    """Indexa registros con identidades únicas."""
+    return {}
+
+
+def rank_terms(query, terms, limit=3):
+    """Recupera candidatos léxicos sin decidir su significado."""
+    return []

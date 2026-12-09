@@ -1,0 +1,45 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_modified_packet _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_modified_packet0')
+
+    def test_modified_packet(tmp_path):
+        """Detecta un paquete alterado aunque coincida su digest declarado."""
+        batch = ROOT / 'production/batch-002'
+        packet = read_json(batch / 'P24-FIGURE.json')
+        candidate = read_json(batch / 'candidates/P24-FIGURE-r1.json')
+        packet['scope'] += ' altered'
+        write_json(tmp_path / 'P24-FIGURE.json', packet)
+        with fitz.open(ROOT / 'sources/BABOK_Guide_v3.pdf') as document:
+            result = verify('P24-FIGURE', candidate, tmp_path, document)
+>       assert not result['identity']
+E       assert not True
+
+tests/context/test_structure_context_consumer.py:22: AssertionError
+________________________ test_duplicate_table_positions ________________________
+
+    def test_duplicate_table_positions():
+        """Rechaza asociaciones duplicadas incluso si aparecen en ambas capas."""
+        row = {'row': 0, 'column': 0, 'bounds': [0, 0, 1, 1],
+               'text': 'Core Concept', 'target': 'Concepto central'}
+        content = {'cells': [row, row], 'caption': {'target': '6.0.1'},
+                   'body': {'target': 'Model™ BACCM™'}}
+        local = {'cells': [row, row]}
+    
+        class Page:
+            """Representación de una región de texto controlada."""
+    
+            def get_textbox(self, bounds):
+                """Devuelve la celda controlada."""
+                return 'Core Concept'
+    
+        result = _table('P111-TABLE', content, local, Page())
+>       assert not result['cell_identity']
+E       assert not True
+
+tests/context/test_structure_context_consumer.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/context/test_structure_context_consumer.py::test_modified_packet - assert not True
+FAILED tests/context/test_structure_context_consumer.py::test_duplicate_table_positions - assert not True
+2 failed in 0.24s

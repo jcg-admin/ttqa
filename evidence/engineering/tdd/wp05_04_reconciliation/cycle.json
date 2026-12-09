@@ -1,0 +1,101 @@
+{
+  "requirement_id": "wp05_04_reconciliation",
+  "red_reason": "Expected missing behavior, see RED log.",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "review": "Recorded stages; integrated final regression.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/reconcile_pdf_inventory.py.txt",
+        "bytes": 536,
+        "sha256": "e0428503f08defd83064fac421bb7490edbe0264c5e609517019f2042b8a0366"
+      },
+      "test": {
+        "path": "red/test_pdf_reconciliation.py.txt",
+        "bytes": 2830,
+        "sha256": "65abdf6391741e59fa2173bd7caa59186754f932634a1e45db0403bcdf9d2356"
+      },
+      "inputs": [
+        {
+          "path": "red/reconcile_pdf_inventory.py.txt",
+          "bytes": 536,
+          "sha256": "e0428503f08defd83064fac421bb7490edbe0264c5e609517019f2042b8a0366"
+        },
+        {
+          "path": "red/test_pdf_reconciliation.py.txt",
+          "bytes": 2830,
+          "sha256": "65abdf6391741e59fa2173bd7caa59186754f932634a1e45db0403bcdf9d2356"
+        }
+      ],
+      "log": {
+        "path": "red.log",
+        "bytes": 4585,
+        "sha256": "8e72549ce5e73115bf8ac76c21b69e3e8e9835a664a3ba6063a12d0523c2af3e"
+      },
+      "exit_code": 1
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/reconcile_pdf_inventory.py.txt",
+        "bytes": 2595,
+        "sha256": "1bdfab9f600eb759baa33deddb2725e52688f29ef672f5106e3629fda774b979"
+      },
+      "test": {
+        "path": "green/test_pdf_reconciliation.py.txt",
+        "bytes": 2830,
+        "sha256": "65abdf6391741e59fa2173bd7caa59186754f932634a1e45db0403bcdf9d2356"
+      },
+      "inputs": [
+        {
+          "path": "green/reconcile_pdf_inventory.py.txt",
+          "bytes": 2595,
+          "sha256": "1bdfab9f600eb759baa33deddb2725e52688f29ef672f5106e3629fda774b979"
+        },
+        {
+          "path": "green/test_pdf_reconciliation.py.txt",
+          "bytes": 2830,
+          "sha256": "65abdf6391741e59fa2173bd7caa59186754f932634a1e45db0403bcdf9d2356"
+        }
+      ],
+      "log": {
+        "path": "green.log",
+        "bytes": 98,
+        "sha256": "05969f68db42c0d80b5f203b4c913fe621ff8643af5b714630e061a4653df4b3"
+      },
+      "exit_code": 0
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/reconcile_pdf_inventory.py.txt",
+        "bytes": 2595,
+        "sha256": "1bdfab9f600eb759baa33deddb2725e52688f29ef672f5106e3629fda774b979"
+      },
+      "test": {
+        "path": "refactor/test_pdf_reconciliation.py.txt",
+        "bytes": 2830,
+        "sha256": "65abdf6391741e59fa2173bd7caa59186754f932634a1e45db0403bcdf9d2356"
+      },
+      "inputs": [
+        {
+          "path": "refactor/reconcile_pdf_inventory.py.txt",
+          "bytes": 2595,
+          "sha256": "1bdfab9f600eb759baa33deddb2725e52688f29ef672f5106e3629fda774b979"
+        },
+        {
+          "path": "refactor/test_pdf_reconciliation.py.txt",
+          "bytes": 2830,
+          "sha256": "65abdf6391741e59fa2173bd7caa59186754f932634a1e45db0403bcdf9d2356"
+        }
+      ],
+      "log": {
+        "path": "refactor.log",
+        "bytes": 612,
+        "sha256": "c4cd785d156570461831fbd4923215d146dbe12a188b4fca5fc2e3bbf81ce6c1"
+      },
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""Mecanismos lingüísticos reutilizables."""

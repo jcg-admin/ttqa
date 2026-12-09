@@ -1,0 +1,83 @@
+{
+  "requirement_id": "WP06-L02-REGIONAL-REPLAY",
+  "red_reason": "Duplicate source identities and a modified cleaner are accepted; two behavioral failures, two passing controls.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "GREEN protects source selection and cleaner identity before output. REFACTOR clarifies locale and member naming. No third-party source modified or promoted.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/research/test_rla_generator.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "166d3a5bd7a8e6777f31cd5498da469879a0b3805f6eed217ef90679a66d5a72",
+        "bytes": 3654
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "df773af3437fb27973c0935b4cd550d4aebe92865e2ebcda0dd25f86278ac873",
+        "bytes": 2414
+      },
+      "log": {
+        "path": "red/run.log",
+        "sha256": "b02573db82d6c6f0316db02d8a73853085ed255a57b61e7089066c2306f59213",
+        "bytes": 2258
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "74fd5d3ee198a15000c973e06b4ab9837681da3498dd52d27114a75b7a36be1c",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/research/test_rla_generator.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "826d362567840685ee6b22950bc145701ea84eeb1d3f8593c30544c8e4445653",
+        "bytes": 3932
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "df773af3437fb27973c0935b4cd550d4aebe92865e2ebcda0dd25f86278ac873",
+        "bytes": 2414
+      },
+      "log": {
+        "path": "green/run.log",
+        "sha256": "cf0c2cc2867610db68ff0a051d55d0e206ddaa505c66c6ee68075be937872047",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "d9d287be295e86ccd2bb467065d897a9404ee20643bb21d1ec4b473113ba412b",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/research/test_rla_generator.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "4dc30b606b03d2d2a0448d648e32229c6296f43bcdeef42a9585f2b882acead2",
+        "bytes": 4057
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "df773af3437fb27973c0935b4cd550d4aebe92865e2ebcda0dd25f86278ac873",
+        "bytes": 2414
+      },
+      "log": {
+        "path": "refactor/run.log",
+        "sha256": "a120868bd3fc09d509fffc59557d83c4a1b7c4ac7ff8bd6cf4e1a6bd1c89bd3b",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "e1a8babc90a49494dba54eacae3e3386e8cc28c4be896cdcd2daee7038f2ee30",
+        "bytes": 158
+      }
+    }
+  ]
+}

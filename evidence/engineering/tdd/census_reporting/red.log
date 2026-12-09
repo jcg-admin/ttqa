@@ -1,0 +1,111 @@
+test_archival_copy_is_not_a_second_active_implementation (test_census_reporting.ReportingTests.test_archival_copy_is_not_a_second_active_implementation)
+Vincula una copia idéntica a su ruta directa sin retirar la fuente. ... FAIL
+test_dependency_classifications (test_census_reporting.ReportingTests.test_dependency_classifications)
+Distingue biblioteca estándar, módulos locales y dependencias externas. ... FAIL
+test_disposition_verifies_parent_identity (test_census_reporting.ReportingTests.test_disposition_verifies_parent_identity)
+Comprueba estados conservados, sustituidos y pérdidas de archivos. ... FAIL
+test_evidence_must_exist_and_be_identified (test_census_reporting.ReportingTests.test_evidence_must_exist_and_be_identified)
+No inventa referencias a resultados ausentes del expediente. ... FAIL
+test_no_promotion_from_static_inventory (test_census_reporting.ReportingTests.test_no_promotion_from_static_inventory)
+Solo propone promoción, nunca declara código ya reutilizable. ... FAIL
+test_write_json_refuses_overwrite (test_census_reporting.ReportingTests.test_write_json_refuses_overwrite)
+Una ejecución nueva no modifica evidencia preexistente. ... ERROR
+
+======================================================================
+ERROR: test_write_json_refuses_overwrite (test_census_reporting.ReportingTests.test_write_json_refuses_overwrite)
+Una ejecución nueva no modifica evidencia preexistente.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_census_reporting.py", line 92, in test_write_json_refuses_overwrite
+    self.assertEqual(json.loads(path.read_text()),
+                                ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpg3brbnr7/result.json'
+
+======================================================================
+FAIL: test_archival_copy_is_not_a_second_active_implementation (test_census_reporting.ReportingTests.test_archival_copy_is_not_a_second_active_implementation)
+Vincula una copia idéntica a su ruta directa sin retirar la fuente.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_census_reporting.py", line 22, in test_archival_copy_is_not_a_second_active_implementation
+    self.assertEqual(row['action'], 'retain_archive_member')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pending' != 'retain_archive_member'
+- pending
++ retain_archive_member
+
+
+======================================================================
+FAIL: test_dependency_classifications (test_census_reporting.ReportingTests.test_dependency_classifications)
+Distingue biblioteca estándar, módulos locales y dependencias externas.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_census_reporting.py", line 63, in test_dependency_classifications
+    self.assertEqual(kinds, {'hashlib': 'standard_library',
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             'b': 'internal_candidate',
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             'fitz': 'external_or_unresolved'})
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {} != {'hashlib': 'standard_library', 'b': 'inte[45 chars]ved'}
+- {}
++ {'b': 'internal_candidate',
++  'fitz': 'external_or_unresolved',
++  'hashlib': 'standard_library'}
+
+======================================================================
+FAIL: test_disposition_verifies_parent_identity (test_census_reporting.ReportingTests.test_disposition_verifies_parent_identity)
+Comprueba estados conservados, sustituidos y pérdidas de archivos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_census_reporting.py", line 81, in test_disposition_verifies_parent_identity
+    self.assertEqual([r['action'] for r in rows],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ['retained', 'superseded_preserved'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['retained', 'superseded_preserved']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'retained'
+
+- []
++ ['retained', 'superseded_preserved']
+
+======================================================================
+FAIL: test_evidence_must_exist_and_be_identified (test_census_reporting.ReportingTests.test_evidence_must_exist_and_be_identified)
+No inventa referencias a resultados ausentes del expediente.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_census_reporting.py", line 34, in test_evidence_must_exist_and_be_identified
+    self.assertTrue(any(x['path'] == evidence.path and
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        x['sha256'] == digest(evidence.data) for x in refs))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_no_promotion_from_static_inventory (test_census_reporting.ReportingTests.test_no_promotion_from_static_inventory)
+Solo propone promoción, nunca declara código ya reutilizable.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ttqa_wp02_checkpoint/tests/inspection/test_census_reporting.py", line 45, in test_no_promotion_from_static_inventory
+    self.assertEqual(row['classification'], 'reusable_candidate')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pending' != 'reusable_candidate'
+- pending
++ reusable_candidate
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+FAILED (failures=5, errors=1)

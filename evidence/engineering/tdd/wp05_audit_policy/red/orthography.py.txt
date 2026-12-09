@@ -1,0 +1,88 @@
+"""Auditoría ortográfica sin modificación del texto."""
+
+import re
+import unicodedata
+
+from src.linguistics.tokenization import tokenize
+
+
+def audit_text(text, terms, checker):
+    """Aplica exclusiones literales completas y consulta palabras NFC."""
+    terms = sorted(set(terms), key=lambda term: (-len(term), term))
+    spans = []
+    if terms:
+        pattern = re.compile(r'(?<!\w)(?:' + '|'.join(map(re.escape, terms))
+                             + r')(?!\w)')
+        for match in pattern.finditer(text):
+            if any(unicodedata.category(text[i]).startswith('M')
+                   for i in (match.start() - 1, match.end())
+                   if 0 <= i < len(text)):
+                continue
+            spans.append(match)
+    exclusions = [{'text': m.group(), 'start': m.start(), 'end': m.end(),
+                   'status': 'experimental_policy_exclusion'} for m in spans]
+    records = []
+    for token in tokenize(text):
+        excluded = any(m.start() <= token.start and token.end <= m.end()
+                       for m in spans)
+        status = ('policy_excluded' if excluded else
+                  'recognized' if checker.spell(token.normalized) else
+                  'review')
+        records.append({'word': token.word, 'start': token.start,
+                        'end': token.end, 'status': status})
+    return {'tokens': records, 'exclusions': exclusions}
+
+
+def target_fields(value, path=''):
+    """Recupera campos de destino con localizadores JSON históricos."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            child = f'{path}/{key}'
+            if key in ('target', 'target_text') and isinstance(item, str):
+                yield child, item
+            else:
+                yield from target_fields(item, child)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from target_fields(item, f'{path}/{index}')
+
+
+def audit_files(root, policy, checker):
+    """Audita un conjunto explícito de archivos con identidad comprobada."""
+    from collections import Counter
+
+    from src.persistence.integrity import digest
+    from src.persistence.json_io import decode_json
+    from src.persistence.manifest import valid_member
+
+    results = []
+    seen = set()
+    for item in policy['files']:
+        name = item['path']
+        if not valid_member(name) or name in seen:
+            raise ValueError(f'Invalid audit member: {name}')
+        seen.add(name)
+        path = root / name
+        if not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f'Audit member outside root: {name}')
+        raw = path.read_bytes()
+        if digest(raw) != item['sha256']:
+            raise ValueError(f'Audit member hash mismatch: {name}')
+        fields = []
+        for locator, text in target_fields(decode_json(raw)):
+            record = audit_text(text, policy['terms'], checker)
+            fields.append({'locator': locator,
+                           'target_sha256': digest(text.encode('utf-8')),
+                           **record})
+        counts = Counter(token['status'] for field in fields
+                         for token in field['tokens'])
+        results.append({'file': name, 'sha256': digest(raw),
+                        'fields': fields, 'counts': dict(counts)})
+    review = Counter(token['word'] for item in results
+                     for field in item['fields'] for token in field['tokens']
+                     if token['status'] == 'review')
+    suggestions = [{'word': word, 'occurrences': count,
+                    'suggestions': checker.suggest(word)[:5]}
+                   for word, count in review.most_common()]
+    return {'policy': policy['policy'], 'files': results,
+            'review_queue': suggestions}

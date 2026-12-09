@@ -1,0 +1,101 @@
+{
+  "requirement_id": "wp05_evaluation_cli",
+  "red_reason": "Missing CLI output and error contracts",
+  "environment": "Python 3.13.5",
+  "review": "Recovered observed RED/GREEN; final refactor and integrated regression executed.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/evaluation_exchange.py",
+        "bytes": 207,
+        "sha256": "4b0694623a16ea5df35f69e3272da654acb7fb94185719af5c774833897b2f0c"
+      },
+      "test": {
+        "path": "red/test_evaluation_consumer.py",
+        "bytes": 2614,
+        "sha256": "c32ac07f233d11704087aa8e7833a44ca6febb9bfdfc00c65cda9aeef0f2e6b0"
+      },
+      "inputs": [
+        {
+          "path": "red/evaluation_exchange.py",
+          "bytes": 207,
+          "sha256": "4b0694623a16ea5df35f69e3272da654acb7fb94185719af5c774833897b2f0c"
+        },
+        {
+          "path": "red/test_evaluation_consumer.py",
+          "bytes": 2614,
+          "sha256": "c32ac07f233d11704087aa8e7833a44ca6febb9bfdfc00c65cda9aeef0f2e6b0"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 2728,
+        "sha256": "edb9a7b84135f9d5b8f8ad2e350e2b4b738672cd1c10a568fd14fe48aa9bacd3"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/evaluation_exchange.py",
+        "bytes": 2048,
+        "sha256": "715e029e48994baf26f6fae6627062d5cf4f6c5c180281b1e7ff22942642dac6"
+      },
+      "test": {
+        "path": "green/test_evaluation_consumer.py",
+        "bytes": 2614,
+        "sha256": "c32ac07f233d11704087aa8e7833a44ca6febb9bfdfc00c65cda9aeef0f2e6b0"
+      },
+      "inputs": [
+        {
+          "path": "green/evaluation_exchange.py",
+          "bytes": 2048,
+          "sha256": "715e029e48994baf26f6fae6627062d5cf4f6c5c180281b1e7ff22942642dac6"
+        },
+        {
+          "path": "green/test_evaluation_consumer.py",
+          "bytes": 2614,
+          "sha256": "c32ac07f233d11704087aa8e7833a44ca6febb9bfdfc00c65cda9aeef0f2e6b0"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 98,
+        "sha256": "9c06b15c7b9e8db2783710cb3d7e3bb0292b87425929e040e4c555d702c93f83"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/evaluation_exchange.py.txt",
+        "bytes": 2048,
+        "sha256": "715e029e48994baf26f6fae6627062d5cf4f6c5c180281b1e7ff22942642dac6"
+      },
+      "test": {
+        "path": "refactor/test_evaluation_consumer.py.txt",
+        "bytes": 2672,
+        "sha256": "de75f051dede08f277f35095b27552acf494fd748d6455c8990eb157d6ce97e5"
+      },
+      "inputs": [
+        {
+          "path": "refactor/evaluation_exchange.py.txt",
+          "bytes": 2048,
+          "sha256": "715e029e48994baf26f6fae6627062d5cf4f6c5c180281b1e7ff22942642dac6"
+        },
+        {
+          "path": "refactor/test_evaluation_consumer.py.txt",
+          "bytes": 2672,
+          "sha256": "de75f051dede08f277f35095b27552acf494fd748d6455c8990eb157d6ce97e5"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor.log",
+        "bytes": 692,
+        "sha256": "72fcfea7adc0046d0d11f0aef507a417979de9b9d42ca92dc48c76dbb061acfd"
+      }
+    }
+  ]
+}

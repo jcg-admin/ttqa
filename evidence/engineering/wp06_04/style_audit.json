@@ -1,0 +1,6 @@
+{
+  "src/normalization/unicode.py": [],
+  "tools/research/qualify_icu.py": [],
+  "tests/normalization/test_utf16.py": [],
+  "tools/maintenance/finalize_wp06_04.py": []
+}

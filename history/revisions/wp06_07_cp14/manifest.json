@@ -1,0 +1,51 @@
+{
+  "revision": "wp06_07_cp14",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": ".agents/README.md",
+      "bytes": 684,
+      "sha256": "ec563ef34e39047d49c3d4512294d50111ac02cad4689b11c10178cce5561b1c"
+    },
+    {
+      "path": ".agents/context/common.md",
+      "bytes": 933,
+      "sha256": "93d8fa565c1f3803121bbe3ccd1aec3fa48fba97c374eb2a13f9de20c23dacf8"
+    },
+    {
+      "path": "docs/instruction_130_crosswalk.md",
+      "bytes": 2250,
+      "sha256": "47e9a5149f0916ca5a5577be3ca10ebd32149949aa9d430969c27f4b44fae6db"
+    },
+    {
+      "path": "docs/project_management/models/continuous_execution.md",
+      "bytes": 1182,
+      "sha256": "da046731709d33644ab6b445fca99b4ad08049ae61d1cb23de65c7269804a978"
+    },
+    {
+      "path": "docs/project_management/plans/wp06_closure_controls.csv",
+      "bytes": 5498,
+      "sha256": "82ad8aba2fb7fca6a45ccee97725a0b59ff4220cb9f1b94fc74d7a2633cc8349"
+    },
+    {
+      "path": "tests/research/test_pocketsphinx_model.py",
+      "bytes": 2339,
+      "sha256": "b0d109c349bbf3f0edefdfca7492f12a0000ae554663f0a14e9c06b055e48ae3"
+    },
+    {
+      "path": "tools/research/pocketsphinx_model.py",
+      "bytes": 1570,
+      "sha256": "402761cbbf429a5afdc68f24b7b07aa982e5cab162ee6b040a3b76886a914708"
+    },
+    {
+      "path": "checkpoint.json",
+      "bytes": 16047,
+      "sha256": "b9fbb7848d11784e4387780cfd778294db9c2a4c6a1f237c8f810f1729c49bc1"
+    },
+    {
+      "path": "cp14_manifest.json",
+      "bytes": 602768,
+      "sha256": "ffa69d4d2e65a58cc9d4746adee79906dcc2086f89ba7fc22e705629b51a43eb"
+    }
+  ]
+}

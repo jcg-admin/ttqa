@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "derived": true,
+  "entries": [
+    {
+      "id": "LA-0001",
+      "record_type": "lesson_application",
+      "title": "Recuperación reportada de checkpoint-0006",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "persistence",
+        "recovery"
+      ],
+      "relations": [
+        {
+          "type": "applies",
+          "target": "LL-0001",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "LA-0001.md",
+      "sha256": "2a8070c08d9924a46cc28fda5f28b705020c123681687d1479bbc864e88cb7cd"
+    },
+    {
+      "id": "LA-0002",
+      "record_type": "lesson_application",
+      "title": "Publicación y recuperación de checkpoint-0007",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "persistence",
+        "recovery"
+      ],
+      "relations": [
+        {
+          "type": "applies",
+          "target": "LL-0001",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "LA-0002.md",
+      "sha256": "ca49eee6799d36bba3a8339284a9897d063949966bdd0ec96e001c56e3937525"
+    },
+    {
+      "id": "LA-0003",
+      "record_type": "lesson_application",
+      "title": "Recuperación reportada de resultado de pytest",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "persistence",
+        "recovery"
+      ],
+      "relations": [
+        {
+          "type": "applies",
+          "target": "LL-0002",
+          "version": "0.1.0"
+        }
+      ],
+      "path": "LA-0003.md",
+      "sha256": "6ebc46cce03002fed837e6a83ca13fb782bcfe22daf8b98ef84b7ef807b615bd"
+    }
+  ]
+}

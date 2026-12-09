@@ -1,0 +1,6 @@
+{
+  "task_id": "archive-reorganization",
+  "next": "Verificar publicación 0.3.3 y retomar 0.4.0.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

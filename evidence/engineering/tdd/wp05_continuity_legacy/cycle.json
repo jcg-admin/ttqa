@@ -1,0 +1,151 @@
+{
+  "requirement_id": "wp05_continuity_legacy",
+  "red_reason": "Missing historical PT16 identity reconciliation",
+  "environment": "Python 3.13.5",
+  "review": "Observed RED and GREEN; final integrated regression from preserved inputs.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/legacy.py.txt",
+        "bytes": 225,
+        "sha256": "1aac39efad6d381ba5136f7eeddbd9b22d1d4f0d524d99e2e55a389f28b8c89d"
+      },
+      "test": {
+        "path": "red/test_legacy_pt16.py.txt",
+        "bytes": 3954,
+        "sha256": "04b63835e310cd2f7b9d8ed0c7631dab99fc9d2a40d56e4c5773f5e895b96cfd"
+      },
+      "inputs": [
+        {
+          "path": "red/legacy.py.txt",
+          "bytes": 225,
+          "sha256": "1aac39efad6d381ba5136f7eeddbd9b22d1d4f0d524d99e2e55a389f28b8c89d"
+        },
+        {
+          "path": "red/test_legacy_pt16.py.txt",
+          "bytes": 3954,
+          "sha256": "04b63835e310cd2f7b9d8ed0c7631dab99fc9d2a40d56e4c5773f5e895b96cfd"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 6755,
+        "sha256": "cfc076155627cc7958df8c4172fd128768093c95c49d7b555b7ce644c9d5dd12"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/legacy.py.txt",
+        "bytes": 3600,
+        "sha256": "5eaa36d47ac01691bb47a043ac931ee248c1893c27f81d86b1cce010e71abcca"
+      },
+      "test": {
+        "path": "green/test_legacy_pt16.py.txt",
+        "bytes": 3954,
+        "sha256": "04b63835e310cd2f7b9d8ed0c7631dab99fc9d2a40d56e4c5773f5e895b96cfd"
+      },
+      "inputs": [
+        {
+          "path": "green/legacy.py.txt",
+          "bytes": 3600,
+          "sha256": "5eaa36d47ac01691bb47a043ac931ee248c1893c27f81d86b1cce010e71abcca"
+        },
+        {
+          "path": "green/test_legacy_pt16.py.txt",
+          "bytes": 3954,
+          "sha256": "04b63835e310cd2f7b9d8ed0c7631dab99fc9d2a40d56e4c5773f5e895b96cfd"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 99,
+        "sha256": "056c30d6377d87bd68ddeca505acebe953d6c11f50de5398c92eab2bc13e82b0"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor_final/legacy.py.txt",
+        "bytes": 3600,
+        "sha256": "9a47a71ac51294a99c28dd8f6a9b3984bfca3b910a8039e09ce3fe77ecea03b6"
+      },
+      "test": {
+        "path": "refactor_final/test_legacy_pt16.py.txt",
+        "bytes": 3907,
+        "sha256": "76833a723fc5f51d304b1fa87a4e7d17fa1498c41d905319727195299290079a"
+      },
+      "inputs": [
+        {
+          "path": "refactor_final/recover_checkpoint.py.txt",
+          "bytes": 1331,
+          "sha256": "0eab098251e800b5397bcc6542eb4fcccda10fc25bde67a93a5a2f12fdc76cfa"
+        },
+        {
+          "path": "refactor_final/__init__.py.txt",
+          "bytes": 45,
+          "sha256": "2c83c1b8f86f1815a95234a3f642902f453b2c0b0e12d9d9a69639e753138b6b"
+        },
+        {
+          "path": "refactor_final/checkpoint.py.txt",
+          "bytes": 6685,
+          "sha256": "31c795b18e6001bb64b323c8a23a97298556d3d4e6365dd3600c5cf9fc758e2f"
+        },
+        {
+          "path": "refactor_final/legacy.py.txt",
+          "bytes": 3600,
+          "sha256": "9a47a71ac51294a99c28dd8f6a9b3984bfca3b910a8039e09ce3fe77ecea03b6"
+        },
+        {
+          "path": "refactor_final/test_checkpoint_contracts.py.txt",
+          "bytes": 5255,
+          "sha256": "3e9cc5a77f8d4f22c97b5a2b802f55e762f9900f4b321266c289f3ef0479ce36"
+        },
+        {
+          "path": "refactor_final/test_checkpoint_hardening.py.txt",
+          "bytes": 1922,
+          "sha256": "c71320cb0bc8a65d378894f737bbe1a8159e4128be212759ae5db90f8e27fc81"
+        },
+        {
+          "path": "refactor_final/test_checkpoint_lineage.py.txt",
+          "bytes": 2415,
+          "sha256": "4ad9549db60dbc2390ca9c4163729cef043c330e0747d28b565b5f9ef425161e"
+        },
+        {
+          "path": "refactor_final/test_checkpoint_persistence.py.txt",
+          "bytes": 6105,
+          "sha256": "a3aac07f1fef088631b10cb5d03c6c76f76a609eac5e20ae4a84e700a1ca9896"
+        },
+        {
+          "path": "refactor_final/test_checkpoint_process.py.txt",
+          "bytes": 1881,
+          "sha256": "eab1b48b4cec1d6c319c3e453bc01950ff8e5b013874e8428feb95b032c03725"
+        },
+        {
+          "path": "refactor_final/test_legacy_pt16.py.txt",
+          "bytes": 3907,
+          "sha256": "76833a723fc5f51d304b1fa87a4e7d17fa1498c41d905319727195299290079a"
+        },
+        {
+          "path": "refactor_final/finalize_wp05_07.py.txt",
+          "bytes": 16879,
+          "sha256": "5117027014d2cd02acdde9e321063aba7877093d6ae6f97f43b264352fe8b3c3"
+        },
+        {
+          "path": "refactor_final/replay_wp05_07.py.txt",
+          "bytes": 2902,
+          "sha256": "f55b90489e3f6408d54adbe631efaed955198e0c130bee06c2bdc45af48a2487"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor_final.log",
+        "bytes": 772,
+        "sha256": "dc66dd920e889c8900d606303b25a501e312ae6eb5cc80c8978a877b200213df"
+      }
+    }
+  ]
+}

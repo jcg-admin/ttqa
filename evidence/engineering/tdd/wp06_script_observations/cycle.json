@@ -1,0 +1,108 @@
+{
+  "requirement_id": "WP06-07-A09/A17/A18/A20/A21/A23",
+  "red_reason": "Policy with unicode_script_checks=true was ignored; mixed script tokens without a policy term have no visual alerts and missing ICU was accepted.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Use installed, verified ICU common library. Primary Script, not Script_Extensions; ignore Common and Inherited; classify as observation, not error.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_script_observations.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "e5281ed2d0efc9594ce5f3555d90f23f5b81a9db14c843157da98ef851b9c689",
+        "bytes": 8128
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "3dc31d3bcdf0cdb92a4c6dc503545754f11a5bcf92835549e7a25f01cd25a516",
+        "bytes": 2535
+      },
+      "log": {
+        "path": "red/log.txt",
+        "sha256": "15e3434c6c99f782e3f393130107919a35d303645a3d529dd0e95c164813f08d",
+        "bytes": 2842
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "b90dd1ec118fb1ebaac7a6b4c7103a0d0fdd00230c8c80789883e45f9cfdf67c",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "red/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_script_observations.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "dce683e14ff1beb08de7ef09c106752cb5a038d2f326d344b33ca1e48039fd4f",
+        "bytes": 9308
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "3dc31d3bcdf0cdb92a4c6dc503545754f11a5bcf92835549e7a25f01cd25a516",
+        "bytes": 2535
+      },
+      "log": {
+        "path": "green/log.txt",
+        "sha256": "449f48faab28952069f2e297454c2a3b0f42069bcbc27c7b2b56439fc80297ed",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "7f90e866d1033c396287df42560e7a97ba0e93c6840873c7f3e77e33ca8ce5ca",
+        "bytes": 319
+      },
+      "adapter": {
+        "path": "green/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      },
+      "script": {
+        "path": "green/script.py.txt",
+        "sha256": "79fcad242d7259a77f88bf1a8eae67c4a06774e228bbcfa7658a9d3e812c4a98",
+        "bytes": 1284
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_script_observations.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "dce683e14ff1beb08de7ef09c106752cb5a038d2f326d344b33ca1e48039fd4f",
+        "bytes": 9308
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "3dc31d3bcdf0cdb92a4c6dc503545754f11a5bcf92835549e7a25f01cd25a516",
+        "bytes": 2535
+      },
+      "log": {
+        "path": "refactor/log.txt",
+        "sha256": "05969f68db42c0d80b5f203b4c913fe621ff8643af5b714630e061a4653df4b3",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "9670ec2783d8a35158fc748396d0b57c80591c8d3289998677a9d43a6cb55537",
+        "bytes": 319
+      },
+      "adapter": {
+        "path": "refactor/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      },
+      "script": {
+        "path": "refactor/script.py.txt",
+        "sha256": "3c596e03a2608959048da09965ce0b463ba2f6c8233cdafe95b8ce457c7198c9",
+        "bytes": 1376
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_conflicting_application_relations ____________________
+
+project = PosixPath('/tmp/pytest-of-root/pytest-4/test_conflicting_application_r0')
+
+    def test_conflicting_application_relations(project):
+        """Una aplicación no puede declarar dos lecciones como destino applies."""
+        base = project / 'docs/project_management/registers/lessons_learned'
+        source = json.loads((base / 'LL-0001.md').read_text().split('---\n', 2)[1])
+        source['id'] = 'LL-0042'
+        write_record(base / 'LL-0042.md', source)
+        mutate(project, 'lesson_applications', 'LA-0002.md',
+               lambda m: m['relations'].append({'type': 'applies',
+                                                'target': 'LL-0042',
+                                                'version': '0.1.0'}))
+>       with pytest.raises(ValueError, match='Invalid lesson application'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/inspection/test_management_records.py:146: Failed
+=========================== short test summary info ============================
+FAILED tests/inspection/test_management_records.py::test_conflicting_application_relations - Failed: DID NOT RAISE <class 'ValueError'>
+1 failed, 17 deselected in 1.13s

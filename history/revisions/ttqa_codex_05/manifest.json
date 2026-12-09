@@ -1,0 +1,21 @@
+{
+  "revision": "ttqa_codex_05",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": ".agents/context/common.md",
+      "bytes": 989,
+      "sha256": "580e9f99c6fb46f8871508d11fdc66cc19fc170bb4c3cded73f913fbbbc78521"
+    },
+    {
+      "path": "codex_05_manifest.json",
+      "bytes": 620901,
+      "sha256": "eabb50d95a17304c6327e6fda0e416362bb9aef94c9dd66e446b691f71d25d66"
+    },
+    {
+      "path": "docs/project_management/models/continuous_execution.md",
+      "bytes": 1229,
+      "sha256": "8a40e5bcc6de9f745e015906b982280e8ef4911c84ac5588e61fc0b5773a2d2c"
+    }
+  ]
+}

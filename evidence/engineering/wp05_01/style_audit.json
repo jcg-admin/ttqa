@@ -1,0 +1,9 @@
+{
+  "src/__init__.py": [],
+  "src/persistence/__init__.py": [],
+  "src/persistence/integrity.py": [],
+  "src/persistence/json_io.py": [],
+  "src/persistence/manifest.py": [],
+  "tests/persistence/test_characterization.py": [],
+  "tests/persistence/test_persistence.py": []
+}

@@ -1,0 +1,6 @@
+{
+  "task_id": "batch-001-production",
+  "next": "Recibir evaluación separada de revisión vigente.",
+  "status": "recovered_not_newly_accepted",
+  "checkpoint": "checkpoint.json"
+}

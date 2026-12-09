@@ -1,0 +1,65 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_multiword_reference_with_real_icu ____________________
+
+    def test_multiword_reference_with_real_icu():
+        """Localiza la expresión completa sin alterar el contrato ortográfico."""
+        text = '😀 Business Anаlyst; Business Analyst; Business, Anаlyst'
+        terms = ['Business Analyst']
+        checker = Mock()
+        checker.spell.return_value = True
+        with SpoofChecker(read_json(NATIVE)['libraries']) as compare:
+            assert compare('Business Anаlyst', terms[0]) == 2
+            actual = audit_text(text, terms, checker, confusable=compare)
+>       assert actual.pop('unicode_alerts') == [{
+            'word': 'Business Anаlyst', 'start': 2, 'end': 18,
+            'reference': 'Business Analyst', 'flags': 2}]
+E       AssertionError: assert [] == [{'end': 18, ...art': 2, ...}]
+E         
+E         Right contains one more item: {'end': 18, 'flags': 2, 'reference': 'Business Analyst', 'start': 2, ...}
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     {
+E         -         'end': 18,
+E         -         'flags': 2,
+E         -         'reference': 'Business Analyst',
+E         -         'start': 2,
+E         -         'word': 'Business Anаlyst',
+E         -     },
+E         - ]
+
+tests/linguistics/test_confusable_phrases.py:23: AssertionError
+___________________ test_phrase_references_are_project_local ___________________
+
+    def test_phrase_references_are_project_local():
+        """Una política sin la expresión no genera su alerta visual."""
+        text = 'Business Anаlyst'
+        with SpoofChecker(read_json(NATIVE)['libraries']) as compare:
+            result = audit_text(text, ['Business Analyst'], Mock(),
+                                confusable=compare)
+>           assert len(result['unicode_alerts']) == 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/linguistics/test_confusable_phrases.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_confusable_phrases.py::test_multiword_reference_with_real_icu - AssertionError: assert [] == [{'end': 18, ...art': 2, ...}]
+  
+  Right contains one more item: {'end': 18, 'flags': 2, 'reference': 'Business Analyst', 'start': 2, ...}
+  
+  Full diff:
+  + []
+  - [
+  -     {
+  -         'end': 18,
+  -         'flags': 2,
+  -         'reference': 'Business Analyst',
+  -         'start': 2,
+  -         'word': 'Business Anаlyst',
+  -     },
+  - ]
+FAILED tests/linguistics/test_confusable_phrases.py::test_phrase_references_are_project_local - assert 0 == 1
+ +  where 0 = len([])
+2 failed in 0.13s

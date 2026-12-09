@@ -1,0 +1,1 @@
+python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_functional_review.py tests/evaluation/test_linguistic_receipt.py -k "cut_does_not_cross_structural_boundary or contradictory_locator"

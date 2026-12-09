@@ -1,0 +1,46 @@
+.FF.                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ AuditFileTests.test_invalid_policy_term ____________________
+
+self = <test_audit_files.AuditFileTests testMethod=test_invalid_policy_term>
+
+    def test_invalid_policy_term(self):
+        """Rechaza términos vacíos o no textuales antes de consultar."""
+        for terms in ([''], [42], ['   ']):
+            checker = MagicMock()
+>           with self.assertRaisesRegex(ValueError, 'Invalid policy term'):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ValueError not raised
+
+tests/linguistics/test_audit_files.py:51: AssertionError
+_______________________ AuditFileTests.test_json_pointer _______________________
+
+self = <test_audit_files.AuditFileTests testMethod=test_json_pointer>
+
+    def test_json_pointer(self):
+        """Escapa claves JSON que contienen diagonales o virgulillas."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            raw = b'{"a/b~c":{"target":"Mexico"}}'
+            (root / 'candidate.json').write_bytes(raw)
+            policy = {'policy': 'test', 'terms': [], 'files': [
+                {'path': 'candidate.json',
+                 'sha256': hashlib.sha256(raw).hexdigest()}]}
+            result = audit_files(root, policy, MagicMock())
+>           self.assertEqual(result['files'][0]['fields'][0]['locator'],
+                             '/a~1b~0c/target')
+E           AssertionError: '/a/b~c/target' != '/a~1b~0c/target'
+E           - /a/b~c/target
+E           ?   ^
+E           + /a~1b~0c/target
+E           ?   ^^  +
+
+tests/linguistics/test_audit_files.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_audit_files.py::AuditFileTests::test_invalid_policy_term - AssertionError: ValueError not raised
+FAILED tests/linguistics/test_audit_files.py::AuditFileTests::test_json_pointer - AssertionError: '/a/b~c/target' != '/a~1b~0c/target'
+- /a/b~c/target
+?   ^
++ /a~1b~0c/target
+?   ^^  +
+2 failed, 2 passed in 0.09s

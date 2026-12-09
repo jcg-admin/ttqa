@@ -1,0 +1,18 @@
+"""Contratos de verificación de manifiestos acumulativos."""
+
+from pathlib import Path
+
+
+def valid_member(name: str) -> bool:
+    """Comprueba la forma de una ruta relativa."""
+    return True
+
+
+def manifest_records(root: Path) -> list[dict]:
+    """Inventaría los archivos del árbol."""
+    return []
+
+
+def verify_manifest(source: Path | bytes) -> dict:
+    """Verifica un árbol o ZIP contra su manifiesto."""
+    return {'verified': 0, 'members': 0, 'status': 'pass'}

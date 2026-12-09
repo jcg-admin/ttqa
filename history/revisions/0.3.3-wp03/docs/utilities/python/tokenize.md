@@ -1,0 +1,66 @@
+# tokenize
+
+**ID:** `python/tokenize`  
+**Revisión TTQA:** 0.3.3-wp02  
+**Estado:** `qualified_limited`
+
+## Identificación
+
+Versión observada: 3.13.5. Alcance: WP02, censo del código.
+
+## Propósito y aplicación
+
+Identificación de la codificación declarada.
+
+## Ubicación y procedencia
+
+`Python standard library`. Identidad del entorno en `evidence/engineering/code_inventory/environment.json`.
+
+## Dependencias
+
+Intérprete Python y sistema local; Clang requiere los encabezados de la
+plataforma para analizar fuentes que los incluyen.
+
+## Interfaces, configuración y uso
+
+`detect_encoding`.
+
+## Integración
+
+`tools/inspection/code_inventory.py`, `census_reporting.py`,
+`inventory_runner.py` o `publication.py`, según la responsabilidad.
+
+## Ejemplo de reproducción
+
+Desde la raíz, `python -m unittest discover -s tests/inspection -v`.
+Para el censo real, `python -m tools.inspection.inventory_runner PARENT.zip OUTPUT`.
+
+## Contratos
+
+Conservar identidad de entrada, resultados localizados y diagnósticos.
+La cualificación se limita al comportamiento utilizado en WP02.
+
+## Pruebas funcionales
+
+Consultar `evidence/engineering/code_inventory/python_analysis.json` y `evidence/engineering/tdd/refactor_regression.log`.
+`functional_transitive` indica uso integrado, no una batería individual.
+
+## Restricciones y limitaciones
+
+Solo se utiliza para decodificar fuentes antes del AST.
+
+## Licenciamiento
+
+Se registra la procedencia de la herramienta local; no se redistribuye su
+binario. La revisión legal de futuras distribuciones queda pendiente.
+
+## Evidencia y recuperación
+
+- `evidence/engineering/code_inventory/python_analysis.json`
+- `evidence/engineering/code_inventory/environment.json`
+- `evidence/engineering/tdd/manifest.json`
+
+## Disposición
+
+Reutilizar únicamente las capacidades verificadas; revisar nuevos requisitos
+antes de promoverlas a una implementación general.

@@ -1,0 +1,33 @@
+"""Recuperación léxica de candidatos terminológicos."""
+
+import csv
+
+from rapidfuzz import fuzz, process
+
+
+def index_rows(rows, key):
+    """Indexa registros con identidades únicas."""
+    result = {}
+    for row in rows:
+        identity = row[key]
+        if not isinstance(identity, str) or not identity.strip():
+            raise ValueError(f'Invalid identity: {identity}')
+        if identity in result:
+            raise ValueError(f'Duplicate {key}: {identity}')
+        result[identity] = row
+    return result
+
+
+def read_rows(path, key):
+    """Recupera registros CSV sin alterar sus decisiones."""
+    with path.open(encoding='utf-8', newline='') as stream:
+        return index_rows(csv.DictReader(stream), key)
+
+
+def rank_terms(query, terms, limit=3):
+    """Recupera candidatos léxicos sin decidir su significado."""
+    if type(limit) is not int or limit < 1:
+        raise ValueError('Invalid retrieval limit')
+    choices = {key: row['source_designation']
+               for key, row in terms.items()}
+    return process.extract(query, choices, scorer=fuzz.WRatio, limit=limit)

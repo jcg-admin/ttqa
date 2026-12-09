@@ -1,0 +1,10 @@
+"""Punto de entrada de recuperación contextual pendiente de implementación."""
+
+
+def main():
+    """Declara que todavía no existe el comportamiento requerido."""
+    raise SystemExit('Context recovery not implemented')
+
+
+if __name__ == '__main__':
+    main()

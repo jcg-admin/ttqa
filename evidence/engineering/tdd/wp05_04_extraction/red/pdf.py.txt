@@ -1,0 +1,24 @@
+"""Contratos de extracción física PDF mediante PyMuPDF."""
+
+from pathlib import Path
+
+from src.normalization.unicode import NormalizedText
+
+
+def extract_inventory(
+    path: Path, expected_sha256: str | None = None,
+) -> dict:
+    """Recupera inventario y representaciones sin modificar el original."""
+    raise NotImplementedError('PDF inventory not implemented')
+
+
+def block_representation(
+    block: dict, form: str = 'NFC',
+) -> NormalizedText:
+    """Recupera texto derivado con intervalos de origen del bloque."""
+    raise NotImplementedError('Block representation not implemented')
+
+
+def block_locator(inventory: dict, block_id: str) -> dict:
+    """Relaciona un bloque local con la identidad documental."""
+    raise NotImplementedError('Block locator not implemented')

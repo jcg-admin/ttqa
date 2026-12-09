@@ -1,0 +1,2047 @@
+[
+  {
+    "path": "src/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/context/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/context/recovery.py",
+    "findings": []
+  },
+  {
+    "path": "src/continuity/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/continuity/checkpoint.py",
+    "findings": []
+  },
+  {
+    "path": "src/continuity/legacy.py",
+    "findings": []
+  },
+  {
+    "path": "src/documents/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/documents/identity.py",
+    "findings": []
+  },
+  {
+    "path": "src/evaluation/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/evaluation/exchange.py",
+    "findings": []
+  },
+  {
+    "path": "src/evaluation/intake.py",
+    "findings": []
+  },
+  {
+    "path": "src/extraction/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/extraction/pdf.py",
+    "findings": []
+  },
+  {
+    "path": "src/linguistics/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/linguistics/hunspell.py",
+    "findings": []
+  },
+  {
+    "path": "src/linguistics/orthography.py",
+    "findings": []
+  },
+  {
+    "path": "src/linguistics/tokenization.py",
+    "findings": []
+  },
+  {
+    "path": "src/normalization/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/normalization/unicode.py",
+    "findings": []
+  },
+  {
+    "path": "src/persistence/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/persistence/integrity.py",
+    "findings": []
+  },
+  {
+    "path": "src/persistence/json_io.py",
+    "findings": []
+  },
+  {
+    "path": "src/persistence/manifest.py",
+    "findings": []
+  },
+  {
+    "path": "src/terminology/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/terminology/retrieval.py",
+    "findings": []
+  },
+  {
+    "path": "src/validation/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "src/validation/structures.py",
+    "findings": []
+  },
+  {
+    "path": "scripts/__init__.py",
+    "findings": []
+  },
+  {
+    "path": "scripts/evaluation_exchange.py",
+    "findings": []
+  },
+  {
+    "path": "scripts/inventory_pdf.py",
+    "findings": []
+  },
+  {
+    "path": "scripts/recover_checkpoint.py",
+    "findings": []
+  },
+  {
+    "path": "scripts/recover_context.py",
+    "findings": []
+  },
+  {
+    "path": "tests/context/test_context_contracts.py",
+    "findings": []
+  },
+  {
+    "path": "tests/context/test_context_recovery.py",
+    "findings": []
+  },
+  {
+    "path": "tests/context/test_pdf_context_isolation.py",
+    "findings": []
+  },
+  {
+    "path": "tests/context/test_structure_context_consumer.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_contracts.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_hardening.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_lineage.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_persistence.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_checkpoint_process.py",
+    "findings": []
+  },
+  {
+    "path": "tests/continuity/test_legacy_pt16.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_evaluation_consumer.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_evaluation_contracts.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_legacy_exchange.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_migrated_evaluation.py",
+    "findings": []
+  },
+  {
+    "path": "tests/evaluation/test_project_isolation.py",
+    "findings": []
+  },
+  {
+    "path": "tests/extraction/test_pdf_consumers.py",
+    "findings": []
+  },
+  {
+    "path": "tests/extraction/test_pdf_engines.py",
+    "findings": []
+  },
+  {
+    "path": "tests/extraction/test_pdf_inventory.py",
+    "findings": []
+  },
+  {
+    "path": "tests/extraction/test_pdf_metadata_profile.py",
+    "findings": []
+  },
+  {
+    "path": "tests/extraction/test_pdf_reconciliation.py",
+    "findings": []
+  },
+  {
+    "path": "tests/inspection/test_census_reporting.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 16
+      },
+      {
+        "rule": "line_over_79",
+        "line": 35
+      },
+      {
+        "rule": "line_over_79",
+        "line": 50
+      },
+      {
+        "rule": "line_over_79",
+        "line": 68
+      }
+    ]
+  },
+  {
+    "path": "tests/inspection/test_code_inventory.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 1
+      },
+      {
+        "rule": "line_over_79",
+        "line": 173
+      },
+      {
+        "rule": "line_over_79",
+        "line": 180
+      },
+      {
+        "rule": "line_over_79",
+        "line": 186
+      },
+      {
+        "rule": "line_over_79",
+        "line": 211
+      },
+      {
+        "rule": "line_over_79",
+        "line": 213
+      }
+    ]
+  },
+  {
+    "path": "tests/inspection/test_engineering_policy.py",
+    "findings": []
+  },
+  {
+    "path": "tests/inspection/test_inventory_runner.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 48
+      }
+    ]
+  },
+  {
+    "path": "tests/inspection/test_wp02_publication.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 29
+      }
+    ]
+  },
+  {
+    "path": "tests/linguistics/test_audit_files.py",
+    "findings": []
+  },
+  {
+    "path": "tests/linguistics/test_audit_replay.py",
+    "findings": []
+  },
+  {
+    "path": "tests/linguistics/test_generic_policy.py",
+    "findings": []
+  },
+  {
+    "path": "tests/linguistics/test_linguistic_contracts.py",
+    "findings": []
+  },
+  {
+    "path": "tests/normalization/test_consumers.py",
+    "findings": []
+  },
+  {
+    "path": "tests/normalization/test_normalization_characterization.py",
+    "findings": []
+  },
+  {
+    "path": "tests/normalization/test_unicode.py",
+    "findings": []
+  },
+  {
+    "path": "tests/persistence/test_characterization.py",
+    "findings": []
+  },
+  {
+    "path": "tests/persistence/test_persistence.py",
+    "findings": []
+  },
+  {
+    "path": "tests/qualification/test_catalog_update.py",
+    "findings": []
+  },
+  {
+    "path": "tests/qualification/test_tool_probe.py",
+    "findings": []
+  },
+  {
+    "path": "tests/qualification/test_wp04_census.py",
+    "findings": []
+  },
+  {
+    "path": "tools/build_wp01_checkpoint.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 88
+      },
+      {
+        "rule": "line_over_79",
+        "line": 97
+      }
+    ]
+  },
+  {
+    "path": "tools/complete.py",
+    "findings": [
+      {
+        "rule": "line_over_99",
+        "line": 15
+      },
+      {
+        "rule": "line_over_99",
+        "line": 16
+      },
+      {
+        "rule": "line_over_99",
+        "line": 17
+      },
+      {
+        "rule": "line_over_99",
+        "line": 18
+      },
+      {
+        "rule": "line_over_99",
+        "line": 19
+      },
+      {
+        "rule": "line_over_99",
+        "line": 20
+      },
+      {
+        "rule": "line_over_99",
+        "line": 21
+      },
+      {
+        "rule": "line_over_99",
+        "line": 22
+      },
+      {
+        "rule": "line_over_99",
+        "line": 23
+      },
+      {
+        "rule": "line_over_99",
+        "line": 24
+      },
+      {
+        "rule": "line_over_99",
+        "line": 25
+      },
+      {
+        "rule": "line_over_99",
+        "line": 27
+      },
+      {
+        "rule": "line_over_99",
+        "line": 28
+      },
+      {
+        "rule": "line_over_99",
+        "line": 29
+      },
+      {
+        "rule": "line_over_99",
+        "line": 30
+      },
+      {
+        "rule": "line_over_99",
+        "line": 31
+      },
+      {
+        "rule": "line_over_99",
+        "line": 32
+      },
+      {
+        "rule": "line_over_99",
+        "line": 33
+      },
+      {
+        "rule": "line_over_99",
+        "line": 34
+      },
+      {
+        "rule": "line_over_99",
+        "line": 35
+      },
+      {
+        "rule": "line_over_99",
+        "line": 36
+      },
+      {
+        "rule": "line_over_99",
+        "line": 37
+      },
+      {
+        "rule": "line_over_99",
+        "line": 38
+      },
+      {
+        "rule": "line_over_99",
+        "line": 39
+      },
+      {
+        "rule": "line_over_99",
+        "line": 40
+      },
+      {
+        "rule": "line_over_99",
+        "line": 42
+      },
+      {
+        "rule": "line_over_99",
+        "line": 43
+      },
+      {
+        "rule": "line_over_99",
+        "line": 44
+      },
+      {
+        "rule": "line_over_99",
+        "line": 45
+      },
+      {
+        "rule": "line_over_99",
+        "line": 46
+      },
+      {
+        "rule": "line_over_99",
+        "line": 47
+      },
+      {
+        "rule": "line_over_99",
+        "line": 48
+      },
+      {
+        "rule": "line_over_99",
+        "line": 49
+      },
+      {
+        "rule": "line_over_99",
+        "line": 56
+      },
+      {
+        "rule": "line_over_99",
+        "line": 62
+      },
+      {
+        "rule": "line_over_99",
+        "line": 63
+      },
+      {
+        "rule": "line_over_99",
+        "line": 64
+      },
+      {
+        "rule": "line_over_99",
+        "line": 65
+      },
+      {
+        "rule": "line_over_99",
+        "line": 66
+      },
+      {
+        "rule": "line_over_99",
+        "line": 68
+      },
+      {
+        "rule": "line_over_99",
+        "line": 70
+      },
+      {
+        "rule": "line_over_99",
+        "line": 71
+      },
+      {
+        "rule": "line_over_79",
+        "line": 74
+      },
+      {
+        "rule": "line_over_99",
+        "line": 75
+      },
+      {
+        "rule": "line_over_99",
+        "line": 76
+      },
+      {
+        "rule": "line_over_99",
+        "line": 77
+      },
+      {
+        "rule": "line_over_99",
+        "line": 78
+      },
+      {
+        "rule": "line_over_99",
+        "line": 93
+      },
+      {
+        "rule": "line_over_79",
+        "line": 96
+      },
+      {
+        "rule": "line_over_99",
+        "line": 102
+      },
+      {
+        "rule": "line_over_79",
+        "line": 103
+      },
+      {
+        "rule": "line_over_99",
+        "line": 105
+      },
+      {
+        "rule": "line_over_79",
+        "line": 106
+      },
+      {
+        "rule": "line_over_99",
+        "line": 107
+      },
+      {
+        "rule": "line_over_79",
+        "line": 109
+      },
+      {
+        "rule": "line_over_99",
+        "line": 111
+      },
+      {
+        "rule": "line_over_99",
+        "line": 112
+      },
+      {
+        "rule": "line_over_79",
+        "line": 113
+      },
+      {
+        "rule": "line_over_79",
+        "line": 114
+      },
+      {
+        "rule": "line_over_99",
+        "line": 115
+      },
+      {
+        "rule": "line_over_99",
+        "line": 117
+      },
+      {
+        "rule": "line_over_99",
+        "line": 119
+      },
+      {
+        "rule": "line_over_79",
+        "line": 120
+      },
+      {
+        "rule": "line_over_99",
+        "line": 121
+      },
+      {
+        "rule": "line_over_99",
+        "line": 129
+      },
+      {
+        "rule": "line_over_99",
+        "line": 134
+      },
+      {
+        "rule": "line_over_99",
+        "line": 137
+      },
+      {
+        "rule": "line_over_99",
+        "line": 138
+      },
+      {
+        "rule": "line_over_99",
+        "line": 139
+      },
+      {
+        "rule": "line_over_99",
+        "line": 140
+      },
+      {
+        "rule": "line_over_99",
+        "line": 141
+      },
+      {
+        "rule": "line_over_99",
+        "line": 144
+      },
+      {
+        "rule": "line_over_79",
+        "line": 145
+      },
+      {
+        "rule": "line_over_99",
+        "line": 151
+      }
+    ]
+  },
+  {
+    "path": "tools/consolidate_archives.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 157
+      },
+      {
+        "rule": "line_over_99",
+        "line": 174
+      },
+      {
+        "rule": "line_over_79",
+        "line": 294
+      },
+      {
+        "rule": "line_over_79",
+        "line": 302
+      },
+      {
+        "rule": "line_over_79",
+        "line": 304
+      },
+      {
+        "rule": "line_over_79",
+        "line": 320
+      },
+      {
+        "rule": "line_over_79",
+        "line": 323
+      }
+    ]
+  },
+  {
+    "path": "tools/export_exchange.py",
+    "findings": []
+  },
+  {
+    "path": "tools/finalize.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 20
+      },
+      {
+        "rule": "line_over_99",
+        "line": 24
+      },
+      {
+        "rule": "line_over_79",
+        "line": 38
+      },
+      {
+        "rule": "line_over_99",
+        "line": 39
+      }
+    ]
+  },
+  {
+    "path": "tools/hunspell_native.py",
+    "findings": []
+  },
+  {
+    "path": "tools/inspection/census_reporting.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 1
+      },
+      {
+        "rule": "line_over_79",
+        "line": 24
+      },
+      {
+        "rule": "line_over_79",
+        "line": 27
+      },
+      {
+        "rule": "line_over_79",
+        "line": 28
+      },
+      {
+        "rule": "line_over_79",
+        "line": 30
+      },
+      {
+        "rule": "line_over_79",
+        "line": 36
+      },
+      {
+        "rule": "line_over_79",
+        "line": 42
+      },
+      {
+        "rule": "line_over_79",
+        "line": 45
+      },
+      {
+        "rule": "line_over_79",
+        "line": 50
+      },
+      {
+        "rule": "line_over_79",
+        "line": 55
+      },
+      {
+        "rule": "line_over_79",
+        "line": 59
+      },
+      {
+        "rule": "line_over_79",
+        "line": 65
+      },
+      {
+        "rule": "line_over_79",
+        "line": 69
+      },
+      {
+        "rule": "line_over_79",
+        "line": 82
+      },
+      {
+        "rule": "line_over_79",
+        "line": 108
+      },
+      {
+        "rule": "line_over_79",
+        "line": 113
+      },
+      {
+        "rule": "line_over_79",
+        "line": 141
+      },
+      {
+        "rule": "line_over_79",
+        "line": 168
+      },
+      {
+        "rule": "line_over_79",
+        "line": 201
+      },
+      {
+        "rule": "line_over_79",
+        "line": 211
+      }
+    ]
+  },
+  {
+    "path": "tools/inspection/code_inventory.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 74
+      },
+      {
+        "rule": "line_over_79",
+        "line": 186
+      },
+      {
+        "rule": "line_over_79",
+        "line": 212
+      },
+      {
+        "rule": "line_over_79",
+        "line": 218
+      },
+      {
+        "rule": "line_over_79",
+        "line": 267
+      },
+      {
+        "rule": "line_over_79",
+        "line": 344
+      },
+      {
+        "rule": "line_over_79",
+        "line": 345
+      },
+      {
+        "rule": "line_over_79",
+        "line": 359
+      },
+      {
+        "rule": "line_over_79",
+        "line": 366
+      },
+      {
+        "rule": "line_over_79",
+        "line": 373
+      },
+      {
+        "rule": "line_over_79",
+        "line": 432
+      },
+      {
+        "rule": "line_over_79",
+        "line": 454
+      },
+      {
+        "rule": "line_over_79",
+        "line": 490
+      },
+      {
+        "rule": "line_over_79",
+        "line": 491
+      },
+      {
+        "rule": "line_over_79",
+        "line": 512
+      },
+      {
+        "rule": "line_over_79",
+        "line": 524
+      },
+      {
+        "rule": "line_over_79",
+        "line": 526
+      },
+      {
+        "rule": "line_over_79",
+        "line": 536
+      },
+      {
+        "rule": "line_over_79",
+        "line": 540
+      },
+      {
+        "rule": "line_over_79",
+        "line": 547
+      },
+      {
+        "rule": "line_over_79",
+        "line": 581
+      }
+    ]
+  },
+  {
+    "path": "tools/inspection/engineering_policy.py",
+    "findings": []
+  },
+  {
+    "path": "tools/inspection/finalize_wp02.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 23
+      },
+      {
+        "rule": "line_over_79",
+        "line": 26
+      },
+      {
+        "rule": "line_over_79",
+        "line": 28
+      },
+      {
+        "rule": "line_over_79",
+        "line": 33
+      },
+      {
+        "rule": "line_over_79",
+        "line": 34
+      },
+      {
+        "rule": "line_over_79",
+        "line": 38
+      },
+      {
+        "rule": "line_over_79",
+        "line": 41
+      },
+      {
+        "rule": "line_over_79",
+        "line": 44
+      },
+      {
+        "rule": "line_over_79",
+        "line": 45
+      },
+      {
+        "rule": "line_over_79",
+        "line": 48
+      },
+      {
+        "rule": "line_over_79",
+        "line": 56
+      },
+      {
+        "rule": "line_over_79",
+        "line": 64
+      },
+      {
+        "rule": "line_over_79",
+        "line": 67
+      },
+      {
+        "rule": "line_over_79",
+        "line": 76
+      },
+      {
+        "rule": "line_over_79",
+        "line": 79
+      },
+      {
+        "rule": "line_over_79",
+        "line": 83
+      },
+      {
+        "rule": "line_over_79",
+        "line": 87
+      },
+      {
+        "rule": "line_over_79",
+        "line": 89
+      },
+      {
+        "rule": "line_over_79",
+        "line": 125
+      },
+      {
+        "rule": "trailing_space",
+        "line": 133
+      },
+      {
+        "rule": "trailing_space",
+        "line": 134
+      },
+      {
+        "rule": "line_over_79",
+        "line": 166
+      },
+      {
+        "rule": "line_over_79",
+        "line": 211
+      },
+      {
+        "rule": "line_over_79",
+        "line": 221
+      },
+      {
+        "rule": "line_over_79",
+        "line": 237
+      },
+      {
+        "rule": "line_over_79",
+        "line": 252
+      },
+      {
+        "rule": "line_over_79",
+        "line": 253
+      },
+      {
+        "rule": "line_over_79",
+        "line": 255
+      },
+      {
+        "rule": "line_over_79",
+        "line": 261
+      },
+      {
+        "rule": "line_over_79",
+        "line": 265
+      },
+      {
+        "rule": "line_over_79",
+        "line": 268
+      },
+      {
+        "rule": "line_over_79",
+        "line": 274
+      },
+      {
+        "rule": "line_over_79",
+        "line": 283
+      },
+      {
+        "rule": "line_over_79",
+        "line": 288
+      },
+      {
+        "rule": "line_over_79",
+        "line": 293
+      },
+      {
+        "rule": "line_over_79",
+        "line": 298
+      },
+      {
+        "rule": "line_over_79",
+        "line": 300
+      },
+      {
+        "rule": "line_over_79",
+        "line": 302
+      },
+      {
+        "rule": "line_over_79",
+        "line": 312
+      },
+      {
+        "rule": "line_over_79",
+        "line": 332
+      },
+      {
+        "rule": "line_over_79",
+        "line": 342
+      },
+      {
+        "rule": "line_over_79",
+        "line": 346
+      },
+      {
+        "rule": "line_over_79",
+        "line": 376
+      },
+      {
+        "rule": "line_over_79",
+        "line": 386
+      },
+      {
+        "rule": "line_over_79",
+        "line": 388
+      },
+      {
+        "rule": "line_over_79",
+        "line": 389
+      },
+      {
+        "rule": "line_over_79",
+        "line": 394
+      },
+      {
+        "rule": "line_over_79",
+        "line": 395
+      },
+      {
+        "rule": "line_over_79",
+        "line": 396
+      },
+      {
+        "rule": "line_over_79",
+        "line": 411
+      },
+      {
+        "rule": "line_over_79",
+        "line": 416
+      },
+      {
+        "rule": "line_over_79",
+        "line": 417
+      },
+      {
+        "rule": "line_over_79",
+        "line": 425
+      },
+      {
+        "rule": "line_over_79",
+        "line": 487
+      },
+      {
+        "rule": "line_over_79",
+        "line": 491
+      },
+      {
+        "rule": "line_over_79",
+        "line": 494
+      },
+      {
+        "rule": "line_over_79",
+        "line": 495
+      },
+      {
+        "rule": "line_over_79",
+        "line": 501
+      },
+      {
+        "rule": "line_over_79",
+        "line": 506
+      },
+      {
+        "rule": "line_over_79",
+        "line": 512
+      },
+      {
+        "rule": "line_over_79",
+        "line": 513
+      },
+      {
+        "rule": "line_over_79",
+        "line": 515
+      },
+      {
+        "rule": "line_over_79",
+        "line": 518
+      },
+      {
+        "rule": "line_over_79",
+        "line": 521
+      },
+      {
+        "rule": "line_over_79",
+        "line": 528
+      },
+      {
+        "rule": "line_over_79",
+        "line": 530
+      }
+    ]
+  },
+  {
+    "path": "tools/inspection/finalize_wp03.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 19
+      },
+      {
+        "rule": "line_over_79",
+        "line": 75
+      },
+      {
+        "rule": "line_over_79",
+        "line": 118
+      },
+      {
+        "rule": "line_over_79",
+        "line": 123
+      },
+      {
+        "rule": "line_over_79",
+        "line": 140
+      },
+      {
+        "rule": "line_over_79",
+        "line": 141
+      },
+      {
+        "rule": "line_over_79",
+        "line": 238
+      },
+      {
+        "rule": "line_over_79",
+        "line": 244
+      },
+      {
+        "rule": "line_over_79",
+        "line": 245
+      },
+      {
+        "rule": "line_over_79",
+        "line": 248
+      },
+      {
+        "rule": "line_over_79",
+        "line": 251
+      },
+      {
+        "rule": "line_over_79",
+        "line": 269
+      },
+      {
+        "rule": "line_over_79",
+        "line": 277
+      },
+      {
+        "rule": "line_over_79",
+        "line": 284
+      }
+    ]
+  },
+  {
+    "path": "tools/inspection/inventory_runner.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 60
+      },
+      {
+        "rule": "line_over_79",
+        "line": 110
+      },
+      {
+        "rule": "line_over_79",
+        "line": 114
+      },
+      {
+        "rule": "line_over_79",
+        "line": 130
+      },
+      {
+        "rule": "line_over_79",
+        "line": 134
+      },
+      {
+        "rule": "line_over_79",
+        "line": 168
+      },
+      {
+        "rule": "line_over_79",
+        "line": 206
+      },
+      {
+        "rule": "line_over_79",
+        "line": 207
+      },
+      {
+        "rule": "line_over_79",
+        "line": 212
+      },
+      {
+        "rule": "line_over_79",
+        "line": 215
+      },
+      {
+        "rule": "line_over_79",
+        "line": 217
+      },
+      {
+        "rule": "line_over_79",
+        "line": 226
+      },
+      {
+        "rule": "line_over_79",
+        "line": 229
+      },
+      {
+        "rule": "line_over_79",
+        "line": 240
+      },
+      {
+        "rule": "line_over_79",
+        "line": 241
+      },
+      {
+        "rule": "line_over_79",
+        "line": 242
+      },
+      {
+        "rule": "line_over_79",
+        "line": 251
+      },
+      {
+        "rule": "line_over_79",
+        "line": 256
+      },
+      {
+        "rule": "line_over_79",
+        "line": 263
+      },
+      {
+        "rule": "line_over_79",
+        "line": 267
+      },
+      {
+        "rule": "line_over_79",
+        "line": 281
+      }
+    ]
+  },
+  {
+    "path": "tools/inspection/publication.py",
+    "findings": []
+  },
+  {
+    "path": "tools/inspection/recover_unicode_sources.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_01.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_02.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_03.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_04.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_05.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 197
+      }
+    ]
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_06.py",
+    "findings": []
+  },
+  {
+    "path": "tools/maintenance/finalize_wp05_07.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/catalog_update.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/characterize_pdf.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/characterize_wp05_03.py",
+    "findings": [
+      {
+        "rule": "line_over_99",
+        "line": 9
+      },
+      {
+        "rule": "line_over_99",
+        "line": 12
+      },
+      {
+        "rule": "line_over_99",
+        "line": 16
+      },
+      {
+        "rule": "line_over_99",
+        "line": 17
+      },
+      {
+        "rule": "line_over_99",
+        "line": 18
+      },
+      {
+        "rule": "line_over_99",
+        "line": 20
+      },
+      {
+        "rule": "line_over_99",
+        "line": 23
+      },
+      {
+        "rule": "missing_docstring",
+        "line": 1,
+        "symbol": "<module>"
+      }
+    ]
+  },
+  {
+    "path": "tools/qualification/compare_pdf_engines.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/finalize_wp04.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 66
+      },
+      {
+        "rule": "line_over_79",
+        "line": 187
+      },
+      {
+        "rule": "line_over_79",
+        "line": 188
+      },
+      {
+        "rule": "line_over_79",
+        "line": 203
+      },
+      {
+        "rule": "line_over_79",
+        "line": 225
+      },
+      {
+        "rule": "line_over_79",
+        "line": 276
+      },
+      {
+        "rule": "line_over_79",
+        "line": 323
+      },
+      {
+        "rule": "line_over_79",
+        "line": 324
+      }
+    ]
+  },
+  {
+    "path": "tools/qualification/pdf_fixtures.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/qualify_unicode_wp05.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/qualify_wp04.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 80
+      },
+      {
+        "rule": "line_over_79",
+        "line": 136
+      },
+      {
+        "rule": "line_over_79",
+        "line": 143
+      },
+      {
+        "rule": "line_over_79",
+        "line": 150
+      },
+      {
+        "rule": "line_over_79",
+        "line": 222
+      },
+      {
+        "rule": "line_over_79",
+        "line": 225
+      },
+      {
+        "rule": "line_over_79",
+        "line": 229
+      },
+      {
+        "rule": "line_over_79",
+        "line": 235
+      },
+      {
+        "rule": "line_over_79",
+        "line": 259
+      },
+      {
+        "rule": "line_over_79",
+        "line": 260
+      },
+      {
+        "rule": "line_over_79",
+        "line": 261
+      },
+      {
+        "rule": "line_over_79",
+        "line": 282
+      },
+      {
+        "rule": "line_over_79",
+        "line": 284
+      },
+      {
+        "rule": "line_over_79",
+        "line": 289
+      },
+      {
+        "rule": "line_over_79",
+        "line": 291
+      },
+      {
+        "rule": "line_over_79",
+        "line": 311
+      },
+      {
+        "rule": "line_over_79",
+        "line": 312
+      },
+      {
+        "rule": "line_over_79",
+        "line": 313
+      },
+      {
+        "rule": "line_over_79",
+        "line": 368
+      }
+    ]
+  },
+  {
+    "path": "tools/qualification/reconcile_pdf_inventory.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/render_pdf_previews.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_02.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_03.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_04.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_05.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_06.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/replay_wp05_07.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/review_wp04_publication.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualification/supplement_wp04.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 48
+      }
+    ]
+  },
+  {
+    "path": "tools/qualification/tool_probe.py",
+    "findings": []
+  },
+  {
+    "path": "tools/qualify.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 22
+      },
+      {
+        "rule": "line_over_79",
+        "line": 41
+      },
+      {
+        "rule": "line_over_99",
+        "line": 47
+      },
+      {
+        "rule": "line_over_79",
+        "line": 56
+      },
+      {
+        "rule": "line_over_99",
+        "line": 57
+      },
+      {
+        "rule": "line_over_99",
+        "line": 89
+      },
+      {
+        "rule": "line_over_99",
+        "line": 96
+      },
+      {
+        "rule": "line_over_99",
+        "line": 97
+      },
+      {
+        "rule": "line_over_99",
+        "line": 98
+      },
+      {
+        "rule": "line_over_99",
+        "line": 101
+      },
+      {
+        "rule": "line_over_99",
+        "line": 104
+      },
+      {
+        "rule": "line_over_99",
+        "line": 105
+      },
+      {
+        "rule": "line_over_79",
+        "line": 107
+      },
+      {
+        "rule": "line_over_79",
+        "line": 108
+      },
+      {
+        "rule": "line_over_99",
+        "line": 109
+      },
+      {
+        "rule": "line_over_99",
+        "line": 115
+      },
+      {
+        "rule": "line_over_99",
+        "line": 116
+      },
+      {
+        "rule": "line_over_99",
+        "line": 124
+      },
+      {
+        "rule": "line_over_99",
+        "line": 126
+      },
+      {
+        "rule": "line_over_99",
+        "line": 129
+      },
+      {
+        "rule": "line_over_99",
+        "line": 131
+      },
+      {
+        "rule": "line_over_99",
+        "line": 137
+      },
+      {
+        "rule": "line_over_99",
+        "line": 139
+      },
+      {
+        "rule": "line_over_99",
+        "line": 142
+      },
+      {
+        "rule": "line_over_99",
+        "line": 145
+      },
+      {
+        "rule": "line_over_79",
+        "line": 146
+      },
+      {
+        "rule": "line_over_99",
+        "line": 147
+      },
+      {
+        "rule": "line_over_79",
+        "line": 159
+      },
+      {
+        "rule": "line_over_99",
+        "line": 168
+      },
+      {
+        "rule": "line_over_99",
+        "line": 171
+      },
+      {
+        "rule": "line_over_79",
+        "line": 173
+      },
+      {
+        "rule": "missing_docstring",
+        "line": 34,
+        "symbol": "bind"
+      }
+    ]
+  },
+  {
+    "path": "tools/qualify_es_mx.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 1
+      },
+      {
+        "rule": "line_over_79",
+        "line": 29
+      },
+      {
+        "rule": "line_over_79",
+        "line": 39
+      },
+      {
+        "rule": "line_over_79",
+        "line": 42
+      },
+      {
+        "rule": "line_over_79",
+        "line": 69
+      },
+      {
+        "rule": "line_over_79",
+        "line": 70
+      },
+      {
+        "rule": "line_over_79",
+        "line": 73
+      },
+      {
+        "rule": "line_over_99",
+        "line": 74
+      },
+      {
+        "rule": "line_over_79",
+        "line": 76
+      },
+      {
+        "rule": "line_over_99",
+        "line": 77
+      },
+      {
+        "rule": "line_over_79",
+        "line": 82
+      },
+      {
+        "rule": "line_over_79",
+        "line": 84
+      },
+      {
+        "rule": "line_over_79",
+        "line": 85
+      },
+      {
+        "rule": "line_over_79",
+        "line": 86
+      },
+      {
+        "rule": "line_over_79",
+        "line": 93
+      },
+      {
+        "rule": "line_over_79",
+        "line": 94
+      },
+      {
+        "rule": "line_over_79",
+        "line": 96
+      },
+      {
+        "rule": "line_over_79",
+        "line": 97
+      },
+      {
+        "rule": "line_over_99",
+        "line": 98
+      },
+      {
+        "rule": "line_over_79",
+        "line": 99
+      },
+      {
+        "rule": "line_over_99",
+        "line": 100
+      },
+      {
+        "rule": "line_over_99",
+        "line": 101
+      },
+      {
+        "rule": "line_over_79",
+        "line": 123
+      }
+    ]
+  },
+  {
+    "path": "tools/receive.py",
+    "findings": []
+  },
+  {
+    "path": "tools/reorganize.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 33
+      },
+      {
+        "rule": "line_over_79",
+        "line": 55
+      },
+      {
+        "rule": "line_over_99",
+        "line": 62
+      },
+      {
+        "rule": "line_over_99",
+        "line": 63
+      },
+      {
+        "rule": "line_over_99",
+        "line": 70
+      },
+      {
+        "rule": "line_over_79",
+        "line": 71
+      },
+      {
+        "rule": "line_over_79",
+        "line": 75
+      },
+      {
+        "rule": "line_over_79",
+        "line": 77
+      },
+      {
+        "rule": "line_over_79",
+        "line": 78
+      },
+      {
+        "rule": "line_over_79",
+        "line": 82
+      },
+      {
+        "rule": "line_over_99",
+        "line": 92
+      },
+      {
+        "rule": "line_over_99",
+        "line": 95
+      },
+      {
+        "rule": "line_over_99",
+        "line": 98
+      },
+      {
+        "rule": "line_over_99",
+        "line": 99
+      },
+      {
+        "rule": "line_over_99",
+        "line": 100
+      },
+      {
+        "rule": "line_over_99",
+        "line": 101
+      },
+      {
+        "rule": "line_over_79",
+        "line": 104
+      },
+      {
+        "rule": "line_over_99",
+        "line": 105
+      }
+    ]
+  },
+  {
+    "path": "tools/test_hunspell_native.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 13
+      },
+      {
+        "rule": "line_over_79",
+        "line": 38
+      },
+      {
+        "rule": "line_over_79",
+        "line": 76
+      }
+    ]
+  },
+  {
+    "path": "tools/test_receive.py",
+    "findings": []
+  },
+  {
+    "path": "tools/update_records.py",
+    "findings": [
+      {
+        "rule": "line_over_79",
+        "line": 1
+      },
+      {
+        "rule": "line_over_79",
+        "line": 12
+      },
+      {
+        "rule": "line_over_99",
+        "line": 33
+      },
+      {
+        "rule": "line_over_99",
+        "line": 34
+      },
+      {
+        "rule": "line_over_79",
+        "line": 35
+      },
+      {
+        "rule": "line_over_79",
+        "line": 36
+      },
+      {
+        "rule": "line_over_99",
+        "line": 37
+      },
+      {
+        "rule": "line_over_79",
+        "line": 39
+      },
+      {
+        "rule": "line_over_99",
+        "line": 47
+      },
+      {
+        "rule": "line_over_99",
+        "line": 48
+      },
+      {
+        "rule": "line_over_79",
+        "line": 49
+      },
+      {
+        "rule": "line_over_99",
+        "line": 50
+      },
+      {
+        "rule": "line_over_99",
+        "line": 52
+      },
+      {
+        "rule": "line_over_79",
+        "line": 53
+      },
+      {
+        "rule": "line_over_99",
+        "line": 54
+      },
+      {
+        "rule": "line_over_79",
+        "line": 55
+      },
+      {
+        "rule": "line_over_99",
+        "line": 56
+      },
+      {
+        "rule": "line_over_79",
+        "line": 61
+      },
+      {
+        "rule": "line_over_99",
+        "line": 63
+      },
+      {
+        "rule": "line_over_99",
+        "line": 64
+      },
+      {
+        "rule": "line_over_99",
+        "line": 65
+      },
+      {
+        "rule": "line_over_79",
+        "line": 67
+      },
+      {
+        "rule": "line_over_99",
+        "line": 70
+      },
+      {
+        "rule": "line_over_99",
+        "line": 72
+      },
+      {
+        "rule": "line_over_99",
+        "line": 74
+      },
+      {
+        "rule": "line_over_99",
+        "line": 76
+      },
+      {
+        "rule": "line_over_99",
+        "line": 77
+      },
+      {
+        "rule": "line_over_99",
+        "line": 78
+      },
+      {
+        "rule": "line_over_99",
+        "line": 79
+      },
+      {
+        "rule": "line_over_99",
+        "line": 80
+      },
+      {
+        "rule": "line_over_99",
+        "line": 81
+      },
+      {
+        "rule": "line_over_99",
+        "line": 83
+      },
+      {
+        "rule": "line_over_99",
+        "line": 85
+      }
+    ]
+  },
+  {
+    "path": "tools/verify.py",
+    "findings": []
+  },
+  {
+    "path": "tools/verify_structures.py",
+    "findings": []
+  }
+]

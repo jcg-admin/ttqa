@@ -1,0 +1,25 @@
+{
+  "stage": "red",
+  "exit_code": 1,
+  "command": "/opt/pyvenv/bin/python -B -m pytest -q -p no:cacheprovider tests/research/test_espeak_phonetics.py",
+  "source": {
+    "path": "red/source.py.txt",
+    "sha256": "2d67d71f7cd05b34bb1e4f0211476281875533638855682040012d1d86f0b2cf",
+    "bytes": 381
+  },
+  "test": {
+    "path": "red/test.py.txt",
+    "sha256": "01128d8b6ed4dd887158cb81df65de63609e633c4cb21cc551801fdec4c2cd6e",
+    "bytes": 1747
+  },
+  "log": {
+    "path": "red/log.txt",
+    "sha256": "b206a2ed41c66af76503b164fa49caa975699eb67fdaf415ea9daf8984e5140e",
+    "bytes": 5440
+  },
+  "inputs": {
+    "path": "red/inputs.sha256",
+    "sha256": "b339db1bd0146b8281fe5074116b50c6bbfff17e8e09850d2e38d373277e3bf1",
+    "bytes": 158
+  }
+}

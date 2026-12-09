@@ -1,0 +1,98 @@
+{
+  "requirement_id": "WP06-07-A10/A18/A20/A21",
+  "red_reason": "Actual ICU flags Business Anаlyst as confusable with Business Analyst, but audit_text only compared individual tokens, losing the full term alert.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Real ICU and exact original phrase coordinates; separators must match, no mutation of spelling or project terms.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_confusable_phrases.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "ed3978551d15ce7f9ff35555c918d72c447c7a8fdf27a05903cead26bfd1e30e",
+        "bytes": 6928
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "8dc127340836cf61621d38451f6a3f8c0ee4bf2c47a77e9c8c131b070032fd30",
+        "bytes": 1638
+      },
+      "log": {
+        "path": "red/log.txt",
+        "sha256": "20b4adeb93c53e9fc0689711196b0121427381d31dddb6ef792092dc18b6e4bb",
+        "bytes": 2824
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "0fcdc336d0fe660746931e50a7791290e6507bd19b75021f7707e8a8318641bd",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "red/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_confusable_phrases.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "6955b47c8b9bcdf0825fd925c9fe329872d6d91c514b86b855947bc0e1d48c67",
+        "bytes": 7816
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "8dc127340836cf61621d38451f6a3f8c0ee4bf2c47a77e9c8c131b070032fd30",
+        "bytes": 1638
+      },
+      "log": {
+        "path": "green/log.txt",
+        "sha256": "449f48faab28952069f2e297454c2a3b0f42069bcbc27c7b2b56439fc80297ed",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "08e0b9fd1ab499937933d43a0ab3890d121446b6b5b2d202bdf404f9b74109ea",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "green/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_confusable_phrases.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "e5281ed2d0efc9594ce5f3555d90f23f5b81a9db14c843157da98ef851b9c689",
+        "bytes": 8128
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "8dc127340836cf61621d38451f6a3f8c0ee4bf2c47a77e9c8c131b070032fd30",
+        "bytes": 1638
+      },
+      "log": {
+        "path": "refactor/log.txt",
+        "sha256": "570d6eca2cee31278223b2b6adcac2ab615ae9199c8a0c16418279c36414f36e",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "3b28fe43653d379a43fdca019f0bbf1d15bbb53267dd57925fcfd65b22d74a9e",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "refactor/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    }
+  ]
+}

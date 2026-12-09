@@ -1,0 +1,27 @@
+{
+  "parent_entries_unchanged_before_status_update": 2778,
+  "parent_changes": [],
+  "source_sha256": "7869776a48c8b53a0a2d51e17036d6f7dc55a5a92ac924e4195904b4a82ee00b",
+  "production_files_unchanged": 56,
+  "sources_files_unchanged": 7,
+  "history_files_unchanged": 359,
+  "pc03": {
+    "P24-FIGURE": "open_pending_gp05",
+    "P111-TABLE": "open_pending_gp05",
+    "P480-APPENDIX-B": "open_pending_gp05",
+    "P481-APPENDIX-B": "open_pending_gp05",
+    "P503-ANALYZE": "open_pending_gp05",
+    "P12-SEC12": "open_pending_gp05",
+    "P452-BA": "open_pending_gp05",
+    "P24-DEF": "open_pending_gp05",
+    "P452-ANALYST": "open_pending_gp05"
+  },
+  "accepted_memory": 0,
+  "r01_verified_members": 11,
+  "replay_structural_comparisons": {
+    "evidence/engineering/wp05_03/replay_final/qualification.json": true,
+    "evidence/engineering/wp05_03/replay_final/audit.json": true,
+    "evidence/engineering/wp06_07/cp4/replay/qualification.json": true,
+    "evidence/engineering/wp06_07/cp4/replay/audit.json": true
+  }
+}

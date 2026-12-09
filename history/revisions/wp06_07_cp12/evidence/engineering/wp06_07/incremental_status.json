@@ -1,0 +1,21 @@
+{
+  "status": "in_progress",
+  "parent_sha256": "8c94f8cb8c5e916327eae315b1967f1aeb21ce7f2034c0d5d995abe523d81ec6",
+  "checkpoint": "ttqa-production-0.3.3-wp06-07-checkpoint-0006.zip",
+  "tests": 311,
+  "subtests": 6,
+  "pytest_exit": 0,
+  "historical_replay": "cp4/replay/summary.json",
+  "next": "A14: conciliar morfología complementaria; A12 integración de reconstrucción y separadores variables sigue pendiente.",
+  "pending": [
+    "Conciliación definitiva de 26 actividades",
+    "23 criterios de cierre",
+    "Regresión desde publicación independiente",
+    "RLA-ES y brecha de separadores variables",
+    "Publicación final"
+  ],
+  "hyphenation_tests": 16,
+  "full_regression_after_hyphenation": "pending",
+  "thesaurus_tests": 24,
+  "full_regression_after_thesaurus": "pending"
+}

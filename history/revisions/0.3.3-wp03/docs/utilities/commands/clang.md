@@ -1,0 +1,66 @@
+# clang
+
+**ID:** `commands/clang`  
+**Revisión TTQA:** 0.3.3-wp02  
+**Estado:** `qualified_limited`
+
+## Identificación
+
+Versión observada: 17.0.0. Alcance: WP02, censo del código.
+
+## Propósito y aplicación
+
+Análisis sintáctico de declaraciones C mediante AST.
+
+## Ubicación y procedencia
+
+`/usr/local/swift/usr/bin/clang`. Identidad del entorno en `evidence/engineering/code_inventory/environment.json`.
+
+## Dependencias
+
+Intérprete Python y sistema local; Clang requiere los encabezados de la
+plataforma para analizar fuentes que los incluyen.
+
+## Interfaces, configuración y uso
+
+`-std=c17, -std=gnu89, -fsyntax-only, -Xclang -ast-dump=json`.
+
+## Integración
+
+`tools/inspection/code_inventory.py`, `census_reporting.py`,
+`inventory_runner.py` o `publication.py`, según la responsabilidad.
+
+## Ejemplo de reproducción
+
+Desde la raíz, `python -m unittest discover -s tests/inspection -v`.
+Para el censo real, `python -m tools.inspection.inventory_runner PARENT.zip OUTPUT`.
+
+## Contratos
+
+Conservar identidad de entrada, resultados localizados y diagnósticos.
+La cualificación se limita al comportamiento utilizado en WP02.
+
+## Pruebas funcionales
+
+Consultar `evidence/engineering/code_inventory/native_analysis.json` y `evidence/engineering/tdd/refactor_regression.log`.
+`functional_transitive` indica uso integrado, no una batería individual.
+
+## Restricciones y limitaciones
+
+No enlaza ni ejecuta. GNU89 se usó por una incompatibilidad C17.
+
+## Licenciamiento
+
+Se registra la procedencia de la herramienta local; no se redistribuye su
+binario. La revisión legal de futuras distribuciones queda pendiente.
+
+## Evidencia y recuperación
+
+- `evidence/engineering/code_inventory/native_analysis.json`
+- `evidence/engineering/code_inventory/environment.json`
+- `evidence/engineering/tdd/manifest.json`
+
+## Disposición
+
+Reutilizar únicamente las capacidades verificadas; revisar nuevos requisitos
+antes de promoverlas a una implementación general.

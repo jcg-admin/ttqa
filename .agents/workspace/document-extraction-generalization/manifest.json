@@ -1,0 +1,17 @@
+[
+  {
+    "path": "checkpoint.json",
+    "bytes": 5476,
+    "sha256": "24f1c816bd44d466bf8154d6a3aad49949c3e096b87ebdb661818deb0dfbfb29"
+  },
+  {
+    "path": "docs/engineering/wp05_04_extraction.md",
+    "bytes": 4504,
+    "sha256": "4a08d8021362bf1325afc85935d5fe520dbb38f01706cb70f1c4d7c0d092bec2"
+  },
+  {
+    "path": "evidence/engineering/wp05_04/replay_final/summary.json",
+    "bytes": 2386,
+    "sha256": "66922fdf1739ef76be6e199a535af96d2235f75f7239893199208e3f3684c550"
+  }
+]

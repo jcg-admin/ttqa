@@ -1,0 +1,10 @@
+{
+  "status": "in_progress",
+  "parent_sha256": "3301dbe3da3ee04e87752932f485308e121d34679540658faf7109b4a9241492",
+  "unit": "native_lifecycle_and_multiword",
+  "related_regression": 73,
+  "historical_regression": 298,
+  "historical_replay": "historical_replay/summary.json",
+  "tdd": "evidence/engineering/tdd/wp06_confusable_phrases/cycle.json",
+  "next": "Evaluate remaining ICU and RLA capabilities, complete matrix, catalog, full and independent regressions"
+}

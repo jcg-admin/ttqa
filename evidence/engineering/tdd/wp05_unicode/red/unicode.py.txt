@@ -1,0 +1,33 @@
+"""Contratos de normalización Unicode y localización de origen."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class NormalizedText:
+    """Representación derivada con intervalos de origen."""
+
+    original: str
+    text: str
+    spans: tuple[tuple[int, int], ...]
+    form: str
+    coarse_mapping: bool = False
+
+    def source_span(self, start: int, end: int) -> tuple[int, int]:
+        """Recupera el intervalo conservador de un fragmento no vacío."""
+        return (0, 0)
+
+
+def normalize_text(text: str, form: str = 'NFC') -> str:
+    """Devuelve una representación Unicode derivada."""
+    return text
+
+
+def normalize_with_spans(text: str, form: str = 'NFC') -> NormalizedText:
+    """Normaliza conservando intervalos de puntos de código."""
+    return NormalizedText(text, text, (), form)
+
+
+def collapse_whitespace(text: str) -> str:
+    """Conserva la semántica histórica de comparación de espacios."""
+    return text

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "derived": true,
+  "entries": [
+    {
+      "id": "LL-0001",
+      "record_type": "lesson_learned",
+      "title": "Persistencia incremental y recuperación verificable",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "persistence",
+        "recovery",
+        "continuity"
+      ],
+      "relations": [],
+      "path": "LL-0001.md",
+      "sha256": "80af0481b8a0da3f29240b23097df647a2c9b171e11a8198af7e67ebc0b195a5"
+    },
+    {
+      "id": "LL-0002",
+      "record_type": "lesson_learned",
+      "title": "Recuperar resultados antes de repetir una ejecución",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "recovery",
+        "testing",
+        "continuity"
+      ],
+      "relations": [],
+      "path": "LL-0002.md",
+      "sha256": "2b98e943318f8776b81a62d69970ae44b5cb51bfc5adb8da29185e9bf719d6e1"
+    },
+    {
+      "id": "LL-0003",
+      "record_type": "lesson_learned",
+      "title": "Cualificación técnica no equivale a integración funcional",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "qualification",
+        "integration",
+        "capabilities"
+      ],
+      "relations": [],
+      "path": "LL-0003.md",
+      "sha256": "e4a3010f9a446e1412f665c56b01d990c03bb2b82194b96d72417a260e360f88"
+    },
+    {
+      "id": "LL-0004",
+      "record_type": "lesson_learned",
+      "title": "Acotar investigaciones mediante necesidades funcionales",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "scope",
+        "planning",
+        "capabilities"
+      ],
+      "relations": [],
+      "path": "LL-0004.md",
+      "sha256": "0ca4df121fb4f1aa69cfdc5950a405054e8cb686eccf9eea43dd8c3edc4076ac"
+    },
+    {
+      "id": "LL-0005",
+      "record_type": "lesson_learned",
+      "title": "Separar dimensiones de estado",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "status",
+        "traceability",
+        "qualification"
+      ],
+      "relations": [],
+      "path": "LL-0005.md",
+      "sha256": "a37b6d1eebbc8ee9091a0c5e6fc301d2362f93e05f1592d45f62c6e751cbea0b"
+    },
+    {
+      "id": "LL-0006",
+      "record_type": "lesson_learned",
+      "title": "No sustituir valor funcional por métricas de volumen",
+      "version": "0.1.0",
+      "record_status": "proposed",
+      "scope": "ttqa",
+      "tags": [
+        "metrics",
+        "quality",
+        "value"
+      ],
+      "relations": [],
+      "path": "LL-0006.md",
+      "sha256": "d73979d951b2dd559c3ce5317c613e37e42af00c633bfa0dd42e7a388017e071"
+    }
+  ]
+}

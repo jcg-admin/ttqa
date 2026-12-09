@@ -1,0 +1,17 @@
+{
+  "status": "in_progress",
+  "parent_sha256": "11dd4a0fdaf693a7e76a0b7cea66744123ea038ceaecec1d8467dfc455fabe29",
+  "checkpoint": "ttqa-production-0.3.3-wp06-07-checkpoint-0004.zip",
+  "tests": 311,
+  "subtests": 6,
+  "pytest_exit": 0,
+  "historical_replay": "cp4/replay/summary.json",
+  "next": "Cualificar separación silábica RLA-ES y su relación con reconstrucción documental, BreakIterator, StringSearch y recuperación de expresiones con separadores variables.",
+  "pending": [
+    "Conciliación definitiva de 26 actividades",
+    "23 criterios de cierre",
+    "Regresión desde publicación independiente",
+    "RLA-ES y brecha de separadores variables",
+    "Publicación final"
+  ]
+}

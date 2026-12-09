@@ -1,0 +1,16 @@
+"""Controles de invariantes documentales."""
+
+
+def same_cells(source, target):
+    """Comprueba las asociaciones de celdas."""
+    return False
+
+
+def valid_relations(labels, relations):
+    """Comprueba extremos y unicidad de relaciones no dirigidas."""
+    return False
+
+
+def verify_locator(inventory, locator):
+    """Comprueba la identidad y geometría de un bloque."""
+    return None

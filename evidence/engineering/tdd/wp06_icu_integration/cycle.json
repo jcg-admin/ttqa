@@ -1,0 +1,93 @@
+{
+  "requirement_id": "WP06-07-A10/A21",
+  "red_reason": "Existing audit_files rejects explicit ICU identity; it cannot produce native confusable alerts or diagnose missing ICU.",
+  "environment": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]; Linux-6.18.64-x86_64-with-glibc2.41",
+  "review": "Real ICU 76.1; original audit retained; resource verification extracted without altering results.",
+  "stages": [
+    {
+      "stage": "red",
+      "exit_code": 1,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_icu_integration.py",
+      "source": {
+        "path": "red/source.py.txt",
+        "sha256": "fc18ce52016648b4446d9e8049173f8664d5591a27a75bbec77805735b27152d",
+        "bytes": 4833
+      },
+      "test": {
+        "path": "red/test.py.txt",
+        "sha256": "86dfb75358f012788b2c622b339826a1ead5f7529a2f2642fa07bdb974306b28",
+        "bytes": 2138
+      },
+      "log": {
+        "path": "red/log.txt",
+        "sha256": "49fceccdbbae7720b3160e8e1b9fdec1fb311ea8a070ac17e8fd27b4e49b3e0d",
+        "bytes": 2452
+      },
+      "inputs": {
+        "path": "red/inputs.sha256",
+        "sha256": "2f68f9ba8628723d0530d0b5816203ce23b747eb54cc811037a338c81a1914f3",
+        "bytes": 158
+      }
+    },
+    {
+      "stage": "green",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_icu_integration.py",
+      "source": {
+        "path": "green/source.py.txt",
+        "sha256": "90e624bd37e2ff1c830af327a609a0bd8e0f06b04b2c6122828dcfee36e44843",
+        "bytes": 5456
+      },
+      "test": {
+        "path": "green/test.py.txt",
+        "sha256": "86dfb75358f012788b2c622b339826a1ead5f7529a2f2642fa07bdb974306b28",
+        "bytes": 2138
+      },
+      "log": {
+        "path": "green/log.txt",
+        "sha256": "4de64934605dc63b561f8b2a59ff4a7fa10d1068e8dfcae0f632ddefa3a3b684",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "green/inputs.sha256",
+        "sha256": "ad0c5b9fd935735e15e033b5ed529caa40e3b265e4e4b7a1fbf2805ff0f946c5",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "green/adapter.py.txt",
+        "sha256": "056a241fb8f8ee15c15fe49c2217aa25638d211b82ae9ab2efc225e2c6c17b98",
+        "bytes": 3335
+      }
+    },
+    {
+      "stage": "refactor",
+      "exit_code": 0,
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/linguistics/test_icu_integration.py",
+      "source": {
+        "path": "refactor/source.py.txt",
+        "sha256": "90e624bd37e2ff1c830af327a609a0bd8e0f06b04b2c6122828dcfee36e44843",
+        "bytes": 5456
+      },
+      "test": {
+        "path": "refactor/test.py.txt",
+        "sha256": "86dfb75358f012788b2c622b339826a1ead5f7529a2f2642fa07bdb974306b28",
+        "bytes": 2138
+      },
+      "log": {
+        "path": "refactor/log.txt",
+        "sha256": "0a97b591ab7ce9644866a9aea8e19c37ff6647585418c546d0481e0cb92bfbc7",
+        "bytes": 98
+      },
+      "inputs": {
+        "path": "refactor/inputs.sha256",
+        "sha256": "468336641559f01bbd2afa06d6df9abc3c422c97581160287484415e52b3afd8",
+        "bytes": 239
+      },
+      "adapter": {
+        "path": "refactor/adapter.py.txt",
+        "sha256": "a75e753e336862d8ff73615e4d0e82aa3df12b7210a7f31fe41a5ff7b817df3b",
+        "bytes": 3511
+      }
+    }
+  ]
+}

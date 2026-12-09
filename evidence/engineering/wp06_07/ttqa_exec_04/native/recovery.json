@@ -1,0 +1,26 @@
+{
+  "package": "libhunspell-dev",
+  "version": "1.7.2+really1.7.2-10+b4",
+  "architecture": "amd64",
+  "official_package_page": "https://packages.debian.org/trixie/libdevel/libhunspell-dev",
+  "official_directory": "https://deb.debian.org/debian/pool/main/h/hunspell/",
+  "exact_uri": "https://deb.debian.org/debian/pool/main/h/hunspell/libhunspell-dev_1.7.2+really1.7.2-10+b4_amd64.deb",
+  "local_search": "no exact headers or cached dev package; dpkg-query dev not installed",
+  "direct_download_exit": 6,
+  "alternate_materialization": "container download failed; official checksum page inaccessible",
+  "sha256_package": null,
+  "static_abi": "not_executed_missing_exact_headers",
+  "affected_symbols": [
+    "Hunspell_create",
+    "Hunspell_destroy",
+    "Hunspell_get_dic_encoding",
+    "Hunspell_spell",
+    "Hunspell_suggest",
+    "Hunspell_analyze",
+    "Hunspell_stem",
+    "Hunspell_generate",
+    "Hunspell_free_list"
+  ],
+  "previous_runtime_evidence": "evidence/engineering/wp06_07/ttqa_exec_03/native/dependency_contract.json",
+  "next": "Acquire exact deb and verify against trusted Debian Packages metadata; dpkg-deb -f and -x in temporary directory, compile with exact installed shared library, validate signatures and runtime parity; do not install globally or substitute headers."
+}

@@ -1,0 +1,6 @@
+{
+  "task_id": "document-extraction-generalization",
+  "status": "completed_limited",
+  "next_milestone": "WP05-05",
+  "checkpoint": "checkpoint.json"
+}

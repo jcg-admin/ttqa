@@ -1,0 +1,49 @@
+"""Contratos de auditoría con ICU real y recursos identificados."""
+import hashlib
+import json
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+from src.linguistics import orthography
+
+ROOT = Path(__file__).resolve().parents[2]
+IDENTITY = json.loads((ROOT / 'evidence/engineering/wp06_04/native_final'
+                       / 'native.json').read_text())['libraries']
+
+
+def test_native_file_audit(tmp_path):
+    """Integra el comparador real con la auditoría de archivos."""
+    text = '😀 paypal pаypal café Ελληνικά e\u0301'
+    raw = json.dumps({'target': text}, ensure_ascii=False).encode()
+    (tmp_path / 'doc.json').write_bytes(raw)
+    policy = {'policy': 'first', 'terms': ['paypal'], 'files': [
+        {'path': 'doc.json', 'sha256': hashlib.sha256(raw).hexdigest()}]}
+    checker = Mock()
+    checker.spell.return_value = True
+    checker.suggest.return_value = []
+    baseline = orthography.audit_files(tmp_path, policy, checker)
+    result = orthography.audit_files(tmp_path, policy, checker,
+                                     icu_identity=IDENTITY)
+    field = result['files'][0]['fields'][0]
+    assert field.pop('unicode_alerts') == [
+        {'word': 'pаypal', 'start': 9, 'end': 15,
+         'reference': 'paypal', 'flags': 2}]
+    assert result.pop('unicode_engine')['version'] == '76.1.0.0'
+    assert result == baseline
+    policy['terms'] = []
+    second = orthography.audit_files(tmp_path, policy, checker,
+                                     icu_identity=IDENTITY)
+    assert second['files'][0]['fields'][0]['unicode_alerts'] == []
+    assert (tmp_path / 'doc.json').read_bytes() == raw
+
+
+def test_invalid_native_identity(tmp_path):
+    """No produce resultados vacíos al faltar una dependencia."""
+    bad = {key: dict(value) for key, value in IDENTITY.items()}
+    bad['libicui18n']['path'] = str(tmp_path / 'missing.so')
+    with pytest.raises((FileNotFoundError, RuntimeError)):
+        orthography.audit_files(tmp_path, {'files': [], 'terms': [],
+                                          'policy': 'test'}, Mock(),
+                                icu_identity=bad)

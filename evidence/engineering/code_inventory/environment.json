@@ -1,0 +1,34 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "clang": {
+    "path": "/usr/local/swift/usr/bin/clang",
+    "version": {
+      "exit_code": 0,
+      "stdout": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/local/swift/usr/bin\n",
+      "stderr": ""
+    }
+  },
+  "dependencies": [
+    "ast",
+    "hashlib",
+    "io",
+    "json",
+    "re",
+    "shutil",
+    "stat",
+    "subprocess",
+    "sys",
+    "tarfile",
+    "tempfile",
+    "tokenize",
+    "zipfile",
+    "collections",
+    "dataclasses",
+    "pathlib",
+    "tomllib",
+    "argparse",
+    "platform",
+    "unittest"
+  ]
+}

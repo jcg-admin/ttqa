@@ -1,0 +1,3 @@
+# Contexto común
+
+Objetivo: traducción íntegra del inglés a español de México, aplicable a n libros. Conservar significado y términos técnicos justificados en inglés; evitar spanglish injustificado. Usar ChatGPT convencional y ejecución local, sin GitHub, Codex o Work como infraestructura. No afirmar independencia inexistente. No alterar PT05 ni PC03 silenciosamente. Distinguir disponibilidad, recuperación, incorporación al contexto, producción y verificación. Preservar código, datos, descartes, revisiones, resultados, huellas y manifiestos. No detener las actividades independientes por un bloqueo local.

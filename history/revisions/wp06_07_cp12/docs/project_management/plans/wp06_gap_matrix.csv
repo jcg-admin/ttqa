@@ -1,0 +1,34 @@
+id,scope,status,evidence,remaining
+B01,Consumidores y casos funcionales,partially_resolved,evidence/engineering/wp06_07/ttqa_exec_02,Consumidor verificado con datos reales; integración final en flujo completo de producción/evaluación pendiente.
+B02,Separadores variables/localizadores,resolved_scoped,evidence/engineering/wp06_07/ttqa_exec_02,"NFC, separadores horizontales y salto único, alerta ICU; párrafos, puntuación y subcadenas rechazados. No modifica ortografía histórica."
+B03,Morfología y generación,partially_resolved,evidence/engineering/wp06_07/ttqa_exec_02,"12 candidatos, 5 adicionales; generación histórica sin resultado útil; no se autoriza eliminar obligación sin autoridad."
+B04,A12 reconstrucción,partially_resolved,evidence/engineering/wp06_07/ttqa_exec_02,"51 cortes reales preservados, vista reversible; falta composición y validación visual integral."
+B05,A13 tesauro y comparación,resolved_scoped,evidence/engineering/wp06_07/ttqa_exec_02,Consulta de agrupaciones verificadas y contraste léxico; no expansión automática ni relevancia semántica demostrada.
+AUTH,CC02 autoridad de 26 actividades,blocked_authority,evidence/engineering/wp06_07/ttqa_exec_02,No localizada fuente original; propuesta controlada pendiente de decisión.
+FINAL,Cierre y publicación final,reserved,evidence/engineering/wp06_07/ttqa_exec_02,"WP06-07, L11, WP06 y WP07 no autorizados."
+OP-A01,Recuperar decisiones y limitaciones,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,Decisiones previas y límites recuperados; CC02 abierto.; CC02 no conciliado.
+OP-A02,Matriz de capacidades,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,13 capacidades con disposición; alcance original aún no conciliado.; CC02 no conciliado.
+OP-A03,Consumidores activos,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,Consumidor scripts/linguistic_review.py ejercitado con inventario/candidatos.; CC02 no conciliado.
+OP-A04,Correspondencia A01–A36,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,Matriz A01–A36/PT01–PT18 actualizada; no aceptación de actividades.; CC02 no conciliado.
+OP-A05,Duplicaciones Python/nativo,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,"No duplicación de tokenizer, Unicode, Hunspell o ICU; no nuevo motor.; CC02 no conciliado."
+OP-A06,Brechas,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,Matriz de brechas conocida; CC02 limita exhaustividad.; CC02 no conciliado.
+OP-A07,Prioridad TTQA escrito,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,Prioridad PDF escrito; fonética experimental previa preservada.; CC02 no conciliado.
+OP-A08,BreakIterator,disposition_justified_limited,evidence/engineering/wp06_07/ttqa_exec_02,BreakIterator caracterizado; no necesidad adicional demostrada.; CC02 no conciliado.
+OP-A09,UnicodeSet y Script,integrated_limited,evidence/engineering/wp06_07/ttqa_exec_02,Script reutilizado opcionalmente; UnicodeSet no promovido.; CC02 no conciliado.
+OP-A10,SpoofChecker,integrated_limited,evidence/engineering/wp06_07/ttqa_exec_02,SpoofChecker opcional con separadores variables; controles positivos y negativos.; CC02 no conciliado.
+OP-A11,StringSearch,integrated_alternative_limited,evidence/engineering/wp06_07/ttqa_exec_02,Ventanas NFC + separadores con offsets; StringSearch no promovido.; CC02 no conciliado.
+OP-A12,Separación silábica RLA-ES,integrated_partial,evidence/engineering/wp06_07/ttqa_exec_02,51 cortes reales; vista derivada con decisiones explícitas; composición PDF visual integral pendiente.; CC02 no conciliado.
+OP-A13,Tesauro,integrated_auxiliary,evidence/engineering/wp06_07/ttqa_exec_02,Tesauro exacto con agrupaciones; no expansión ni desambiguación automática.; CC02 no conciliado.
+OP-A14,Morfología,integrated_limited,evidence/engineering/wp06_07/ttqa_exec_02,"Análisis/raíces en terminología, contexto y evaluación; generación 0/24 histórica; relevancia semántica no demostrada.; CC02 no conciliado."
+OP-A15,Identidad de recursos,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,Huellas de recursos y entradas; registro ICU; identidad nativa integral y licencias no recualificadas.; CC02 no conciliado.
+OP-A16,Dependencias opcionales,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,ICU opcional; recursos españoles no obligatorios en revisión en; R01 sin cambios.; CC02 no conciliado.
+OP-A17,Errores y advertencias,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,"Pruebas negativas identidad, límites, duplicados y decisiones; advertencia ZIP intencional.; CC02 no conciliado."
+OP-A18,Localizadores,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,"Offsets, JSON pointer, caja, página y mapa de reconstrucción; no composición completa.; CC02 no conciliado."
+OP-A19,Pruebas de integración,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,15 pruebas nuevas; consumidor real y fixture PDF.; CC02 no conciliado.
+OP-A20,TDD,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,RED por ausencia y RED conductuales; no afirmar RED separado para cada contrato.; CC02 no conciliado.
+OP-A21,Integración,integrated_limited,evidence/engineering/wp06_07/ttqa_exec_02,"2 módulos, 2 archivos de pruebas; no sustitución de aceptación A19/PT05.; CC02 no conciliado."
+OP-A22,Reproducción 78 alertas,verified,evidence/engineering/wp06_07/ttqa_exec_02,"78 alertas, igualdad de objetos completos con tres reproducciones previas.; CC02 no conciliado."
+OP-A23,Aislamiento,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,"Dos raíces/proyectos sintéticos, identidades cruzadas rechazadas; no dos libros completos.; CC02 no conciliado."
+OP-A24,Regresión y E10,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,"384 pruebas, código 0, 6 subtests; E10 focalizado sin hallazgos.; CC02 no conciliado."
+OP-A25,Consumidores y fichas,verified_limited,evidence/engineering/wp06_07/ttqa_exec_02,Fichas y catálogo de capacidades modificadas; L11 final no autorizado.; CC02 no conciliado.
+OP-A26,Publicación y verificación,pending_final_closure,evidence/engineering/wp06_07/ttqa_exec_02,Publicación incremental preparada; expediente final WP06-07 y cierre no autorizados.; CC02 no conciliado.

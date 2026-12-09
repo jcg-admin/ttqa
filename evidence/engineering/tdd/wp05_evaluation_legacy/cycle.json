@@ -1,0 +1,101 @@
+{
+  "requirement_id": "wp05_evaluation_legacy",
+  "red_reason": "Missing legacy archive validation",
+  "environment": "Python 3.13.5",
+  "review": "Recovered observed RED/GREEN; final refactor and integrated regression executed.",
+  "stages": [
+    {
+      "stage": "red",
+      "source": {
+        "path": "red/exchange.py",
+        "bytes": 2503,
+        "sha256": "70b4b11330780a5acbb24004b751fc413494988df3c3510acff532b6d1fd6a6f"
+      },
+      "test": {
+        "path": "red/test_legacy_exchange.py",
+        "bytes": 1899,
+        "sha256": "e76717f9e818d4c3e59f5b16e3ae9c4172e9f77c105ef6ace8bb01f4acbc12c2"
+      },
+      "inputs": [
+        {
+          "path": "red/exchange.py",
+          "bytes": 2503,
+          "sha256": "70b4b11330780a5acbb24004b751fc413494988df3c3510acff532b6d1fd6a6f"
+        },
+        {
+          "path": "red/test_legacy_exchange.py",
+          "bytes": 1899,
+          "sha256": "e76717f9e818d4c3e59f5b16e3ae9c4172e9f77c105ef6ace8bb01f4acbc12c2"
+        }
+      ],
+      "exit_code": 1,
+      "log": {
+        "path": "red.log",
+        "bytes": 2346,
+        "sha256": "6a330c7ebe29456616380c93a545bbbbe2691bea742acee0132da5a7c72c2059"
+      }
+    },
+    {
+      "stage": "green",
+      "source": {
+        "path": "green/exchange.py",
+        "bytes": 3959,
+        "sha256": "9011ce312f30bd893fbb0b9ed94368baaaf3070a1ff6eedacb5c5a281ca91fff"
+      },
+      "test": {
+        "path": "green/test_legacy_exchange.py",
+        "bytes": 1899,
+        "sha256": "e76717f9e818d4c3e59f5b16e3ae9c4172e9f77c105ef6ace8bb01f4acbc12c2"
+      },
+      "inputs": [
+        {
+          "path": "green/exchange.py",
+          "bytes": 3959,
+          "sha256": "9011ce312f30bd893fbb0b9ed94368baaaf3070a1ff6eedacb5c5a281ca91fff"
+        },
+        {
+          "path": "green/test_legacy_exchange.py",
+          "bytes": 1899,
+          "sha256": "e76717f9e818d4c3e59f5b16e3ae9c4172e9f77c105ef6ace8bb01f4acbc12c2"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "green.log",
+        "bytes": 98,
+        "sha256": "6affff3fa6ce0c6f95578cfcdc5fb8f6e18696d0b51309940bab380bda460a3e"
+      }
+    },
+    {
+      "stage": "refactor",
+      "source": {
+        "path": "refactor/exchange.py.txt",
+        "bytes": 3959,
+        "sha256": "9011ce312f30bd893fbb0b9ed94368baaaf3070a1ff6eedacb5c5a281ca91fff"
+      },
+      "test": {
+        "path": "refactor/test_legacy_exchange.py.txt",
+        "bytes": 1899,
+        "sha256": "e76717f9e818d4c3e59f5b16e3ae9c4172e9f77c105ef6ace8bb01f4acbc12c2"
+      },
+      "inputs": [
+        {
+          "path": "refactor/exchange.py.txt",
+          "bytes": 3959,
+          "sha256": "9011ce312f30bd893fbb0b9ed94368baaaf3070a1ff6eedacb5c5a281ca91fff"
+        },
+        {
+          "path": "refactor/test_legacy_exchange.py.txt",
+          "bytes": 1899,
+          "sha256": "e76717f9e818d4c3e59f5b16e3ae9c4172e9f77c105ef6ace8bb01f4acbc12c2"
+        }
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "refactor.log",
+        "bytes": 692,
+        "sha256": "72fcfea7adc0046d0d11f0aef507a417979de9b9d42ca92dc48c76dbb061acfd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+__________________________________ test_index __________________________________
+
+    def test_index():
+        """Conserva los registros y su identidad."""
+>       assert index_rows([{'id': 'A'}], 'id') == {'A': {'id': 'A'}}
+E       AssertionError: assert {} == {'A': {'id': 'A'}}
+E         
+E         Right contains 1 more item:
+E         {'A': {'id': 'A'}}
+E         
+E         Full diff:
+E         + {}
+E         - {
+E         -     'A': {
+E         -         'id': 'A',
+E         -     },
+E         - }
+
+tests/context/test_context_contracts.py:20: AssertionError
+_____________________________ test_duplicate_index _____________________________
+
+    def test_duplicate_index():
+        """Rechaza dos identidades iguales."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/context/test_context_contracts.py:25: Failed
+_______________________________ test_rank_terms ________________________________
+
+    def test_rank_terms():
+        """Una similitud no altera el estado de decisión."""
+        terms = {'x': {'source_designation': 'Solution',
+                       'decision_state': 'proposed'}}
+>       assert rank_terms('solutoin', terms)[0][2] == 'x'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/context/test_context_contracts.py:33: IndexError
+________________________________ test_signature ________________________________
+
+    def test_signature():
+        """La identidad no depende del orden de las claves."""
+>       assert len(signature({'b': 1, 'a': 2})) == 64
+E       AssertionError: assert 0 == 64
+E        +  where 0 = len('')
+E        +    where '' = signature({'a': 2, 'b': 1})
+
+tests/context/test_context_contracts.py:39: AssertionError
+______________________________ test_verify_inputs ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_verify_inputs0')
+
+    def test_verify_inputs(tmp_path):
+        """Detecta alteraciones y rutas externas."""
+        (tmp_path / 'x').write_bytes(b'x')
+        sha = hashlib.sha256(b'x').hexdigest()
+        verify_inputs(tmp_path, {'x': sha})
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/context/test_context_contracts.py:48: Failed
+______________________________ test_rank_context _______________________________
+
+    def test_rank_context():
+        """Excluye la propia unidad del resultado."""
+        result, features = rank_context({'a': 'water pump',
+                                        'b': 'water pump repair',
+                                        'c': 'accounting'})
+>       assert features > 0
+E       assert 0 > 0
+
+tests/context/test_context_contracts.py:59: AssertionError
+____________________________ test_context_identity _____________________________
+
+    def test_context_identity():
+        """Rechaza un contexto alterado o de otra fuente."""
+        package = {'source_sha256': 'a' * 64, 'pt03_revision': 'r1'}
+        package['context_digest'] = signature(package)
+        verify_context(package, 'a' * 64, 'r1')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/context/test_context_contracts.py:69: Failed
+__________________________________ test_cells __________________________________
+
+    def test_cells():
+        """Preserva asociaciones y rechaza duplicados."""
+        cell = {'row': 0, 'column': 0, 'bounds': [0, 0, 1, 1],
+                'text': 'Pump'}
+>       assert same_cells([cell], [dict(cell, target='Bomba')])
+E       AssertionError: assert False
+E        +  where False = same_cells([{'bounds': [0, 0, 1, 1], 'column': 0, 'row': 0, 'text': 'Pump'}], [{'bounds': [0, 0, 1, 1], 'column': 0, 'row': 0, 'target': 'Bomba', ...}])
+
+tests/context/test_context_contracts.py:82: AssertionError
+________________________________ test_relations ________________________________
+
+    def test_relations():
+        """Detecta extremos inexistentes, lazos y duplicados."""
+>       assert valid_relations(['A', 'B'], [['A', 'B']])
+E       AssertionError: assert False
+E        +  where False = valid_relations(['A', 'B'], [['A', 'B']])
+
+tests/context/test_context_contracts.py:90: AssertionError
+_________________________________ test_locator _________________________________
+
+    def test_locator():
+        """Un bloque local queda vinculado a su fuente exacta."""
+        inventory = {'identity': {'sha256': 'a' * 64}, 'blocks': [
+            {'id': 'P001-B000', 'page': 1, 'sha256': 'b' * 64,
+             'bbox': [0, 0, 10, 10]}]}
+        locator = {'document_sha256': 'a' * 64, 'block_id': 'P001-B000',
+                   'page': 1, 'text_sha256': 'b' * 64,
+                   'bbox': [0, 0, 10, 10]}
+        verify_locator(inventory, locator)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/context/test_context_contracts.py:105: Failed
+_____________________________ test_build_packages ______________________________
+
+    def test_build_packages():
+        """Construye contexto explícito sin decisiones aceptadas implícitas."""
+        checkpoint = {'source_sha256': 'a'*64, 'pt03_revision': 'r1',
+                      'global_context': {}, 'invariants': [], 'evaluation': []}
+        plan = {'activity_id': 'test', 'revision': 'r1', 'units': [
+            {'id': 'A', 'terms': ['x'], 'dependencies': []}]}
+        elements = {'A': {'id': 'A', 'physical_page': 1, 'content': []}}
+        decisions = {'A': {'representation_version': 'r1', 'scope': 'test',
+                           'decision': 'satisfied', 'control_evidence': '',
+                           'pending_dependency': ''}}
+        terms = {'x': {'concept_id': 'x', 'decision_state': 'proposed'}}
+        units = build_packages(checkpoint, plan, elements, decisions, terms)
+>       assert units['A']['pc03'] == 'open_pending_gp05'
+               ^^^^^^^^^^
+E       KeyError: 'A'
+
+tests/context/test_context_contracts.py:121: KeyError
+=========================== short test summary info ============================
+FAILED tests/context/test_context_contracts.py::test_index - AssertionError: assert {} == {'A': {'id': 'A'}}
+  
+  Right contains 1 more item:
+  {'A': {'id': 'A'}}
+  
+  Full diff:
+  + {}
+  - {
+  -     'A': {
+  -         'id': 'A',
+  -     },
+  - }
+FAILED tests/context/test_context_contracts.py::test_duplicate_index - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/context/test_context_contracts.py::test_rank_terms - IndexError: list index out of range
+FAILED tests/context/test_context_contracts.py::test_signature - AssertionError: assert 0 == 64
+ +  where 0 = len('')
+ +    where '' = signature({'a': 2, 'b': 1})
+FAILED tests/context/test_context_contracts.py::test_verify_inputs - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/context/test_context_contracts.py::test_rank_context - assert 0 > 0
+FAILED tests/context/test_context_contracts.py::test_context_identity - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/context/test_context_contracts.py::test_cells - AssertionError: assert False
+ +  where False = same_cells([{'bounds': [0, 0, 1, 1], 'column': 0, 'row': 0, 'text': 'Pump'}], [{'bounds': [0, 0, 1, 1], 'column': 0, 'row': 0, 'target': 'Bomba', ...}])
+FAILED tests/context/test_context_contracts.py::test_relations - AssertionError: assert False
+ +  where False = valid_relations(['A', 'B'], [['A', 'B']])
+FAILED tests/context/test_context_contracts.py::test_locator - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/context/test_context_contracts.py::test_build_packages - KeyError: 'A'
+11 failed in 0.13s
