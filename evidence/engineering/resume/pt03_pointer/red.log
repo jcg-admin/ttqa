@@ -1,0 +1,42 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_context_review_locates_root_source ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-16/test_context_review_locates_ro0')
+
+    def test_context_review_locates_root_source(tmp_path):
+        """Emite el puntero raíz canónico para contenido directo de PT03."""
+        root = tmp_path / 'p'
+        source, _, _ = candidate_project(root)
+        representation_path = root / 'revision/work.json'
+        representation = read_json(representation_path)
+        representation['sections'][0]['text'] = 'Pump'
+        write_json(representation_path, representation, overwrite=True)
+        checkpoint_path = root / 'workspace/pt16_checkpoint.json'
+        checkpoint = read_json(checkpoint_path)
+        checkpoint['inputs']['revision/work.json'] = file_digest(
+            representation_path)
+        write_json(checkpoint_path, checkpoint, overwrite=True)
+        recovered = recover_packages(
+            root, source, checkpoint_sha256=file_digest(checkpoint_path))
+        unit = recovered['units']['U1']
+        candidate_path = root / 'candidate.json'
+        candidate = read_json(candidate_path)
+        candidate['context_digest'] = unit['context_digest']
+        candidate['content'] = {'text': 'Pump', 'target': 'bomba'}
+        write_json(candidate_path, candidate, overwrite=True)
+    
+        output = root / 'linguistic-review.json'
+        review_inputs(**options(root, source, ['candidate.json']), output=output,
+                      kind='candidate', language='en', contexts=recovered)
+        locator = read_json(output)['blocks'][0]['input_locator']
+        assert locator['pointer'] == '/content/target'
+>       assert locator['source_locator']['pt03_pointer'] == ''
+E       AssertionError: assert '/' == ''
+E         
+E         + /
+
+tests/linguistics/test_flow_integration.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED tests/linguistics/test_flow_integration.py::test_context_review_locates_root_source
+1 failed, 1 passed, 10 deselected in 3.41s

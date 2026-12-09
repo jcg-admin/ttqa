@@ -86,12 +86,44 @@ def test_context_cli_integrates_candidate(tmp_path, monkeypatch):
     assert review['blocks'][0]['input_locator']['physical_page'] == 1
     assert review['blocks'][0]['input_locator']['pointer'] == (
         '/content/content/0/target_text')
+    assert review['blocks'][0]['input_locator']['source_locator'][
+        'pt03_pointer'] == '/content/0'
     assert review['blocks'][0]['input_locator']['context_digest'] == (
         recovered['units']['U1']['context_digest'])
     assert review['terminology_candidates'][0]['concept_id'] == 'C1'
     assert review['context_baseline']['rankings'] == {
         'candidate.json#/content/content/0/target_text': []}
     assert result['units']['U1']['pc03'] == 'open_pending_gp05'
+
+
+def test_context_review_locates_root_source(tmp_path):
+    """Emite el puntero raíz canónico para contenido directo de PT03."""
+    root = tmp_path / 'p'
+    source, _, _ = candidate_project(root)
+    representation_path = root / 'revision/work.json'
+    representation = read_json(representation_path)
+    representation['sections'][0]['text'] = 'Pump'
+    write_json(representation_path, representation, overwrite=True)
+    checkpoint_path = root / 'workspace/pt16_checkpoint.json'
+    checkpoint = read_json(checkpoint_path)
+    checkpoint['inputs']['revision/work.json'] = file_digest(
+        representation_path)
+    write_json(checkpoint_path, checkpoint, overwrite=True)
+    recovered = recover_packages(
+        root, source, checkpoint_sha256=file_digest(checkpoint_path))
+    unit = recovered['units']['U1']
+    candidate_path = root / 'candidate.json'
+    candidate = read_json(candidate_path)
+    candidate['context_digest'] = unit['context_digest']
+    candidate['content'] = {'text': 'Pump', 'target': 'bomba'}
+    write_json(candidate_path, candidate, overwrite=True)
+
+    output = root / 'linguistic-review.json'
+    review_inputs(**options(root, source, ['candidate.json']), output=output,
+                  kind='candidate', language='en', contexts=recovered)
+    locator = read_json(output)['blocks'][0]['input_locator']
+    assert locator['pointer'] == '/content/target'
+    assert locator['source_locator']['pt03_pointer'] == ''
 
 
 @pytest.mark.parametrize('field,value', [('context_digest', '0' * 64),

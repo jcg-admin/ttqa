@@ -58,7 +58,8 @@ def _source_locator(value, pointer, context):
             if not anchors or any(original[key] != candidate.get(key)
                                   for key in anchors):
                 raise ValueError('Source locator mismatch')
-            source_pointer = '/' + '/'.join(pointer.split('/')[2:-1])
+            source_pointer = ''.join(
+                f'/{part}' for part in pointer.split('/')[2:-1])
         else:
             raise ValueError('Unsupported source locator')
     except (KeyError, IndexError, TypeError, AttributeError) as error:

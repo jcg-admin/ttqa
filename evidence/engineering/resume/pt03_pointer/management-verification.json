@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "records": 24,
+  "types": {
+    "action": 4,
+    "assumption": 1,
+    "change_request": 1,
+    "decision": 2,
+    "issue": 1,
+    "lesson_application": 5,
+    "lesson_learned": 8,
+    "risk": 2
+  },
+  "relations": 23,
+  "evidence_references": 66,
+  "indexes": 8,
+  "limitations": [
+    "Structural verification only; authorization and semantic effectiveness require separate evidence."
+  ]
+}
