@@ -406,14 +406,16 @@
     "ttqa_resume_wp06_07": {
       "status": "in_progress",
       "management_record": "ACT-0004",
-      "tests": 427,
+      "tests": 428,
       "subtests": 6,
       "cc12": "satisfied_scoped",
       "wp07": "not_started",
       "evidence": [
         "evidence/engineering/resume/intake_localizers",
-        "evidence/engineering/resume/pt03_pointer"
-      ]
+        "evidence/engineering/resume/pt03_pointer",
+        "evidence/engineering/resume/synthetic_fixture"
+      ],
+      "wp11_fixture": "tests/fixtures/documents/wp11_synthetic.pdf"
     }
   }
 }

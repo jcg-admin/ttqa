@@ -534,8 +534,8 @@
     },
     {
       "path": "checkpoint.json",
-      "bytes": 17134,
-      "sha256": "c05fe8d4fb6854a68fe598fbbc7cbefb2b8c1df2534aca44c0918957c780c52f"
+      "bytes": 17260,
+      "sha256": "496e1d84222ac12f774d21dc3041cf15d94cef4cff8852a51e6e3e7a6a0ccf86"
     },
     {
       "path": "docs/activity_matrix.csv",
@@ -794,8 +794,8 @@
     },
     {
       "path": "docs/project_management/plans/wp06_tdd_behavior_matrix.csv",
-      "bytes": 11403,
-      "sha256": "2dead9c7c92f3840879df61da15bec4a2a315f8e740a2a1166ac15a78b5d024f"
+      "bytes": 11736,
+      "sha256": "dda9060724c2e673d5b86955feac239c1c3d6f2ad3a62cfb0b0c23540cdd7c35"
     },
     {
       "path": "docs/project_management/plans/wp06_transition_proposal.md",
@@ -1966,6 +1966,21 @@
       "path": "evidence/engineering/resume/pt03_pointer/test.py.txt",
       "bytes": 10952,
       "sha256": "3de03c8a1dc0f561da2785702765c4a4953477f12475c9c38403dd6710a92d35"
+    },
+    {
+      "path": "evidence/engineering/resume/synthetic_fixture/README.md",
+      "bytes": 522,
+      "sha256": "53b3772b9efba170ce2b87ebcba2e95e1e69c57b94d7ea2a4ed30be6c8cf70db"
+    },
+    {
+      "path": "evidence/engineering/resume/synthetic_fixture/extraction.log",
+      "bytes": 528,
+      "sha256": "740c207e512517fcfd4ff6c96e545bdece913a263c5587c8416ec16a7215d026"
+    },
+    {
+      "path": "evidence/engineering/resume/synthetic_fixture/regression.log",
+      "bytes": 1106,
+      "sha256": "7953932c34dd194ecc59d37fd4cec3b48cf4cc11f3f41992496d7ce1a3b3fd9c"
     },
     {
       "path": "evidence/engineering/tdd/census_replay_comparison.json",
@@ -15593,6 +15608,11 @@
       "sha256": "65abdf6391741e59fa2173bd7caa59186754f932634a1e45db0403bcdf9d2356"
     },
     {
+      "path": "tests/extraction/test_wp11_synthetic_fixture.py",
+      "bytes": 5358,
+      "sha256": "ccbb9862209c3661ef681079e063dafab5f685441676da4155bec934e9aca283"
+    },
+    {
       "path": "tests/fixtures/documents/mixed.pdf",
       "bytes": 6310,
       "sha256": "99551b8feb8feab8501043ceb6f0a87137b1435c534f54e990c4bc99ec04e6f4"
@@ -15606,6 +15626,11 @@
       "path": "tests/fixtures/documents/other.pdf",
       "bytes": 804,
       "sha256": "a100ca3abb0534531d2b13a5d476ff12cca87cc8611df130eff6b3157f3d94cd"
+    },
+    {
+      "path": "tests/fixtures/documents/wp11_synthetic.pdf",
+      "bytes": 7382,
+      "sha256": "6130173eaeedbd7fa35fa7f4ff71fbc4ff07e8dd3829a36c6386cc29b4aa91d9"
     },
     {
       "path": "tests/inspection/test_census_reporting.py",

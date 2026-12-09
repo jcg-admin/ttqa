@@ -1,0 +1,7 @@
+TTQA | Preparación de insumo sintético propio, sin cualificación WP11.
+Fixture: seis páginas generadas en código con formas vectoriales y fuente PDF base.
+6130173eaeedbd7fa35fa7f4ff71fbc4ff07e8dd3829a36c6386cc29b4aa91d9  tests/fixtures/documents/wp11_synthetic.pdf
+ccbb9862209c3661ef681079e063dafab5f685441676da4155bec934e9aca283  tests/extraction/test_wp11_synthetic_fixture.py
+E10: sin hallazgos en la prueba y generador.
+................                                                         [100%]
+16 passed in 0.91s
