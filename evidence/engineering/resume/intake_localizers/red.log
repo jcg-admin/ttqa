@@ -1,0 +1,220 @@
+.FFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+________ test_local_receipt_rejects_bad_nested_locator[separator_text] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-13/test_local_receipt_rejects_bad0')
+failure = 'separator_text'
+
+    @pytest.mark.parametrize('failure', [
+        'separator_text', 'separator_outside_parent', 'separator_missing',
+        'position_outside_parent', 'position_boolean', 'positions_missing',
+    ])
+    def test_local_receipt_rejects_bad_nested_locator(tmp_path, failure):
+        """Rechaza localizadores internos falsos aun con el informe anclado."""
+        folder, result, review, value, block, text = nested_locator_fixture(
+            tmp_path)
+        line_break = block['line_breaks'][0]
+        typography = block['typography'][0]
+        if failure == 'separator_text':
+            line_break['separator']['original'] = 'forged'
+        elif failure == 'separator_outside_parent':
+            line_break['separator'] = {
+                'start': 0, 'end': 1, 'original': text[:1],
+            }
+        elif failure == 'separator_missing':
+            del line_break['separator']
+        elif failure == 'position_outside_parent':
+            typography['positions'] = [4]
+        elif failure == 'position_boolean':
+            typography['positions'] = [True]
+        else:
+            del typography['positions']
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review.*interval'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/evaluation/test_linguistic_receipt.py:164: Failed
+___ test_local_receipt_rejects_bad_nested_locator[separator_outside_parent] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-13/test_local_receipt_rejects_bad1')
+failure = 'separator_outside_parent'
+
+    @pytest.mark.parametrize('failure', [
+        'separator_text', 'separator_outside_parent', 'separator_missing',
+        'position_outside_parent', 'position_boolean', 'positions_missing',
+    ])
+    def test_local_receipt_rejects_bad_nested_locator(tmp_path, failure):
+        """Rechaza localizadores internos falsos aun con el informe anclado."""
+        folder, result, review, value, block, text = nested_locator_fixture(
+            tmp_path)
+        line_break = block['line_breaks'][0]
+        typography = block['typography'][0]
+        if failure == 'separator_text':
+            line_break['separator']['original'] = 'forged'
+        elif failure == 'separator_outside_parent':
+            line_break['separator'] = {
+                'start': 0, 'end': 1, 'original': text[:1],
+            }
+        elif failure == 'separator_missing':
+            del line_break['separator']
+        elif failure == 'position_outside_parent':
+            typography['positions'] = [4]
+        elif failure == 'position_boolean':
+            typography['positions'] = [True]
+        else:
+            del typography['positions']
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review.*interval'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/evaluation/test_linguistic_receipt.py:164: Failed
+_______ test_local_receipt_rejects_bad_nested_locator[separator_missing] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-13/test_local_receipt_rejects_bad2')
+failure = 'separator_missing'
+
+    @pytest.mark.parametrize('failure', [
+        'separator_text', 'separator_outside_parent', 'separator_missing',
+        'position_outside_parent', 'position_boolean', 'positions_missing',
+    ])
+    def test_local_receipt_rejects_bad_nested_locator(tmp_path, failure):
+        """Rechaza localizadores internos falsos aun con el informe anclado."""
+        folder, result, review, value, block, text = nested_locator_fixture(
+            tmp_path)
+        line_break = block['line_breaks'][0]
+        typography = block['typography'][0]
+        if failure == 'separator_text':
+            line_break['separator']['original'] = 'forged'
+        elif failure == 'separator_outside_parent':
+            line_break['separator'] = {
+                'start': 0, 'end': 1, 'original': text[:1],
+            }
+        elif failure == 'separator_missing':
+            del line_break['separator']
+        elif failure == 'position_outside_parent':
+            typography['positions'] = [4]
+        elif failure == 'position_boolean':
+            typography['positions'] = [True]
+        else:
+            del typography['positions']
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review.*interval'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/evaluation/test_linguistic_receipt.py:164: Failed
+____ test_local_receipt_rejects_bad_nested_locator[position_outside_parent] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-13/test_local_receipt_rejects_bad3')
+failure = 'position_outside_parent'
+
+    @pytest.mark.parametrize('failure', [
+        'separator_text', 'separator_outside_parent', 'separator_missing',
+        'position_outside_parent', 'position_boolean', 'positions_missing',
+    ])
+    def test_local_receipt_rejects_bad_nested_locator(tmp_path, failure):
+        """Rechaza localizadores internos falsos aun con el informe anclado."""
+        folder, result, review, value, block, text = nested_locator_fixture(
+            tmp_path)
+        line_break = block['line_breaks'][0]
+        typography = block['typography'][0]
+        if failure == 'separator_text':
+            line_break['separator']['original'] = 'forged'
+        elif failure == 'separator_outside_parent':
+            line_break['separator'] = {
+                'start': 0, 'end': 1, 'original': text[:1],
+            }
+        elif failure == 'separator_missing':
+            del line_break['separator']
+        elif failure == 'position_outside_parent':
+            typography['positions'] = [4]
+        elif failure == 'position_boolean':
+            typography['positions'] = [True]
+        else:
+            del typography['positions']
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review.*interval'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/evaluation/test_linguistic_receipt.py:164: Failed
+_______ test_local_receipt_rejects_bad_nested_locator[position_boolean] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-13/test_local_receipt_rejects_bad4')
+failure = 'position_boolean'
+
+    @pytest.mark.parametrize('failure', [
+        'separator_text', 'separator_outside_parent', 'separator_missing',
+        'position_outside_parent', 'position_boolean', 'positions_missing',
+    ])
+    def test_local_receipt_rejects_bad_nested_locator(tmp_path, failure):
+        """Rechaza localizadores internos falsos aun con el informe anclado."""
+        folder, result, review, value, block, text = nested_locator_fixture(
+            tmp_path)
+        line_break = block['line_breaks'][0]
+        typography = block['typography'][0]
+        if failure == 'separator_text':
+            line_break['separator']['original'] = 'forged'
+        elif failure == 'separator_outside_parent':
+            line_break['separator'] = {
+                'start': 0, 'end': 1, 'original': text[:1],
+            }
+        elif failure == 'separator_missing':
+            del line_break['separator']
+        elif failure == 'position_outside_parent':
+            typography['positions'] = [4]
+        elif failure == 'position_boolean':
+            typography['positions'] = [True]
+        else:
+            del typography['positions']
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review.*interval'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/evaluation/test_linguistic_receipt.py:164: Failed
+_______ test_local_receipt_rejects_bad_nested_locator[positions_missing] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-13/test_local_receipt_rejects_bad5')
+failure = 'positions_missing'
+
+    @pytest.mark.parametrize('failure', [
+        'separator_text', 'separator_outside_parent', 'separator_missing',
+        'position_outside_parent', 'position_boolean', 'positions_missing',
+    ])
+    def test_local_receipt_rejects_bad_nested_locator(tmp_path, failure):
+        """Rechaza localizadores internos falsos aun con el informe anclado."""
+        folder, result, review, value, block, text = nested_locator_fixture(
+            tmp_path)
+        line_break = block['line_breaks'][0]
+        typography = block['typography'][0]
+        if failure == 'separator_text':
+            line_break['separator']['original'] = 'forged'
+        elif failure == 'separator_outside_parent':
+            line_break['separator'] = {
+                'start': 0, 'end': 1, 'original': text[:1],
+            }
+        elif failure == 'separator_missing':
+            del line_break['separator']
+        elif failure == 'position_outside_parent':
+            typography['positions'] = [4]
+        elif failure == 'position_boolean':
+            typography['positions'] = [True]
+        else:
+            del typography['positions']
+        write_json(review, value, overwrite=True)
+>       with pytest.raises(ValueError, match='Linguistic review.*interval'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/evaluation/test_linguistic_receipt.py:164: Failed
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_bad_nested_locator[separator_text]
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_bad_nested_locator[separator_outside_parent]
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_bad_nested_locator[separator_missing]
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_bad_nested_locator[position_outside_parent]
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_bad_nested_locator[position_boolean]
+FAILED tests/evaluation/test_linguistic_receipt.py::test_local_receipt_rejects_bad_nested_locator[positions_missing]
+6 failed, 1 passed, 7 deselected in 0.51s

@@ -402,6 +402,17 @@
         "autoridad sustitutiva",
         "autorización de divulgación y primer commit"
       ]
+    },
+    "ttqa_resume_wp06_07": {
+      "status": "in_progress",
+      "management_record": "ACT-0004",
+      "tests": 426,
+      "subtests": 6,
+      "cc12": "satisfied_scoped",
+      "wp07": "not_started",
+      "evidence": [
+        "evidence/engineering/resume/intake_localizers"
+      ]
     }
   }
 }

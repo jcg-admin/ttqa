@@ -252,6 +252,17 @@ def validate_p24(root, result_bytes, expected_registry_sha256, *, mode,
             'pc03': 'open', 'memory_promotion': False}
 
 
+def _review_interval(text, row, lower, upper):
+    """Comprueba un intervalo de evidencia contra el texto y sus límites."""
+    require(isinstance(row, dict), 'Linguistic review missing interval')
+    start, end = row.get('start'), row.get('end')
+    require(type(start) is int and type(end) is int and
+            lower <= start < end <= upper and
+            text[start:end] == row.get('original'),
+            'Linguistic review interval mismatch')
+    return start, end
+
+
 def bind_linguistic_review(folder, path, expected_sha256):
     """Vincula evidencia local sin modificar la evaluación recibida."""
     raw = path.read_bytes()
@@ -319,21 +330,22 @@ def bind_linguistic_review(folder, path, expected_sha256):
                   if r['block_id'] in texts]
     for row in candidates:
         text = texts[row['block_id']]
-        start, end = row['start'], row['end']
-        require(type(start) is int and type(end) is int and
-                0 <= start < end <= len(text) and
-                text[start:end] == row['original'],
-                'Linguistic review interval mismatch')
+        _review_interval(text, row, 0, len(text))
     for block in selected:
         text = texts[block['block_id']]
         for field in ('term_matches', 'line_breaks', 'typography',
                       'morphology', 'visual_alerts', 'script_alerts'):
             for row in block.get(field, []):
-                start, end = row['start'], row['end']
-                require(type(start) is int and type(end) is int and
-                        0 <= start < end <= len(text) and
-                        text[start:end] == row['original'],
-                        'Linguistic review interval mismatch')
+                start, end = _review_interval(text, row, 0, len(text))
+                if field == 'line_breaks':
+                    _review_interval(text, row.get('separator'),
+                                     start + 1, end - 1)
+                elif field == 'typography':
+                    positions = row.get('positions')
+                    require(isinstance(positions, list) and positions and
+                            all(type(pos) is int and start < pos < end
+                                for pos in positions),
+                            'Linguistic review typographic interval mismatch')
     return {'status': 'auxiliary_evidence_not_acceptance',
             'review_sha256': expected_sha256,
             'source_sha256': identity['source_sha256'], 'blocks': selected,

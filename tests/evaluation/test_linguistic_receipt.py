@@ -105,3 +105,62 @@ def test_local_receipt_rejects_contradictory_locator(tmp_path, field):
     with pytest.raises(ValueError, match='Linguistic review'):
         receive(tmp_path, folder, result, review, file_digest(review))
     assert not (tmp_path / 'out').exists()
+
+
+def nested_locator_fixture(tmp_path):
+    """Añade localizadores acotados a un informe anclado de control."""
+    folder, result, review = prepare(tmp_path)
+    value = read_json(review)
+    block = value['linguistic_review']['blocks'][0]
+    locator = block['input_locator']
+    index = int(locator['pointer'].split('/')[2])
+    text = read_json(folder / locator['path'])['blocks'][index]['target']
+    cut = text.index('\n')
+    block['line_breaks'] = [{
+        'start': cut - 1, 'end': cut + 2, 'original': text[cut - 1:cut + 2],
+        'separator': {'start': cut, 'end': cut + 1, 'original': '\n'},
+    }]
+    block['typography'] = [{
+        'start': 0, 'end': 3, 'original': text[:3], 'positions': [1, 2],
+    }]
+    return folder, result, review, value, block, text
+
+
+def test_local_receipt_preserves_nested_locator(tmp_path):
+    """Conserva los intervalos internos comprobados en la evidencia local."""
+    folder, result, review, value, block, _ = nested_locator_fixture(tmp_path)
+    write_json(review, value, overwrite=True)
+    receive(tmp_path, folder, result, review, file_digest(review))
+    output = read_json(tmp_path / 'out/linguistic_review.json')['blocks'][0]
+    assert output['line_breaks'] == block['line_breaks']
+    assert output['typography'] == block['typography']
+
+
+@pytest.mark.parametrize('failure', [
+    'separator_text', 'separator_outside_parent', 'separator_missing',
+    'position_outside_parent', 'position_boolean', 'positions_missing',
+])
+def test_local_receipt_rejects_bad_nested_locator(tmp_path, failure):
+    """Rechaza localizadores internos falsos aun con el informe anclado."""
+    folder, result, review, value, block, text = nested_locator_fixture(
+        tmp_path)
+    line_break = block['line_breaks'][0]
+    typography = block['typography'][0]
+    if failure == 'separator_text':
+        line_break['separator']['original'] = 'forged'
+    elif failure == 'separator_outside_parent':
+        line_break['separator'] = {
+            'start': 0, 'end': 1, 'original': text[:1],
+        }
+    elif failure == 'separator_missing':
+        del line_break['separator']
+    elif failure == 'position_outside_parent':
+        typography['positions'] = [4]
+    elif failure == 'position_boolean':
+        typography['positions'] = [True]
+    else:
+        del typography['positions']
+    write_json(review, value, overwrite=True)
+    with pytest.raises(ValueError, match='Linguistic review.*interval'):
+        receive(tmp_path, folder, result, review, file_digest(review))
+    assert not (tmp_path / 'out').exists()
